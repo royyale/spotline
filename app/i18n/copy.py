@@ -475,10 +475,8 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         "es": "Buena pregunta. Se la envié a {navigator_name}, que te responderá por texto.",
     },
     "goal_noted": {
-        "en": (
-            "Noted: you're looking for {goal}. {navigator_name} will text you when something fits."
-        ),
-        "es": "Anotado: buscas {goal}. {navigator_name} te escribirá cuando haya algo que encaje.",
+        "en": "Noted: you're looking for {goal}. I'll text you when something fits.",
+        "es": "Anotado: buscas {goal}. Te escribiré cuando haya algo que encaje.",
     },
     "undo_hint": {
         "en": "Reply NO to fix.",
@@ -509,6 +507,35 @@ COPY: dict[str, dict[str, str | list[str]]] = {
             "Since it depends on your case, I also sent this to {navigator_name} to double-check."
         ),
         "es": "Como depende de tu caso, también se lo envié a {navigator_name} para revisarlo.",
+    },
+    "navigator_reply": {
+        "en": "From {navigator_name}: {message}",
+        "es": "De {navigator_name}: {message}",
+    },
+    "nudge": {
+        "en": (
+            "{name}, something that may fit you: {title}. {description} Reply YES for how to "
+            "apply, or NO to skip."
+        ),
+        "es": (
+            "{name}, algo que puede servirte: {title}. {description} Responde YES para saber "
+            "cómo aplicar, o NO para saltar."
+        ),
+    },
+    "nudge_details": {
+        "en": "{title}: {how}{deadline} {navigator_name} can help you apply: {navigator_phone}.",
+        "es": (
+            "{title}: {how}{deadline} {navigator_name} te puede ayudar a aplicar: "
+            "{navigator_phone}."
+        ),
+    },
+    "nudge_deadline": {
+        "en": " Deadline: {date}.",
+        "es": " Fecha límite: {date}.",
+    },
+    "nudge_skip": {
+        "en": "OK, skipped. I'll only text you about things that fit what you asked for.",
+        "es": "OK, saltado. Solo te escribiré sobre cosas que encajen con lo que pediste.",
     },
 }
 

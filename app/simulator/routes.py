@@ -13,7 +13,7 @@ from app.clock import CHICAGO, get_clock, to_chicago
 from app.config import get_settings
 from app.db import get_session
 from app.decoder.client import FIXTURES_DIR
-from app.models import Benefit, Handoff, HandoffStatus, HoursEntry, Reminder, User
+from app.models import Benefit, Handoff, HandoffStatus, HoursEntry, Opportunity, Reminder, User
 from app.security import get_crypto, normalize_phone
 from app.simulator import state as sim
 
@@ -115,6 +115,8 @@ def queue(request: Request, db: Session = Depends(get_session)):
                 "band": u.youngest_child_age_band.value if u.youngest_child_age_band else "?",
                 "state": u.conversation_state,
                 "benefits": [f"{b.program.value} {b.renewal_date or '?'}" for b in u.benefits],
+                "goals": [g.kind.value for g in u.goals if g.closed_at is None],
+                "nudges": len(u.nudges),
                 "hours": sum(e.hours for e in u.hours_entries),
                 "verified": sum(e.hours for e in u.hours_entries if e.verified_at),
                 "pending_reminders": db.scalar(
@@ -126,7 +128,34 @@ def queue(request: Request, db: Session = Depends(get_session)):
                 is not None,
             }
         )
-    return _render(request, "partials/queue.html", handoffs=handoffs, families=families)
+    opportunities = list(db.scalars(select(Opportunity).order_by(Opportunity.created_at)))
+    return _render(
+        request,
+        "partials/queue.html",
+        handoffs=handoffs,
+        families=families,
+        opportunities=opportunities,
+    )
+
+
+@router.post("/queue/{handoff_id}/reply", response_class=HTMLResponse)
+def queue_reply(
+    request: Request,
+    response: Response,
+    handoff_id: str,
+    message: str = Form(...),
+    db: Session = Depends(get_session),
+):
+    from app.dashboard.service import reply_to_family
+
+    h = db.get(Handoff, handoff_id)
+    if h is None:
+        raise HTTPException(404)
+    if message.strip():
+        reply_to_family(sim.make_ctx(db), h, message)
+        sim.get_state().collect_outbound(sim.adapter(), get_clock().now())
+    _refresh(response)
+    return queue(request, db)
 
 
 @router.post("/queue/{handoff_id}/{action}", response_class=HTMLResponse)

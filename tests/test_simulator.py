@@ -67,6 +67,16 @@ def test_simulator_demo_arc(sim_client):
     assert "sent" in r.text and "reminder" in r.text
     assert "2 days" in c.get("/sim/thread", params={"phone": "+13125550123"}).text
 
+    # Navigator replies from the queue; the family gets the text and the handoff closes
+    queue_html = c.get("/sim/queue").text
+    hid = queue_html.split("/sim/queue/")[1].split("/")[0]
+    r = c.post(f"/sim/queue/{hid}/reply", data={"message": "Checked your case, all good."})
+    assert r.status_code == 200
+    assert (
+        "From Bryson: Checked your case"
+        in c.get("/sim/thread", params={"phone": "+13125550123"}).text
+    )
+
     # Reset wipes everything
     c.post("/sim/reset")
     assert "Say hi to start" in c.get("/sim/thread", params={"phone": "+13125550123"}).text

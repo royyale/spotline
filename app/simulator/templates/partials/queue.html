@@ -4,6 +4,10 @@
 <div class="handoff {{ h.status.value }}">
   <div><b>{{ h.user.first_name or '?' }}</b> · {{ h.reason }}</div>
   <div class="muted">{{ h.status.value }} · {{ h.created_at | chicago }}{% if h.document %} · <a href="/sim/media?path=file://{{ h.document.storage_path }}" target="_blank">view letter</a>{% endif %}</div>
+  <form class="row" hx-post="/sim/queue/{{ h.id }}/reply" hx-target="#queue">
+    <input name="message" placeholder="Text {{ h.user.first_name or 'the family' }} back…" style="flex:1; min-width:200px">
+    <button type="submit">Send &amp; close</button>
+  </form>
   <div class="row">
     {% if h.status.value == 'open' %}<button hx-post="/sim/queue/{{ h.id }}/claim" hx-target="#queue">Claim</button>{% endif %}
     <button class="secondary" hx-post="/sim/queue/{{ h.id }}/close" hx-target="#queue">Close</button>
@@ -18,6 +22,16 @@
     <td><b>{{ f.name }}</b><br><span class="muted">{{ f.lang }} · youngest {{ f.band }} · {{ f.state }}</span></td>
     <td>{% for b in f.benefits %}{{ b }}<br>{% endfor %}</td>
     <td>{{ f.hours|round(1) }}h logged<br>{{ f.verified|round(1) }}h confirmed</td>
+    <td>{% if f.goals %}goals: {{ f.goals|join(', ') }}<br>{{ f.nudges }} nudge{{ 's' if f.nudges != 1 }}{% else %}<span class="muted">no goals yet</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+<h3>Opportunities (posted by partner orgs)</h3>
+<table class="families">
+  {% for o in opportunities %}
+  <tr>
+    <td><b>{{ o.title }}</b><br><span class="muted">{{ o.kind.value }}{% if o.age_bands %} · youngest {{ o.age_bands|join('/') }}{% endif %}{% if o.deadline %} · by {{ o.deadline }}{% endif %}</span></td>
+    <td>{{ o.description }}</td>
   </tr>
   {% endfor %}
 </table>
