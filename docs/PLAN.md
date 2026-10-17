@@ -32,6 +32,7 @@
 | Oct 16 | **Onboarding replaced outright** with the value-first flow (Door 1 case-manager referral, Door 2 text HI; YES/SÍ picks language and records consent; four-item menu). No name required; facts are asked just in time with a why and a skip, max two profile questions per day. Why: VOICE.md rule 1 and 3; two flows would be debt. |
 | Oct 16 | **Explore seed listings** are researched and sourced by Claude with today's `last_verified`, each flagged "founder to confirm before stage". Why: real programs on stage beat fake ones; founder spot-checks Saturday. |
 | Oct 17 | **Explore (layer 2, v1 built):** eight needs (Food, Health, Kids & school, Bills & money, Housing, Work & training, Phone & internet, Legal help); "Did you know?" cards (what, who it's for, cost, how to start); max 3 options, MORE / SAVE / SAVED; CHECK runs a deterministic fit check (`app/rules/fit.py`) that says "might fit" or "doesn't fit right now because", never "you qualify", and asks the youngest's age just in time when that's the only unknown; WHAT IS answers from programs, listings, and the glossary before falling back to the rules-only answerer; "Spotted for you" seasonal nudges by `season_months` under the same weekly cooldown; double opt-in intros (family INTRO -> navigator confirms with the program -> connected), no re-ask for 30 days. Free text maps to a need via the classifier with fixtures. Feature flags: explore, spotted, intros. 14 researched Chicago listings in `app/opportunities/seeds.py`, each with `source_url` and `last_verified` 2026-10-16, flagged for founder confirmation. Why: VOICE.md section 4 and the "ladder" layer; built now because it was asked for and the demo has time for one Explore moment. |
+| Oct 16 | **The number:** a 1-adult, 2-child Illinois family represents about $13,900/yr in Medicaid funding to its plan (KFF 2024 per-enrollee spending); the plan's own stake is roughly the ~15% non-medical share, about $2,000/yr; churn costs $400-$600 per enrollee to re-enroll. Pricing hypothesis $100-$200 per family per year kept enrolled, to validate with CountyCare. Details and sources in section 1b, "The number". |
 | Open | Whether to submit to the Brandeis Pitch (video due **Oct 18**). Founder story moment for the video. First partner org. |
 
 ---
@@ -80,6 +81,15 @@ BDT was paid per benefit by some states while staffing for 10 to 15 benefits, an
 - **Cost per family** = SMS/MMS + AI decoding (small) + **navigator time (the main cost)**
 - **Key ratio:** families per navigator. The technology's job is to move this from dozens to hundreds. Track it from day one of the pilot.
 - **Payer ROI to show:** value of a retained member-year to the plan vs. our fee. *Get the plan's own estimate in the first CountyCare conversation.*
+
+#### The number (researched Oct 16)
+- IL Medicaid spending per full-benefit enrollee, 2024 (KFF, preliminary): adult $7,870; ACA expansion adult $5,929; child $2,994; all $6,828. Source: https://www.kff.org/medicaid/state-indicator/medicaid-spending-per-full-benefit-enrollee/
+- Example family (1 adult + 2 children) ≈ $13,900/yr in Medicaid funding flowing to their plan.
+- Plan's real stake ≈ the ~15% non-medical share (federal 85% MLR standard for Medicaid managed care) ≈ ~$2,000/yr per family.
+- Churn admin cost $400–$600 per enrollee (Swartz & Short, Health Affairs 2015). Source: https://www.commonwealthfund.org/publications/journal-article/2015/jul/reducing-medicaid-churning-extending-eligibility-twelve
+- IL scale: 3,263,822 Medicaid enrollees and 2,444,627 in HealthChoice Illinois managed care (June 30, 2025, HFS FY25 annual report: https://hfs.illinois.gov/content/dam/soi/en/web/hfs/info/reports/annual/fy25hfsannualreport.pdf); down ~200K from FY24.
+- Pricing hypothesis: $100–$200 per family per year kept enrolled. To validate with CountyCare.
+- Poster line: "Every Chicago family we keep covered protects about $13,900 a year in health coverage."
 
 ### Path to revenue
 1. **Now to spring 2027:** free pilot, grant-funded, founder as navigator, 15 to 25 families. Track renewals kept, benefit $ protected, families per navigator hour.
