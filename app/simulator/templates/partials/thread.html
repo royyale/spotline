@@ -1,18 +1,18 @@
-{% if not events %}
+{%- if not events -%}
 <div class="empty">Two doors: a case manager adds the family (card on the right), or the family texts <b>hi</b>. Then <b>YES</b>, then the menu.</div>
-{% endif %}
-{% for e in events %}
+{%- endif -%}
+{%- for e in events -%}
 <div class="bubble {{ 'in' if e.direction == 'in' else 'out' }}">
-  {% if e.media %}
-    {% if e.media.endswith('.pdf') %}
-      <a class="media" href="/sim/media?path={{ e.media | urlencode }}" target="_blank">📄 hours record (PDF)</a>
-    {% else %}
-      <a href="/sim/media?path={{ e.media | urlencode }}" target="_blank"><img class="media" src="/sim/media?path={{ e.media | urlencode }}" alt="photo"></a>
-    {% endif %}
-  {% endif %}
-  {% if e.body %}<div class="text">{{ e.body }}</div>{% endif %}
-  <div class="time">{{ e.at | chicago }}</div>
+{%- if e.media -%}
+{%- if e.media.endswith('.pdf') -%}
+<a class="media" href="/sim/media?path={{ e.media | urlencode }}" target="_blank">📄 hours record (PDF)</a>
+{%- else -%}
+<a href="/sim/media?path={{ e.media | urlencode }}" target="_blank"><img class="media" src="/sim/media?path={{ e.media | urlencode }}" alt="photo"></a>
+{%- endif -%}
+{%- endif -%}
+{%- if e.body %}<div class="text">{{ e.body }}</div>{% endif -%}
+<div class="time">{{ e.at | chicago }}</div>
 </div>
-{% endfor %}
+{%- endfor -%}
 <div id="thread-end"></div>
 <script>document.querySelector('#thread').scrollTop = 1e9;</script>

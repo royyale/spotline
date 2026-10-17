@@ -24,6 +24,8 @@ DELETE_WORDS = {"DELETE", "BORRAR"}
 
 
 def handle_inbound(ctx: EngineContext, inbound: InboundMessage) -> User | None:
+    if not (inbound.body or "").strip() and not inbound.media_urls:
+        return None  # carriers (and jittery thumbs) send empty bodies; they are not messages
     phone = normalize_phone(inbound.from_phone)
     # A volunteer site answering a verification request is not a family; handle it first.
     if find_user(ctx.db, phone) is None and hours_service.handle_site_reply(ctx, inbound, phone):

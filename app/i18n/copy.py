@@ -851,19 +851,22 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         ),
     },
     "web_phone_label": {"en": "Your phone number", "es": "Tu número de teléfono"},
-    "web_cta": {"en": "Text me", "es": "Escríbeme"},
+    "web_cta": {"en": "Start", "es": "Empezar"},
     "web_phone_error": {
         "en": "That number didn't look right. Try 10 digits, like 312 555 0123.",
         "es": "Ese número no se ve bien. Prueba 10 dígitos, como 312 555 0123.",
     },
     "web_consent": {
         "en": (
-            "By tapping Text me you agree Spotline may text you. A few texts a week at most. "
-            "Message rates may apply. Text STOP anytime to end."
+            "Texting starts when Spotline launches at your shelter or school. Until then you can "
+            "chat right here. By tapping Start you agree Spotline may text you at launch, a few "
+            "texts a week at most. Message rates may apply. Text STOP anytime to end."
         ),
         "es": (
-            "Al tocar Escríbeme aceptas que Spotline te envíe textos. Unos pocos por semana. "
-            "Pueden aplicar tarifas. Escribe STOP cuando quieras para terminar."
+            "Los textos empiezan cuando Spotline se lance en tu refugio o escuela. Mientras "
+            "tanto puedes chatear aquí. Al tocar Empezar aceptas que Spotline te escriba al "
+            "lanzar, unos pocos textos por semana. Pueden aplicar tarifas. Escribe STOP cuando "
+            "quieras."
         ),
     },
     "web_try_link": {
@@ -914,6 +917,7 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     "web_leave": {"en": "Start over", "es": "Empezar de nuevo"},
     "web_compose": {"en": "Text Spotline…", "es": "Escríbele a Spotline…"},
     "web_send": {"en": "Send", "es": "Enviar"},
+    "web_typing": {"en": "Spotline is typing…", "es": "Spotline está escribiendo…"},
     "web_photo_label": {"en": "Send a sample letter", "es": "Enviar una carta de muestra"},
     "web_photo_send": {"en": "Send photo", "es": "Enviar foto"},
 }

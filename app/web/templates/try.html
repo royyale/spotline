@@ -18,9 +18,11 @@
   <div class="phone">
     <input type="hidden" id="phone" name="phone" value="{{ phone }}">
     <div id="thread" class="screen" hx-get="/sim/thread" hx-trigger="load, refresh from:body" hx-include="#phone"></div>
+    <div id="typing" class="typing htmx-indicator">{{ c.typing }}</div>
     <form class="composer" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML" hx-include="#phone"
-          hx-on::after-request="this.reset()">
-      <input name="body" placeholder="{{ c.compose }}" autocomplete="off" autofocus>
+          hx-indicator="#typing" hx-disabled-elt="find button"
+          hx-on::before-request="this.querySelector('[name=body]').value=''">
+      <input name="body" placeholder="{{ c.compose }}" autocomplete="off" autofocus required>
       <button type="submit">{{ c.send }}</button>
     </form>
     <form class="photo" hx-post="/sim/photo" hx-target="#thread" hx-encoding="multipart/form-data" hx-include="#phone">

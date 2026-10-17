@@ -26,15 +26,16 @@
              hx-get="/sim/thread" hx-trigger="change" hx-target="#thread" hx-include="this">
     </div>
     <div id="thread" class="screen" hx-get="/sim/thread" hx-trigger="load, refresh from:body" hx-include="#phone"></div>
+    <div id="typing" class="typing htmx-indicator">Spotline is typing…</div>
     <form id="sendform" class="composer" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML"
-          hx-on::after-request="this.reset(); document.getElementById('phone').value='{{ parent_phone }}'">
-      <input type="hidden" name="phone" value="{{ parent_phone }}" id="phone-hidden">
-      <input name="body" placeholder="Text Spotline…" autocomplete="off" autofocus>
+          hx-indicator="#typing" hx-disabled-elt="find button"
+          hx-on::before-request="this.querySelector('[name=body]').value=''">
+      <input name="body" placeholder="Text Spotline…" autocomplete="off" autofocus required>
       <button type="submit">Send</button>
     </form>
     <div class="chips">
       {% for word in ["hi", "YES", "SÍ", "1", "2", "3", "4", "DATES", "HOURS", "PROOF", "DONE", "EXPLORE", "SAVED", "WHAT IS SNAP", "WHAT DO YOU KNOW", "FORGET", "HUMAN", "MENU", "STOP", "START"] %}
-      <button class="chip" hx-post="/sim/send" hx-target="#thread" hx-include="#phone" hx-vals='{"body": "{{ word }}"}'>{{ word }}</button>
+      <button class="chip" hx-post="/sim/send" hx-target="#thread" hx-include="#phone" hx-indicator="#typing" hx-vals='{"body": "{{ word }}"}'>{{ word }}</button>
       {% endfor %}
     </div>
     <form class="photo" hx-post="/sim/photo" hx-target="#thread" hx-encoding="multipart/form-data" hx-include="#phone">
@@ -78,11 +79,5 @@
     </div>
   </section>
 </main>
-<script>
-  // Keep the hidden phone field in sync with the editable one.
-  document.getElementById('phone').addEventListener('input', e => {
-    document.getElementById('phone-hidden').value = e.target.value;
-  });
-</script>
 </body>
 </html>

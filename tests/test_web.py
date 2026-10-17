@@ -34,10 +34,11 @@ def test_landing_is_one_screen_in_both_languages(web):
     r = web.get("/")
     assert r.status_code == 200
     assert "A text line that moves with your family." in r.text
-    assert 'name="phone"' in r.text and "Text me" in r.text
+    assert 'name="phone"' in r.text and ">Start<" in r.text
+    assert "Texting starts when Spotline launches" in r.text  # no promise we can't keep yet
     assert "STOP" in r.text  # consent line
     es = web.get("/?lang=es").text
-    assert "se mueve con tu familia" in es and "Escríbeme" in es
+    assert "se mueve con tu familia" in es and ">Empezar<" in es
 
 
 def test_number_with_consent_opens_companion_and_spotline_texts_first(web):

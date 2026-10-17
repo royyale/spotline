@@ -167,3 +167,15 @@ def test_reminders_skip_opted_out(db, sms):
     p.now = datetime(2026, 11, 14, 12, 0, tzinfo=CHICAGO)
     assert send_due_reminders(p.ctx()) == 0
     assert sms.sent == []
+
+
+def test_blank_inbound_is_ignored(db, sms):
+    p = Phone(db, sms)
+    p.onboard(programs="1", dates=("11/15",), age="2")
+    sms.clear()
+    assert p.send("") == [] and p.send("   ") == []
+    assert db.scalar(select(Message).where(Message.body_redacted == "")) is None
+    # A brand-new phone sending a blank body does not even become a user
+    other = Phone(db, sms, number="+13125550199")
+    assert other.send("  ") == []
+    assert find_user(db, "+13125550199") is None

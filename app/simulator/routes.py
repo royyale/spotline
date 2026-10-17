@@ -53,7 +53,8 @@ def thread(request: Request, phone: str = sim.DEFAULT_PARENT_PHONE):
 
 @router.post("/send", response_class=HTMLResponse)
 def send(request: Request, response: Response, phone: str = Form(...), body: str = Form("")):
-    sim.send_text(phone, body)
+    if body.strip():  # a blank Enter (e.g. typed during a slow reply) is not a message
+        sim.send_text(phone, body)
     _refresh(response)
     return thread(request, phone)
 

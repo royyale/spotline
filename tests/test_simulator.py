@@ -88,6 +88,24 @@ def test_simulator_demo_arc(sim_client):
     assert "No open handoffs" in c.get("/sim/queue").text
 
 
+def test_blank_send_does_not_reach_engine(sim_client):
+    c = sim_client
+    c.post("/sim/refer", data={"phone": "+13125550123", "first_name": "Tasha", "referrer": "X"})
+    before = c.get("/sim/thread", params={"phone": "+13125550123"}).text.count('class="bubble')
+    r = c.post("/sim/send", data={"phone": "+13125550123", "body": "   "})
+    assert r.status_code == 200
+    after = c.get("/sim/thread", params={"phone": "+13125550123"}).text.count('class="bubble')
+    assert after == before
+
+
+def test_thread_markup_has_no_whitespace_padding(sim_client):
+    c = sim_client
+    c.post("/sim/refer", data={"phone": "+13125550123", "first_name": "Tasha", "referrer": "X"})
+    html = c.get("/sim/thread", params={"phone": "+13125550123"}).text
+    assert '">\n  \n  <div class="text">' not in html
+    assert 'class="bubble out"><div class="text">Hi Tasha!' in html
+
+
 def test_media_route_rejects_outside_paths(sim_client):
     assert sim_client.get("/sim/media", params={"path": "file:///etc/passwd"}).status_code == 404
     assert sim_client.get("/sim/media", params={"path": "http://x"}).status_code == 400
