@@ -1,0 +1,303 @@
+"""All user-facing SMS copy, English and Spanish, about a 5th-grade reading level.
+
+Keep each message under 320 characters (two SMS segments). tests/test_i18n.py enforces it.
+Placeholders use str.format. A value may be a list to send several texts in a row.
+"""
+
+COPY: dict[str, dict[str, str | list[str]]] = {
+    "welcome": {
+        "en": (
+            "Hi! This is Spotline, a free text line that helps you keep SNAP, Medicaid and "
+            "other benefits.\nReply 1 for English.\nResponde 2 para español."
+        ),
+        "es": (
+            "Hi! This is Spotline, a free text line that helps you keep SNAP, Medicaid and "
+            "other benefits.\nReply 1 for English.\nResponde 2 para español."
+        ),
+    },
+    "consent": {
+        "en": (
+            "Spotline will text you about your benefit deadlines and letters, a few texts a "
+            "week at most. Msg & data rates may apply.\nReply YES to agree.\nReply STOP any "
+            "time to end."
+        ),
+        "es": (
+            "Spotline te enviará textos sobre tus fechas límite y cartas de beneficios, unos "
+            "pocos por semana. Pueden aplicar tarifas de mensajes.\nResponde SI para aceptar.\n"
+            "Responde STOP para terminar."
+        ),
+    },
+    "consent_retry": {
+        "en": "Reply YES to start, or STOP to end.",
+        "es": "Responde SI para empezar, o STOP para terminar.",
+    },
+    "ask_name": {
+        "en": "Great. What's your first name?",
+        "es": "Perfecto. ¿Cuál es tu nombre?",
+    },
+    "ask_programs": {
+        "en": (
+            "Thanks {name}! Which benefits do you have now? Reply the numbers, like 1 2.\n"
+            "1 SNAP (food)\n2 Medicaid (health)\n3 WIC\n4 TANF (cash)\n5 CCAP (child care)\n"
+            "0 None yet"
+        ),
+        "es": (
+            "¡Gracias {name}! ¿Qué beneficios tienes ahora? Responde los números, como 1 2.\n"
+            "1 SNAP (comida)\n2 Medicaid (salud)\n3 WIC\n4 TANF (efectivo)\n"
+            "5 CCAP (cuidado de niños)\n0 Ninguno todavía"
+        ),
+    },
+    "ask_programs_retry": {
+        "en": "Please reply with numbers from 0 to 5, like 1 2.",
+        "es": "Responde con números del 0 al 5, como 1 2.",
+    },
+    "ask_renewal_date": {
+        "en": (
+            "When is your {program} renewal due? Reply the date, like 11/15.\n"
+            "Reply SKIP if you don't know."
+        ),
+        "es": (
+            "¿Cuándo vence tu renovación de {program}? Responde la fecha, como 11/15.\n"
+            "Responde SKIP si no sabes."
+        ),
+    },
+    "bad_date": {
+        "en": "I didn't get that date. Reply like 11/15 or 11/15/2026, or SKIP.",
+        "es": "No entendí la fecha. Responde como 11/15 o 11/15/2026, o SKIP.",
+    },
+    "renewal_recorded": {
+        "en": (
+            "Got it. Your {program} renewal is due {date}. I'll text you 30, 14, 7 and 2 days "
+            "before."
+        ),
+        "es": (
+            "Listo. Tu renovación de {program} vence el {date}. Te escribiré 30, 14, 7 y 2 "
+            "días antes."
+        ),
+    },
+    "renewal_skipped": {
+        "en": "No problem. When a {program} letter comes, text me a photo and I'll find the date.",
+        "es": (
+            "No hay problema. Cuando llegue una carta de {program}, mándame una foto y yo "
+            "encuentro la fecha."
+        ),
+    },
+    "ask_age_band": {
+        "en": (
+            "Last one. How old is your youngest child living with you?\n1 Under 6\n"
+            "2 Age 6 to 13\n3 Age 14 to 17\n4 18 or older\n5 No kids at home"
+        ),
+        "es": (
+            "Última pregunta. ¿Qué edad tiene tu hijo menor que vive contigo?\n1 Menos de 6\n"
+            "2 De 6 a 13\n3 De 14 a 17\n4 18 o más\n5 No hay niños en casa"
+        ),
+    },
+    "ask_age_band_retry": {
+        "en": "Please reply with a number from 1 to 5.",
+        "es": "Responde con un número del 1 al 5.",
+    },
+    "onboarding_done": {
+        "en": (
+            "You're set, {name}! Text me any time:\nLETTER to send a photo of a notice\n"
+            "HOURS to log work or volunteer hours\nDATES to see your deadlines\n"
+            "HELP to reach a person"
+        ),
+        "es": (
+            "¡Listo, {name}! Escríbeme cuando quieras:\nCARTA para mandar foto de un aviso\n"
+            "HORAS para anotar horas de trabajo o voluntariado\nFECHAS para ver tus fechas "
+            "límite\nAYUDA para hablar con una persona"
+        ),
+    },
+    "menu": {
+        "en": (
+            "Text me:\nLETTER to send a photo of a notice\nHOURS to log work or volunteer "
+            "hours\nDATES to see your deadlines\nADD to add a benefit\nHELP to reach a person"
+        ),
+        "es": (
+            "Escríbeme:\nCARTA para mandar foto de un aviso\nHORAS para anotar horas\n"
+            "FECHAS para ver tus fechas límite\nAGREGAR para agregar un beneficio\n"
+            "AYUDA para hablar con una persona"
+        ),
+    },
+    "work_rule_subject": {
+        "en": (
+            "Heads up: since your youngest is 14 or older, {program} now asks for {hours} "
+            "hours a month of work, volunteering or training. I can track them for you. "
+            "Text HOURS to start. {disclaimer}"
+        ),
+        "es": (
+            "Atención: como tu hijo menor tiene 14 o más, {program} ahora pide {hours} horas "
+            "al mes de trabajo, voluntariado o capacitación. Yo las puedo anotar. Escribe HORAS "
+            "para empezar. {disclaimer}"
+        ),
+    },
+    "work_rule_exempt": {
+        "en": (
+            "Good news: with a child 13 or under at home, the {program} {hours}-hour work rule "
+            "does not apply to you right now. {disclaimer}"
+        ),
+        "es": (
+            "Buena noticia: con un hijo de 13 años o menos en casa, la regla de {hours} horas "
+            "de {program} no aplica para ti por ahora. {disclaimer}"
+        ),
+    },
+    "work_rule_navigator": {
+        "en": (
+            "Whether the {program} work rule applies to you depends on your case type. "
+            "{navigator_name} will check and text you. {disclaimer}"
+        ),
+        "es": (
+            "Si la regla de trabajo de {program} aplica para ti depende de tu tipo de caso. "
+            "{navigator_name} lo revisará y te escribirá. {disclaimer}"
+        ),
+    },
+    "work_rule_not_yet": {
+        "en": (
+            "{program} will start asking for {hours} hours a month on {date}. I'll remind you "
+            "before then. {disclaimer}"
+        ),
+        "es": (
+            "{program} empezará a pedir {hours} horas al mes el {date}. Te lo recordaré antes. "
+            "{disclaimer}"
+        ),
+    },
+    "dates_none": {
+        "en": "No deadlines saved yet. Text a photo of a letter, or text ADD to add a benefit.",
+        "es": (
+            "No hay fechas guardadas. Mándame una foto de una carta, o escribe AGREGAR para "
+            "agregar un beneficio."
+        ),
+    },
+    "dates_list": {
+        "en": "Your deadlines:\n{lines}\nText a photo of any letter to update a date.",
+        "es": "Tus fechas límite:\n{lines}\nMándame foto de cualquier carta para actualizar.",
+    },
+    "dates_line_known": {
+        "en": "{program}: due {date} ({days} days)",
+        "es": "{program}: vence {date} ({days} días)",
+    },
+    "dates_line_unknown": {
+        "en": "{program}: date unknown",
+        "es": "{program}: fecha desconocida",
+    },
+    "help": {
+        "en": (
+            "Spotline help. Text LETTER, HOURS, DATES or MENU. To reach a person: "
+            "{navigator_name} at {navigator_phone}. Text STOP to end. Text DELETE to erase your "
+            "data."
+        ),
+        "es": (
+            "Ayuda de Spotline. Escribe CARTA, HORAS, FECHAS o MENU. Para hablar con una "
+            "persona: {navigator_name} al {navigator_phone}. STOP para terminar. BORRAR para "
+            "borrar tus datos."
+        ),
+    },
+    "stop_ack": {
+        "en": "You're unsubscribed from Spotline. No more texts. Text START to come back.",
+        "es": "Te diste de baja de Spotline. No más textos. Escribe START para volver.",
+    },
+    "start_ack": {
+        "en": "Welcome back to Spotline! Text MENU to see what I can do.",
+        "es": "¡Bienvenido de nuevo a Spotline! Escribe MENU para ver qué puedo hacer.",
+    },
+    "delete_confirm": {
+        "en": "This erases everything Spotline has about you. Reply DELETE YES to confirm.",
+        "es": "Esto borra todo lo que Spotline tiene de ti. Responde BORRAR SI para confirmar.",
+    },
+    "delete_done": {
+        "en": "Done. Your data has been erased. Text START any time to begin again.",
+        "es": "Listo. Tus datos fueron borrados. Escribe START cuando quieras para empezar.",
+    },
+    "delete_cancel": {
+        "en": "OK, nothing was erased.",
+        "es": "OK, no se borró nada.",
+    },
+    "unknown": {
+        "en": "Sorry, I didn't get that. Text MENU to see what I can do, or HELP for a person.",
+        "es": (
+            "Perdón, no entendí. Escribe MENU para ver qué puedo hacer, o AYUDA para una persona."
+        ),
+    },
+    "language_switched": {
+        "en": "OK, English from now on.",
+        "es": "Listo, español de ahora en adelante.",
+    },
+    "finish_onboarding_first": {
+        "en": "Let's finish setting up first.",
+        "es": "Primero terminemos de configurar tu cuenta.",
+    },
+    "handoff_created": {
+        "en": (
+            "I've asked {navigator_name} to look at this. They'll text you soon. If you can't "
+            "wait, call {navigator_phone}."
+        ),
+        "es": (
+            "Le pedí a {navigator_name} que revise esto. Te escribirá pronto. Si no puedes "
+            "esperar, llama al {navigator_phone}."
+        ),
+    },
+    "ask_add_program": {
+        "en": (
+            "Which benefit do you want to add?\n1 SNAP\n2 Medicaid\n3 WIC\n4 TANF\n5 CCAP\n0 Cancel"
+        ),
+        "es": (
+            "¿Qué beneficio quieres agregar?\n1 SNAP\n2 Medicaid\n3 WIC\n4 TANF\n5 CCAP\n0 Cancelar"
+        ),
+    },
+    "already_have_program": {
+        "en": "You already have {program} saved. Text DATES to see it.",
+        "es": "Ya tienes {program} guardado. Escribe FECHAS para verlo.",
+    },
+    "cancelled": {
+        "en": "OK, cancelled.",
+        "es": "OK, cancelado.",
+    },
+    "reminder_t30": {
+        "en": (
+            "Hi {name}, your {program} renewal is due {date}, 30 days from now. {how} "
+            "Questions? Text HELP."
+        ),
+        "es": (
+            "Hola {name}, tu renovación de {program} vence el {date}, en 30 días. {how} "
+            "¿Preguntas? Escribe AYUDA."
+        ),
+    },
+    "reminder_t14": {
+        "en": (
+            "{name}, 2 weeks left: your {program} renewal is due {date}. If you got the "
+            "renewal letter, text me a photo and I'll tell you what to do."
+        ),
+        "es": (
+            "{name}, faltan 2 semanas: tu renovación de {program} vence el {date}. Si "
+            "recibiste la carta, mándame una foto y te digo qué hacer."
+        ),
+    },
+    "reminder_t7": {
+        "en": (
+            "{name}, 1 week left for your {program} renewal, due {date}. Done already? "
+            "Reply DONE. Need help? Call {phone} or text HELP."
+        ),
+        "es": (
+            "{name}, falta 1 semana para tu renovación de {program}, vence el {date}. "
+            "¿Ya la hiciste? Responde LISTO. ¿Necesitas ayuda? Llama al {phone} o escribe AYUDA."
+        ),
+    },
+    "reminder_t2": {
+        "en": (
+            "{name}, your {program} renewal is due in 2 days ({date}). If you miss it your "
+            "benefits can stop. {navigator_name} can help today: {navigator_phone}."
+        ),
+        "es": (
+            "{name}, tu renovación de {program} vence en 2 días ({date}). Si la pierdes, tus "
+            "beneficios pueden parar. {navigator_name} te puede ayudar hoy: {navigator_phone}."
+        ),
+    },
+}
+
+
+def t(key: str, lang: str, **kwargs) -> str | list[str]:
+    entry = COPY[key]
+    value = entry.get(lang) or entry["en"]
+    if isinstance(value, list):
+        return [v.format(**kwargs) for v in value]
+    return value.format(**kwargs)
