@@ -15,12 +15,6 @@
 | Oct 16 | **Opportunity sourcing:** partner organizations post their own programs first; Spotline-curated listings come later as it grows. |
 | Oct 16 | **"Personal" means all four:** a family profile, a named human navigator, introduction through a trusted org, and family-set goals. |
 | Oct 16 | **Team:** solo founder for now. Bryson acts as the navigator during the pilot (concierge MVP). No partners or teammates brought in until the founder decides whether to pitch. |
-| Oct 16 | **Demo infra:** SQLite locally for the Oct 24 demo (laptop only, works offline); schema and Alembic migrations are Postgres-shaped so the pilot moves to Supabase by changing `DATABASE_URL`. |
-| Oct 16 | **Decoder on stage:** live Claude vision with a fixture fallback. Known sample notices return pre-recorded JSON if the API key is missing or the call fails, so the demo never stalls. |
-| Oct 16 | **Simulator controls:** parent phone, volunteer-site phone, navigator queue panel, clock control (time travel for reminders), reset/seed button. |
-| Oct 16 | **Programs in v1:** SNAP, Medicaid, WIC, TANF, CCAP (Illinois). Whatever is most useful to the family; all five share the same renewal-tracking model. |
-| Oct 16 | **Tooling:** uv for Python env, ruff, pytest. UUID string primary keys everywhere (safe to expose in dashboard URLs later). Conversation state lives on the `users` row. |
-| Oct 16 | **Rules findings (verify before poster):** IDHS MR 26.03 still lists *chronic* homelessness as a SNAP work-rule exemption; only non-chronic homelessness lost automatic status. HFS confirms Medicaid exemption for parents of a child under 14, but Illinois parents with a child under 18 on their case are often in the parent/caretaker group (not subject). `rules/benefits.yaml` routes youngest 14-17 on Medicaid to the navigator instead of asserting. SNAP 6-month redetermination (post Oct 23, 2025) is sourced only from a CountyCare webinar so far. |
 | Open | Whether to submit to the Brandeis Pitch (video due **Oct 18**). Founder story moment for the video. First partner org. |
 
 ---

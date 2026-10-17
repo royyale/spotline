@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     navigator_name: str = "Bryson"
     navigator_phone: str = "312-555-0100"
 
+    # Background jobs (reminders, document expiry). Off in tests; on for the demo and prod.
+    scheduler_enabled: bool = False
+
     # Document retention (compliance checklist: auto-expire unless saved)
     document_retention_days: int = 30
     documents_dir: str = "data/documents"
