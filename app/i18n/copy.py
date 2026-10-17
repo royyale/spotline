@@ -292,6 +292,59 @@ COPY: dict[str, dict[str, str | list[str]]] = {
             "beneficios pueden parar. {navigator_name} te puede ayudar hoy: {navigator_phone}."
         ),
     },
+    "letter_prompt": {
+        "en": "Take a photo of the whole letter in good light and send it here.",
+        "es": "Toma una foto de toda la carta con buena luz y mándala aquí.",
+    },
+    "letter_unreadable": {
+        "en": (
+            "I couldn't read that one. Try a photo of the whole page in good light, with no "
+            "fingers over the text."
+        ),
+        "es": (
+            "No pude leer esa. Intenta una foto de toda la página con buena luz, sin dedos "
+            "sobre el texto."
+        ),
+    },
+    "letter_result": {
+        "en": (
+            "This is a {program} {kind}.\nWhat to do: {action}\n{deadline}\nQuestions: call "
+            "{phone}.\n{disclaimer}"
+        ),
+        "es": (
+            "Esta es una {kind} de {program}.\nQué hacer: {action}\n{deadline}\nPreguntas: "
+            "llama al {phone}.\n{disclaimer}"
+        ),
+    },
+    "letter_deadline": {
+        "en": "Deadline: {date}.",
+        "es": "Fecha límite: {date}.",
+    },
+    "letter_no_deadline": {
+        "en": "No deadline is printed on it.",
+        "es": "No tiene fecha límite impresa.",
+    },
+    "letter_date_saved": {
+        "en": "I saved {date} as your {program} renewal date and set your reminders.",
+        "es": "Guardé el {date} como tu fecha de renovación de {program} y puse recordatorios.",
+    },
+    "program_unknown": {
+        "en": "benefits",
+        "es": "beneficios",
+    },
+    "notice_type_renewal": {"en": "renewal notice", "es": "carta de renovación"},
+    "notice_type_request_for_info": {
+        "en": "request for documents",
+        "es": "solicitud de documentos",
+    },
+    "notice_type_approval": {"en": "approval letter", "es": "carta de aprobación"},
+    "notice_type_denial": {"en": "denial letter", "es": "carta de negación"},
+    "notice_type_termination": {
+        "en": "notice that benefits are ending",
+        "es": "aviso de que los beneficios terminan",
+    },
+    "notice_type_appointment": {"en": "appointment notice", "es": "aviso de cita"},
+    "notice_type_other": {"en": "letter", "es": "carta"},
 }
 
 

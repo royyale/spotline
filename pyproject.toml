@@ -20,6 +20,7 @@ dependencies = [
     "apscheduler>=3.10,<4",
     "cryptography>=43.0",
     "reportlab>=4.2",
+    "pillow>=13.0.0",
 ]
 
 [dependency-groups]
@@ -49,3 +50,6 @@ asyncio_mode = "auto"
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Form", "fastapi.File"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/make_fixture_notices.py" = ["E501"]  # fixture text is data, keep it readable

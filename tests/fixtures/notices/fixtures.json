@@ -1,0 +1,117 @@
+{
+  "10d5ae6a87682a5af3c16439138b06bdfd0aed46238ee61a29164d166ded5171": {
+    "name": "snap_renewal",
+    "en": {
+      "program": "SNAP",
+      "notice_type": "renewal",
+      "action_required": "Finish your SNAP renewal online at abe.illinois.gov, by phone, or by mailing the form back.",
+      "deadline": "2026-11-15",
+      "phone_to_call": "1-800-843-6154",
+      "confidence": 0.96,
+      "agency": "IDHS",
+      "language_of_notice": "en"
+    },
+    "es": {
+      "program": "SNAP",
+      "notice_type": "renewal",
+      "action_required": "Completa tu renovación de SNAP en abe.illinois.gov, por teléfono, o enviando el formulario por correo.",
+      "deadline": "2026-11-15",
+      "phone_to_call": "1-800-843-6154",
+      "confidence": 0.96,
+      "agency": "IDHS",
+      "language_of_notice": "en"
+    }
+  },
+  "df3d1207cfd248be3c42784f60686090ab951e2acd53c82ee1814428281a85f7": {
+    "name": "medicaid_renewal",
+    "en": {
+      "program": "Medicaid",
+      "notice_type": "renewal",
+      "action_required": "Fill out and return the Medicaid renewal form, or renew online at abe.illinois.gov.",
+      "deadline": "2026-12-01",
+      "phone_to_call": "1-877-805-5312",
+      "confidence": 0.95,
+      "agency": "HFS",
+      "language_of_notice": "en"
+    },
+    "es": {
+      "program": "Medicaid",
+      "notice_type": "renewal",
+      "action_required": "Llena y devuelve el formulario de renovación de Medicaid, o renueva en línea en abe.illinois.gov.",
+      "deadline": "2026-12-01",
+      "phone_to_call": "1-877-805-5312",
+      "confidence": 0.95,
+      "agency": "HFS",
+      "language_of_notice": "en"
+    }
+  },
+  "a640d4ab22c06d8286e77500ab8dc7ed13ea144575cde5d51229080b672311c2": {
+    "name": "snap_request_for_info",
+    "en": {
+      "program": "SNAP",
+      "notice_type": "request_for_info",
+      "action_required": "Send your last 30 days of pay stubs and proof of child care costs. Upload them in Manage My Case or bring them to your local office.",
+      "deadline": "2026-10-30",
+      "phone_to_call": "1-800-843-6154",
+      "confidence": 0.93,
+      "agency": "IDHS",
+      "language_of_notice": "en"
+    },
+    "es": {
+      "program": "SNAP",
+      "notice_type": "request_for_info",
+      "action_required": "Envía tus talones de pago de los últimos 30 días y prueba de gastos de cuidado de niños. Súbelos en Manage My Case o llévalos a tu oficina local.",
+      "deadline": "2026-10-30",
+      "phone_to_call": "1-800-843-6154",
+      "confidence": 0.93,
+      "agency": "IDHS",
+      "language_of_notice": "en"
+    }
+  },
+  "d6e79675f967aa6e2b1e3d7e4b497a11edfc6c4d2c087d53c7a1da871c53ff8f": {
+    "name": "snap_termination",
+    "en": {
+      "program": "SNAP",
+      "notice_type": "termination",
+      "action_required": "Your SNAP is being cancelled because the renewal form was not received. You can appeal or reapply right away.",
+      "deadline": "2026-11-30",
+      "phone_to_call": "1-800-435-0774",
+      "confidence": 0.94,
+      "agency": "IDHS",
+      "language_of_notice": "en"
+    },
+    "es": {
+      "program": "SNAP",
+      "notice_type": "termination",
+      "action_required": "Tu SNAP se va a cancelar porque no recibieron el formulario de renovación. Puedes apelar o volver a aplicar ahora mismo.",
+      "deadline": "2026-11-30",
+      "phone_to_call": "1-800-435-0774",
+      "confidence": 0.94,
+      "agency": "IDHS",
+      "language_of_notice": "en"
+    }
+  },
+  "c005cbb387fc9ae8696648741af485d4cb7cfbe9c9eefebd774abb97d6b4ea4b": {
+    "name": "blurry_partial",
+    "en": {
+      "program": "unknown",
+      "notice_type": "other",
+      "action_required": "I can only see part of this letter. It looks like it is from IDHS about your benefits.",
+      "deadline": null,
+      "phone_to_call": null,
+      "confidence": 0.35,
+      "agency": "IDHS",
+      "language_of_notice": "en"
+    },
+    "es": {
+      "program": "unknown",
+      "notice_type": "other",
+      "action_required": "Solo puedo ver parte de esta carta. Parece ser de IDHS sobre tus beneficios.",
+      "deadline": null,
+      "phone_to_call": null,
+      "confidence": 0.35,
+      "agency": "IDHS",
+      "language_of_notice": "en"
+    }
+  }
+}

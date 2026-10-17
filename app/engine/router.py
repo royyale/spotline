@@ -2,6 +2,7 @@
 
 import logging
 
+from app.decoder import service as _decoder_service  # noqa: F401  (registers LETTER)
 from app.engine import commands, onboarding
 from app.engine.context import EngineContext
 from app.engine.parsing import first_word, normalize

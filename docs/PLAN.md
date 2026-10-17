@@ -15,6 +15,14 @@
 | Oct 16 | **Opportunity sourcing:** partner organizations post their own programs first; Spotline-curated listings come later as it grows. |
 | Oct 16 | **"Personal" means all four:** a family profile, a named human navigator, introduction through a trusted org, and family-set goals. |
 | Oct 16 | **Team:** solo founder for now. Bryson acts as the navigator during the pilot (concierge MVP). No partners or teammates brought in until the founder decides whether to pitch. |
+| Oct 16 | **Demo infra:** SQLite locally for the Oct 24 demo (laptop only, works offline); schema and Alembic migrations are Postgres-shaped so the pilot moves to Supabase by changing `DATABASE_URL`. |
+| Oct 16 | **Decoder on stage:** live Claude vision with a fixture fallback. Known sample notices return pre-recorded JSON if the API key is missing or the call fails, so the demo never stalls. |
+| Oct 16 | **Simulator controls:** parent phone, volunteer-site phone, navigator queue panel, clock control (time travel for reminders), reset/seed button. |
+| Oct 16 | **Programs in v1:** SNAP, Medicaid, WIC, TANF, CCAP (Illinois). Whatever is most useful to the family; all five share the same renewal-tracking model. |
+| Oct 16 | **Tooling:** uv for Python env, ruff, pytest. UUID string primary keys everywhere (safe to expose in dashboard URLs later). Conversation state lives on the `users` row. |
+| Oct 16 | **Rules findings (verify before poster):** IDHS MR 26.03 still lists *chronic* homelessness as a SNAP work-rule exemption; only non-chronic homelessness lost automatic status. HFS confirms Medicaid exemption for parents of a child under 14, but Illinois parents with a child under 18 on their case are often in the parent/caretaker group (not subject). `rules/benefits.yaml` routes youngest 14-17 on Medicaid to the navigator instead of asserting. SNAP 6-month redetermination (post Oct 23, 2025) is sourced only from a CountyCare webinar so far. |
+| Oct 16 | **Revenue model:** families never pay and data is never sold. Main customer is Medicaid health plans (first target: CountyCare), paid per renewal kept or per supported member per month. Then hospitals/clinics, then shelter/school dashboard licenses. Grants fund year one only. See section 1b. |
+| Oct 16 | **Company structure:** form a public benefit corporation (Delaware PBC) when real money or a contract arrives, not before. |
 | Open | Whether to submit to the Brandeis Pitch (video due **Oct 18**). Founder story moment for the video. First partner org. |
 
 ---
@@ -36,12 +44,44 @@ Every benefits program assumes you have a mailbox. Renewal packets, "send us thi
 Parents with school-age kids in Chicago family shelters and temporary housing. Start with **one shelter network** reached through the founder's HOPES for Kids relationships.
 
 ### Who pays
-Families never pay. Organizations that lose money or mission when a family loses coverage pay instead:
-1. **Medicaid managed care plans and safety-net hospitals.** A member lost to paperwork means lost revenue for the plan and uncompensated care for the hospital. Pricing hypothesis: per-member-per-month fee or a per-renewal-completed fee. *Validate with 2 or 3 conversations.*
-2. **Shelters, Continuum of Care agencies, and CPS Students in Temporary Living Situations (STLS) programs.** Annual license for the case-manager dashboard. Federal McKinney-Vento and CoC funds may cover it.
-3. **Philanthropy and city contracts** for the pilot year only.
+Families never pay. Full model in section 1b.
 
-Lesson from Benefits Data Trust (closed in 2024): get paid for the outcome the payer values, and don't staff for 15 benefits while being paid for 2.
+---
+
+## 1b. Revenue model and company structure
+
+**Principle:** organizations that lose money when a family loses benefits pay. Families never pay, and family data is never sold.
+
+### Revenue streams (in the order money arrives)
+| # | Customer | Why they pay | Pricing hypothesis | When |
+|---|---|---|---|---|
+| 1 | **Grants & competitions** (Brandeis Pitch $2,500, Chicago Community Trust, Polk Bros Foundation, civic-tech funds) | Fund the pilot that produces proof | Grants | Year one only. Never the whole model (BDT lesson). |
+| 2 | **Medicaid health plans** (CountyCare first; also Meridian, Blue Cross Community Health Plans, Aetna Better Health of IL, Molina) | The state pays plans monthly per member; a member lost to paperwork = lost revenue. Medicaid work reporting (Jan 2027) creates a new need to help members report hours. | Fee per renewal completed on time, **or** per-supported-member-per-month | After pilot data (spring 2027) |
+| 3 | **Hospitals & community health centers** (e.g., Cook County Health) | A patient who loses Medicaid becomes uncompensated care | Annual contract or per-patient fee | Alongside #2 |
+| 4 | **Shelters, CPS STLS, CoC agencies** | Case managers cover more families | Modest annual dashboard license (McKinney-Vento / CoC funds may pay) | Small revenue, main distribution channel |
+| 5 | **Opportunity providers** (workforce programs paid per participant, summer/youth programs) | They need to fill seats with eligible families | Per-enrollment fee | Later, with the "ladder" layer |
+
+**Guardrail for #5:** recommendations are based only on fit for the family, never on who pays. Paid placement is disclosed or not offered. Say this on stage before a judge asks.
+
+### Why we're different from Benefits Data Trust
+BDT was paid per benefit by some states while staffing for 10 to 15 benefits, and depended on philanthropy to fill the gap. Spotline gets paid for the outcome the payer values (a retained member), at a price tied to what that outcome is worth to them.
+
+### Unit economics (structure; numbers to fill in from pilot)
+- **Revenue per family** = fee per kept renewal x renewals per year (or PMPM x 12)
+- **Cost per family** = SMS/MMS + AI decoding (small) + **navigator time (the main cost)**
+- **Key ratio:** families per navigator. The technology's job is to move this from dozens to hundreds. Track it from day one of the pilot.
+- **Payer ROI to show:** value of a retained member-year to the plan vs. our fee. *Get the plan's own estimate in the first CountyCare conversation.*
+
+### Path to revenue
+1. **Now to spring 2027:** free pilot, grant-funded, founder as navigator, 15 to 25 families. Track renewals kept, benefit $ protected, families per navigator hour.
+2. **Then:** take results to CountyCare and propose a paid pilot.
+3. **Then:** contract, add plans, expand to other cities. Every state is implementing the same Medicaid work rules, which is the national path.
+
+### Company structure
+- **Decision:** public benefit corporation (Delaware PBC). It's a for-profit company with the mission written into its charter.
+- **Why:** founder owns equity; investors can invest; health plans can sign vendor contracts; the mission is legally protected; many foundations fund PBCs, and a fiscal sponsor can take nonprofit-only grants.
+- **When:** incorporate only when real money or a contract arrives (paid pilot, investor, or a grant that requires an entity). Use the Brandeis Asper Center to find free legal help. *Not legal advice; confirm with counsel.*
+- **Judge answer:** "We'll form a public benefit corporation. It lets us sell to health plans and raise investment like a normal company, while legally locking in our mission to the families we serve."
 
 ---
 
