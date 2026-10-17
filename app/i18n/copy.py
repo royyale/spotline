@@ -121,16 +121,16 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "work_rule_subject": {
         "en": (
-            "With no child 13 or under at home, {program} asks for {hours} hours a month of "
-            "work or volunteering, unless an exemption fits you (pregnancy, a disability, "
-            "chronic homelessness). Text HOURS to track hours, or HELP if you think you're "
-            "exempt. {disclaimer}"
+            "Heads up: with no child 13 or under at home, {program} asks for {hours} hours a "
+            "month of work or volunteering, unless an exception fits you (pregnant, a disability, "
+            "or without a home for a long time). I can track hours. Text HOURS, or HUMAN if you "
+            "think an exception fits. {disclaimer}"
         ),
         "es": (
-            "Sin un hijo de 13 años o menos en casa, {program} pide {hours} horas al mes de "
-            "trabajo o voluntariado, a menos que tengas una exención (embarazo, discapacidad, "
-            "falta de vivienda crónica). Escribe HORAS para anotar horas, o AYUDA si crees que "
-            "estás exento. {disclaimer}"
+            "Aviso: sin un hijo de 13 años o menos en casa, {program} pide {hours} horas al mes "
+            "de trabajo o voluntariado, a menos que tengas una excepción (embarazo, discapacidad, "
+            "o mucho tiempo sin vivienda). Puedo anotar horas. Escribe HORAS, o PERSONA si crees "
+            "que una excepción te aplica. {disclaimer}"
         ),
     },
     "work_rule_exempt": {
@@ -145,12 +145,14 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "work_rule_navigator": {
         "en": (
-            "Whether the {program} work rule applies to you depends on your case type. "
-            "{navigator_name} will check and text you. {disclaimer}"
+            "Whether the {program} work rule applies to you depends on how your {program} is set "
+            "up, and I'm not sure. I'm an AI, so {navigator_name}, a real person, will check and "
+            "text you. {disclaimer}"
         ),
         "es": (
-            "Si la regla de trabajo de {program} aplica para ti depende de tu tipo de caso. "
-            "{navigator_name} lo revisará y te escribirá. {disclaimer}"
+            "Si la regla de trabajo de {program} aplica para ti depende de cómo está armado tu "
+            "{program}, y no estoy segura. Soy una IA, así que {navigator_name}, una persona "
+            "real, lo revisará y te escribirá. {disclaimer}"
         ),
     },
     "work_rule_not_yet": {
@@ -184,14 +186,14 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "help": {
         "en": (
-            "Spotline help. Text LETTER, HOURS, DATES or MENU. To reach a person: "
-            "{navigator_name} at {navigator_phone}. Text STOP to end. Text DELETE to erase your "
-            "data."
+            "Spotline help. I'm an AI helper. Text MENU for what I can do, HUMAN to reach "
+            "{navigator_name} ({navigator_phone}), WHAT DO YOU KNOW to see what I remember, STOP "
+            "to end, DELETE to erase everything."
         ),
         "es": (
-            "Ayuda de Spotline. Escribe CARTA, HORAS, FECHAS o MENU. Para hablar con una "
-            "persona: {navigator_name} al {navigator_phone}. STOP para terminar. BORRAR para "
-            "borrar tus datos."
+            "Ayuda de Spotline. Soy una IA. Escribe MENU para ver qué hago, PERSONA para hablar "
+            "con {navigator_name} ({navigator_phone}), QUE SABES para ver lo que recuerdo, STOP "
+            "para terminar, BORRAR para borrar todo."
         ),
     },
     "stop_ack": {
@@ -215,9 +217,10 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         "es": "OK, no se borró nada.",
     },
     "unknown": {
-        "en": "Sorry, I didn't get that. Text MENU to see what I can do, or HELP for a person.",
+        "en": "I didn't quite catch that. Text MENU to see what I can do, or HUMAN for a person.",
         "es": (
-            "Perdón, no entendí. Escribe MENU para ver qué puedo hacer, o AYUDA para una persona."
+            "No entendí bien. Escribe MENU para ver qué puedo hacer, o PERSONA para hablar con "
+            "alguien."
         ),
     },
     "language_switched": {
@@ -230,12 +233,12 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "handoff_created": {
         "en": (
-            "I've asked {navigator_name} to look at this. They'll text you soon. If you can't "
-            "wait, call {navigator_phone}."
+            "I'm an AI, so for this one I'm bringing in {navigator_name}, a real person on our "
+            "team. They'll text you soon. If you can't wait, call {navigator_phone}."
         ),
         "es": (
-            "Le pedí a {navigator_name} que revise esto. Te escribirá pronto. Si no puedes "
-            "esperar, llama al {navigator_phone}."
+            "Soy una IA, así que para esto traigo a {navigator_name}, una persona real de nuestro "
+            "equipo. Te escribirá pronto. Si no puedes esperar, llama al {navigator_phone}."
         ),
     },
     "ask_add_program": {
@@ -276,22 +279,22 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "reminder_t7": {
         "en": (
-            "{name}, 1 week left for your {program} renewal, due {date}. Done already? "
-            "Reply DONE. Need help? Call {phone} or text HELP."
+            "{name}, 1 week left for your {program} renewal, due {date}. Reply DONE if it's "
+            "already in, or HUMAN if you'd like help with it. No rush either way."
         ),
         "es": (
-            "{name}, falta 1 semana para tu renovación de {program}, vence el {date}. "
-            "¿Ya la hiciste? Responde LISTO. ¿Necesitas ayuda? Llama al {phone} o escribe AYUDA."
+            "{name}, falta 1 semana para tu renovación de {program}, vence el {date}. Responde "
+            "LISTO si ya la hiciste, o PERSONA si quieres ayuda. Sin prisa."
         ),
     },
     "reminder_t2": {
         "en": (
-            "{name}, your {program} renewal is due in 2 days ({date}). If you miss it your "
-            "benefits can stop. {navigator_name} can help today: {navigator_phone}."
+            "{name}, 2 days left: your {program} renewal is due {date}. Want help with it today? "
+            "{navigator_name} is at {navigator_phone}. Reply DONE if it's already in."
         ),
         "es": (
-            "{name}, tu renovación de {program} vence en 2 días ({date}). Si la pierdes, tus "
-            "beneficios pueden parar. {navigator_name} te puede ayudar hoy: {navigator_phone}."
+            "{name}, faltan 2 días: tu renovación de {program} vence el {date}. ¿Quieres ayuda "
+            "hoy? {navigator_name} está en {navigator_phone}. Responde LISTO si ya la hiciste."
         ),
     },
     "letter_prompt": {
@@ -418,8 +421,12 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         "es": "Responda YES para confirmar o NO si las horas no son correctas.",
     },
     "hours_confirmed": {
-        "en": "{site} confirmed your {hours} hours. {verified} of {required} confirmed this month.",
-        "es": "{site} confirmó tus {hours} horas. {verified} de {required} confirmadas este mes.",
+        "en": (
+            "{site} confirmed your {hours} hours. {verified} of {required} confirmed this month. 💛"
+        ),
+        "es": (
+            "{site} confirmó tus {hours} horas. {verified} de {required} confirmadas este mes. 💛"
+        ),
     },
     "hours_denied": {
         "en": (
@@ -504,9 +511,12 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "question_also_forwarded": {
         "en": (
-            "Since it depends on your case, I also sent this to {navigator_name} to double-check."
+            "Since it depends on your situation, I also sent this to {navigator_name} to "
+            "double-check."
         ),
-        "es": "Como depende de tu caso, también se lo envié a {navigator_name} para revisarlo.",
+        "es": (
+            "Como depende de tu situación, también se lo envié a {navigator_name} para revisarlo."
+        ),
     },
     "navigator_reply": {
         "en": "From {navigator_name}: {message}",
@@ -536,6 +546,177 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     "nudge_skip": {
         "en": "OK, skipped. I'll only text you about things that fit what you asked for.",
         "es": "OK, saltado. Solo te escribiré sobre cosas que encajen con lo que pediste.",
+    },
+    "crisis_self_harm": {
+        "en": (
+            "I'm really glad you told me. You matter. If you're thinking about hurting yourself, "
+            "please call or text 988 right now (free, 24/7). I'm an AI, so I'm also asking "
+            "{navigator_name}, a real person on our team, to reach you today."
+        ),
+        "es": (
+            "Me alegra que me lo dijeras. Tú importas. Si piensas en hacerte daño, llama o envía "
+            "un texto al 988 ahora (gratis, 24/7, en español). Soy una IA, así que también le pido "
+            "a {navigator_name}, una persona real de nuestro equipo, que te contacte hoy."
+        ),
+    },
+    "crisis_dv": {
+        "en": (
+            "I'm so sorry. You don't deserve that, and it's not your fault. The National DV "
+            "Hotline is 1-800-799-7233 (or text START to 88788), any time. If you're in danger "
+            "now, call 911. I'm an AI, so I'm also asking {navigator_name} to reach you today."
+        ),
+        "es": (
+            "Lo siento mucho. No mereces eso y no es tu culpa. La Línea Nacional contra la "
+            "Violencia Doméstica: 1-800-799-7233 (en español), a cualquier hora. Si estás en "
+            "peligro ahora, llama al 911. Soy una IA; también le pido a {navigator_name} que te "
+            "contacte hoy."
+        ),
+    },
+    "crisis_child": {
+        "en": (
+            "Thank you for telling me. If a child is in danger right now, call 911. For help "
+            "keeping a child safe in Illinois, the DCFS line is 1-800-252-2873, 24/7. I'm an AI, "
+            "so I'm asking {navigator_name}, a real person, to reach you today."
+        ),
+        "es": (
+            "Gracias por decírmelo. Si un niño está en peligro ahora, llama al 911. Para ayuda en "
+            "Illinois, la línea de DCFS es 1-800-252-2873, 24/7. Soy una IA, así que le pido a "
+            "{navigator_name}, una persona real, que te contacte hoy."
+        ),
+    },
+    "crisis_danger": {
+        "en": (
+            "I'm here. If you're in danger right now, please call 911. If you're safe for the "
+            "moment, tell me a little more and I'll get {navigator_name}, a real person on our "
+            "team, to reach you today. I'm an AI, and this one needs a person."
+        ),
+        "es": (
+            "Estoy aquí. Si estás en peligro ahora, llama al 911. Si estás a salvo por ahora, "
+            "cuéntame un poco más y haré que {navigator_name}, una persona real de nuestro "
+            "equipo, te contacte hoy. Soy una IA y esto necesita una persona."
+        ),
+    },
+    "crisis_medical": {
+        "en": (
+            "Please call 911 right now if someone can't breathe, is unconscious, or is bleeding "
+            "badly. I'm an AI, and I'm asking {navigator_name} to check on you today."
+        ),
+        "es": (
+            "Llama al 911 ahora mismo si alguien no puede respirar, está inconsciente o sangra "
+            "mucho. Soy una IA, y le pido a {navigator_name} que te contacte hoy."
+        ),
+    },
+    "remembered": {
+        "en": "Got it, I'll remember {label}: {value}. 💛 Reply NO if that's not right.",
+        "es": "Listo, recordaré {label}: {value}. 💛 Responde NO si no es correcto.",
+    },
+    "what_do_you_know_intro": {
+        "en": "Here's everything I've got about you:\n{lines}\nText FORGET to remove any of it.",
+        "es": "Esto es todo lo que tengo sobre ti:\n{lines}\nEscribe OLVIDAR para quitar algo.",
+    },
+    "what_do_you_know_nothing": {
+        "en": "I don't have anything stored about you yet besides your phone number.",
+        "es": "Todavía no tengo nada guardado sobre ti aparte de tu número de teléfono.",
+    },
+    "forget_prompt": {
+        "en": "What should I forget? Reply a number:\n{lines}\n0 Never mind",
+        "es": "¿Qué quieres que olvide? Responde un número:\n{lines}\n0 Nada",
+    },
+    "forget_done": {
+        "en": "Done. I no longer have {label}.",
+        "es": "Listo. Ya no tengo {label}.",
+    },
+    "q_name": {
+        "en": (
+            "What should I call you? It just makes my texts friendlier. (Totally fine to say skip.)"
+        ),
+        "es": "¿Cómo te llamo? Solo hace mis textos más amigables. (Puedes decir saltar.)",
+    },
+    "q_kids_ages": {
+        "en": (
+            "Mind telling me your kids' ages? It helps me find programs that fit them. (Totally "
+            "fine to say skip.)"
+        ),
+        "es": (
+            "¿Me dices las edades de tus hijos? Me ayuda a encontrar programas que les queden. "
+            "(Puedes decir saltar.)"
+        ),
+    },
+    "q_youngest": {
+        "en": (
+            "Mind telling me how old your youngest is? It tells me whether the new work rules "
+            "apply to you. (Totally fine to say skip.)"
+        ),
+        "es": (
+            "¿Me dices la edad de tu hijo menor? Me dice si las nuevas reglas de trabajo aplican "
+            "para ti. (Puedes decir saltar.)"
+        ),
+    },
+    "q_neighborhood": {
+        "en": (
+            "What part of Chicago are you in these days? Just the neighborhood, so I can find "
+            "things close by. (Totally fine to say skip.)"
+        ),
+        "es": (
+            "¿En qué parte de Chicago estás ahora? Solo el barrio, para buscar cosas cerca. "
+            "(Puedes decir saltar.)"
+        ),
+    },
+    "q_program": {
+        "en": (
+            "Which one should I watch first? 1 SNAP (food) 2 Medicaid (health) 3 WIC 4 TANF "
+            "5 CCAP (child care), or just tell me."
+        ),
+        "es": (
+            "¿Cuál vigilo primero? 1 SNAP (comida) 2 Medicaid (salud) 3 WIC 4 TANF 5 CCAP "
+            "(cuidado de niños), o solo dímelo."
+        ),
+    },
+    "q_renewal_date": {
+        "en": (
+            "Do you know when your {program} renews? Reply a date like 11/15, or snap a photo of "
+            "any letter about it and I'll find the date. (Skip is fine too.)"
+        ),
+        "es": (
+            "¿Sabes cuándo se renueva tu {program}? Responde una fecha como 11/15, o manda foto "
+            "de cualquier carta y yo encuentro la fecha. (También puedes saltar.)"
+        ),
+    },
+    "skipped_ok": {
+        "en": "No problem. I'm here when you're ready.",
+        "es": "No hay problema. Aquí estoy cuando quieras.",
+    },
+    "celebrate_date_set": {
+        "en": (
+            "Done: your {program} renewal is {date}. I'll text you 30, 14, 7 and 2 days before so "
+            "nothing sneaks up on you. 🎉"
+        ),
+        "es": (
+            "Listo: tu renovación de {program} es el {date}. Te escribiré 30, 14, 7 y 2 días "
+            "antes para que nada te tome por sorpresa. 🎉"
+        ),
+    },
+    "celebrate_hours_goal": {
+        "en": "You hit {required} confirmed hours this month. That's the whole requirement. 🎉",
+        "es": "Llegaste a {required} horas confirmadas este mes. Es todo el requisito. 🎉",
+    },
+    "celebrate_renewal_done": {
+        "en": (
+            "Your {program} is renewed. That's a big one. 🎉 Do you know the new renewal date? "
+            "Reply it, snap the letter, or skip."
+        ),
+        "es": (
+            "Tu {program} está renovado. Eso es grande. 🎉 ¿Sabes la nueva fecha? Respóndela, "
+            "manda foto de la carta, o salta."
+        ),
+    },
+    "celebrate_approval": {
+        "en": "That's an approval. 🎉 Nice work getting it done.",
+        "es": "Es una aprobación. 🎉 Bien hecho.",
+    },
+    "renewal_done_which": {
+        "en": "Which one got renewed?\n{lines}",
+        "es": "¿Cuál se renovó?\n{lines}",
     },
 }
 

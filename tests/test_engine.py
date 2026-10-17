@@ -24,8 +24,8 @@ def test_full_onboarding_english(db, sms):
     replies = p.send("3")  # youngest 14-17
     assert "You're set, Tasha" in replies[0]
     # SNAP: subject to 80 hours unless exempt. Medicaid: unclear case -> navigator, never a guess.
-    assert "80 hours" in replies[1] and "SNAP" in replies[1] and "exemption" in replies[1]
-    assert "depends on your case type" in replies[2] and "Medicaid" in replies[2]
+    assert "80 hours" in replies[1] and "SNAP" in replies[1] and "exception" in replies[1]
+    assert "depends on how your Medicaid" in replies[2] and "a real person" in replies[2]
     assert "not legal advice" in replies[1]
     assert db.scalar(select(Handoff)) is not None
 
@@ -121,7 +121,7 @@ def test_dates_and_add(db, sms):
 def test_medicaid_14_17_creates_handoff(db, sms):
     p = Phone(db, sms, now=datetime(2027, 2, 1, 9, 0, tzinfo=CHICAGO))
     replies = p.onboard(programs="2", dates=("6/1",), age="3")
-    assert "depends on your case type" in replies[1]
+    assert "depends on how your Medicaid" in replies[1]
     assert db.scalar(select(Handoff)) is not None
 
 
@@ -129,7 +129,7 @@ def test_language_switch_and_unknown(db, sms):
     p = Phone(db, sms)
     p.onboard()
     assert "español" in p.send("SPANISH")[0]
-    assert "no entendí" in p.send("asdf")[0]
+    assert "entendí bien" in p.send("asdf")[0]
     assert "English" in p.send("ENGLISH")[0]
 
 

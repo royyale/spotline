@@ -134,6 +134,10 @@ def nudge_user(ctx: EngineContext, user: User) -> Nudge | None:
 
 def run_nudges(ctx: EngineContext) -> int:
     """Daily job: one nudge per eligible family. Returns how many went out."""
+    from app.reminders.service import in_quiet_hours
+
+    if in_quiet_hours(ctx.now):
+        return 0
     sent = 0
     for user in ctx.db.scalars(select(User).where(User.deleted_at.is_(None))):
         if nudge_user(ctx, user) is not None:

@@ -24,16 +24,22 @@ def offer_undo(ctx: EngineContext, user: User, kind: str, **payload) -> str:
 
 
 def _undo_available(ctx: EngineContext, user: User, inbound: InboundMessage) -> None:
+    from app.engine.facts import confirm_pending, forget_pending
     from app.engine.parsing import normalize
     from app.engine.router import _dispatch
 
     undo = dict(user.conversation_data.get("undo") or {})
     clear_state_data(user, "active")
     if normalize(inbound.body) not in NO_WORDS:
+        confirm_pending(user, ctx.now)  # they saw it and didn't object: now it's theirs
         _dispatch(ctx, user, inbound, is_new=False)
         return
     lang = user.language.value
     kind = undo.get("kind")
+    if kind == "fact":
+        forget_pending(user)
+        ctx.send(user, t("delete_cancel", lang))
+        return
     if kind == "benefit_added":
         b = ctx.db.get(Benefit, undo["benefit_id"])
         if b is not None:

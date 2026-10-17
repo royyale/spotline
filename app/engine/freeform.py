@@ -41,6 +41,15 @@ def handle_free_text(ctx: EngineContext, user: User, inbound: InboundMessage) ->
     if result is None:
         return False
     log.info("intent=%s confidence=%.2f", result.intent, result.confidence)
+    if result.intent == "crisis" and result.confidence >= CONFIDENT:
+        from app.engine.router import _crisis
+
+        _crisis(ctx, user, "danger", text)
+        return True
+    if result.kids_ages and result.intent not in ("crisis", "unknown"):
+        reflect_kids_ages(ctx, user, result.kids_ages)
+        if result.intent in ("yes", "no", "greeting"):
+            return True
     if result.intent in ("unknown", "yes", "no") or result.confidence < GUESS:
         return False
     if result.confidence < CONFIDENT:
@@ -143,7 +152,29 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
 
         set_goal(ctx, user, r.goal)
         return
+    if intent == "renewal_done":
+        commands.COMMANDS["DONE"](ctx, user, inbound)
+        return
     ctx.send(user, t("unknown", lang))
+
+
+def reflect_kids_ages(ctx: EngineContext, user: User, ages_text: str) -> None:
+    """'my son's 9' -> remember kids_ages (unconfirmed) and set the youngest band if derivable."""
+    import re
+
+    from app.engine.facts import FACT_KEYS, remember
+
+    ages = [int(a) for a in re.findall(r"\d{1,2}", ages_text) if int(a) < 30]
+    remember(ctx, user, "kids_ages", ages_text)
+    if ages:
+        y = min(ages)
+        band = "under_6" if y < 6 else "6_13" if y <= 13 else "14_17" if y <= 17 else "18_plus"
+        user.youngest_child_age_band = AgeBand(band)
+    ctx.send(
+        user,
+        t("remembered", user.language.value, label=FACT_KEYS["kids_ages"][0], value=ages_text),
+    )
+    set_state(user, "undo_available", undo={"kind": "fact"})
 
 
 def _add_program(ctx: EngineContext, user: User, r: IntentResult) -> None:

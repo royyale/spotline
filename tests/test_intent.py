@@ -119,7 +119,7 @@ def test_guess_declined_falls_through(db, sms):
 
 def test_unknown_and_greeting(db, sms):
     p = _tasha(db, sms)
-    assert "didn't get that" in p.send("asdfgh")[0]
+    assert "didn't quite catch" in p.send("asdfgh")[0]
     assert "Hi Tasha" in p.send("thanks so much")[0]
 
 
@@ -128,4 +128,4 @@ def test_spanish_users_stay_on_keywords(db, sms):
     p = Phone(db, sms)
     p.onboard(lang="2", programs="1", dates=("11/15",), age="3", name="Maria")
     r = p.send("when is my snap due")
-    assert "no entendí" in r[0]
+    assert "entendí bien" in r[0]

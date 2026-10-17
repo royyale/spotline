@@ -31,6 +31,8 @@ Intent = Literal[
     "talk_to_person",  # wants a human
     "menu",  # what can you do
     "set_goal",  # looking for work, training, housing, a kids program
+    "renewal_done",  # says they finished/renewed/got approved
+    "crisis",  # danger, abuse, self-harm, a child at risk, medical emergency (backstop)
     "yes",
     "no",
     "unknown",
@@ -55,6 +57,9 @@ class IntentResult(BaseModel):
     site_name: str | None = Field(default=None, description="Where the hours happened, verbatim.")
     youngest_child_band: Literal["under_6", "6_13", "14_17", "18_plus", "none"] | None = None
     goal: Literal["job", "training", "kids_program", "housing"] | None = None
+    kids_ages: str | None = Field(
+        default=None, description="Ages of their kids as stated, e.g. '9 and 15'. Verbatim."
+    )
     question: str | None = Field(default=None, description="The question, rephrased in one line.")
 
 
@@ -70,7 +75,9 @@ home. Program names: food stamps / LINK card / EBT mean SNAP; medical card / Hea
 CountyCare / Meridian mean Medicaid; cash assistance means TANF; child care help means CCAP.
 
 Asking whether a job, class, training, housing, or a program for their kids exists for them is \
-set_goal (with the goal slot), not ask_question. Questions about benefit rules are ask_question.
+set_goal (with the goal slot), not ask_question. Questions about benefit rules are ask_question. \
+Saying a renewal went through, got approved, or is done is renewal_done. Any sign of danger, \
+abuse, self-harm, a child at risk, or a medical emergency is crisis, even if unsure.
 
 Confidence is how sure you are the intent is right. Short or vague texts get low confidence. \
 Anything that could be read two ways gets below 0.6. Never put a Social Security number, case \

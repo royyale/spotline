@@ -97,8 +97,12 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
         program_key = data["current_program"]
         pending = list(data.get("pending_programs", []))
         label = program_label(ctx, program_key, lang)
-        if n == "SKIP" or n == "NO SE" or n == "NO":
-            _add_benefit(ctx, user, program_key, None)
+        existing = None
+        if data.get("replace_existing"):
+            existing = next((b for b in user.benefits if b.program.value == program_key), None)
+        if n in ("SKIP", "NO SE", "NO", "SALTAR", "NOT SURE", "IDK", "I DONT KNOW"):
+            if existing is None:
+                _add_benefit(ctx, user, program_key, None)
             ctx.send(user, t("renewal_skipped", lang, program=label))
         else:
             d = parse_date(text, ctx.today)
@@ -108,8 +112,13 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
             if d is None:
                 ctx.send(user, t("bad_date", lang))
                 return
-            _add_benefit(ctx, user, program_key, d)
-            ctx.send(user, t("renewal_recorded", lang, program=label, date=fmt_date(d, lang)))
+            if existing is None:
+                _add_benefit(ctx, user, program_key, d)
+            else:
+                existing.renewal_date = d
+                ctx.db.flush()
+                schedule_reminders(existing, ctx.now, ctx.rules)
+            ctx.send(user, t("celebrate_date_set", lang, program=label, date=fmt_date(d, lang)))
         _next_date_or_finish(ctx, user, pending)
         return
 

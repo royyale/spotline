@@ -14,6 +14,12 @@ from app.rules.loader import Rules
 log = logging.getLogger(__name__)
 
 SEND_HOUR_LOCAL = 10  # 10am Chicago, a humane time to get a text
+QUIET_START, QUIET_END = 21, 8  # VOICE.md section 5: no unprompted texts 9pm to 8am
+
+
+def in_quiet_hours(now: datetime) -> bool:
+    hour = now.astimezone(CHICAGO).hour
+    return hour >= QUIET_START or hour < QUIET_END
 
 
 def schedule_reminders(benefit: Benefit, now: datetime, rules: Rules) -> list[Reminder]:
@@ -48,6 +54,8 @@ def send_due_reminders(ctx) -> int:
     """Send every reminder whose time has come. Returns how many went out."""
     from app.engine.parsing import fmt_date
 
+    if in_quiet_hours(ctx.now):
+        return 0
     sent = 0
     for r in due_reminders(ctx.db, ctx.now):
         user = r.benefit.user

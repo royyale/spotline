@@ -296,5 +296,21 @@
       "confidence": 0.85,
       "question": "Can I get a free bus pass?"
     }
+  },
+  {
+    "text": "my kids are 9 and 15",
+    "expected": {
+      "intent": "greeting",
+      "confidence": 0.7,
+      "kids_ages": "9 and 15"
+    }
+  },
+  {
+    "text": "my snap got approved!",
+    "expected": {
+      "intent": "renewal_done",
+      "confidence": 0.9,
+      "program": "SNAP"
+    }
   }
 ]

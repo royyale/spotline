@@ -3,7 +3,7 @@
 import logging
 
 from app.decoder import service as _decoder_service  # noqa: F401  (registers LETTER)
-from app.engine import commands, freeform, onboarding
+from app.engine import commands, crisis, freeform, onboarding
 from app.engine import undo as _undo  # noqa: F401  (registers undo_available)
 from app.engine.context import EngineContext
 from app.engine.parsing import first_word, normalize
@@ -53,6 +53,13 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
     word = first_word(text)
     n = normalize(text)
     lang = user.language.value
+
+    # 0. Safety before everything else (VOICE.md section 5). Even after STOP: a crisis reply is
+    # a response to the person, not marketing, and a human follows up.
+    signal = crisis.detect(text)
+    if signal is not None:
+        _crisis(ctx, user, signal.category, text)
+        return
 
     # 1. Carrier-required keywords always win.
     if word in STOP_WORDS:
@@ -125,7 +132,7 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
     if inbound.media_urls and "LETTER" in commands.COMMANDS:
         commands.COMMANDS["LETTER"](ctx, user, inbound)
         return
-    cmd = commands.ALIASES.get(word)
+    cmd = commands.PHRASES.get(n) or commands.ALIASES.get(word)
     handler = commands.COMMANDS.get(cmd) if cmd else None
     if handler is not None:
         handler(ctx, user, inbound)
@@ -134,6 +141,17 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
     if freeform.handle_free_text(ctx, user, inbound):
         return
     ctx.send(user, t("unknown", lang))
+
+
+def _crisis(ctx: EngineContext, user: User, category: str, text: str) -> None:
+    from app.models import HandoffKind
+
+    lang = user.language.value
+    ctx.send(user, t(crisis.COPY_KEY[category], lang, navigator_name=ctx.settings.navigator_name))
+    h = commands.create_handoff(
+        ctx, user, f"CRISIS ({category}): {text[:200]}", kind=HandoffKind.crisis, urgent=True
+    )
+    log.warning("urgent handoff %s created (%s)", h.id, category)
 
 
 def _erase(ctx: EngineContext, user: User) -> None:

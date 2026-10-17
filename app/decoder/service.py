@@ -90,6 +90,8 @@ def handle_photo(ctx: EngineContext, user: User, inbound: InboundMessage) -> Doc
     doc.confidence = decoded.confidence
     doc.extracted_json = decoded.model_dump(mode="json")
     ctx.send(user, _reply_for(ctx, user, decoded))
+    if decoded.notice_type == "approval" and not decoded.needs_handoff:
+        ctx.send(user, t("celebrate_approval", lang))
 
     if decoded.needs_handoff:
         reason = (

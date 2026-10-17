@@ -337,6 +337,8 @@ def handle_site_reply(ctx: EngineContext, inbound: InboundMessage, phone_e164: s
                 required=required,
             ),
         )
+        if required and verified >= required and verified - v.hours_entry.hours < required:
+            ctx.send(user, t("celebrate_hours_goal", user.language.value, required=required))
     elif n in ("NO", "N", "DENY"):
         v.status = VerificationStatus.denied
         v.resolved_at = ctx.now
