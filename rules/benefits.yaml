@@ -1,0 +1,182 @@
+# Spotline benefit rules: Illinois, v1.
+#
+# RULE (CLAUDE.md #1): these entries decide. The LLM only explains. Every entry that states a
+# rule carries `source_url` and `last_verified`. `verification` is `official` when the source is
+# the administering agency, `secondary` when it is a partner/legal-aid summary that still needs
+# an official citation. Treat `secondary` entries as "confirm before the pilot".
+#
+# Age bands refer to the YOUNGEST child in the household: under_6, 6_13, 14_17, 18_plus, none.
+
+version: 1
+state: IL
+last_reviewed: 2026-10-16
+
+reminders:
+  # Days before the renewal date that we text. 2 days is the "last chance" message.
+  offsets_days: [30, 14, 7, 2]
+
+general:
+  abe_url: https://abe.illinois.gov
+  abe_phone: "1-800-843-6154"
+  abe_tty: "1-866-324-5553"
+  fcrc_locator_url: https://www.dhs.state.il.us/page.aspx?module=12
+  disclaimer:
+    en: "This is not legal advice. Text HELP or call {navigator_name} at {navigator_phone}."
+    es: "Esto no es consejo legal. Envía AYUDA o llama a {navigator_name} al {navigator_phone}."
+  source_url: https://hfs.illinois.gov/medicalclients/medicaidguide/hr1customernotices.html
+  last_verified: 2026-10-16
+  verification: official
+
+programs:
+  SNAP:
+    name: { en: "SNAP (food benefits)", es: "SNAP (beneficios de comida)" }
+    agency: IDHS
+    help_phone: "1-800-843-6154"
+    help_url: https://abe.illinois.gov
+    renewal:
+      # Households certified after Oct 23, 2025 get a full redetermination every 6 months with no
+      # mid-point report. Older-adult households on 24-month periods are not affected.
+      period_months: 6
+      how: "Manage My Case at abe.illinois.gov, call 1-800-843-6154, mail the form, or drop it at a DHS Family Community Resource Center."
+      grace_note: "If you miss the date your SNAP stops. You can reapply, but there may be a gap."
+      source_url: https://countycare.com/wp-content/uploads/ICTEH-SNAP-Changes-Deep-Dive-Webinar_12.12.25_Final.pdf
+      last_verified: 2026-10-16
+      verification: secondary
+      verify_note: "IDHS policy memo 'Reinstatement of Six-Month Redetermination Process and EZ REDE for SNAP' (10/23/25) not found online; confirm with IDHS."
+    work_requirement:
+      applies: true
+      effective_date: 2026-02-01
+      adult_age_min: 18
+      adult_age_max: 64
+      hours_per_month: 80
+      # Exempt if the SNAP household includes a child age 13 or younger.
+      exempt_youngest_child_bands: ["under_6", "6_13"]
+      subject_youngest_child_bands: ["14_17", "18_plus", "none"]
+      qualifying_activities: [work, volunteer, training]
+      activity_note: "Paid or unpaid work, an approved work program like SNAP E&T, or community service with a community organization. Any mix that adds up to 80 hours."
+      other_exemptions:
+        - "age 65 or older"
+        - "pregnant"
+        - "a physical or mental condition that limits work"
+        - "chronically homeless (non-chronic homelessness is no longer automatic; case by case)"
+        - "American Indian or Alaska Native"
+        - "receiving TANF and meeting TANF work rules"
+      time_limit:
+        months_allowed: 3
+        period_start: 2024-01-01
+        period_end: 2026-12-31
+        note: "Only 3 months of SNAP in the 3-year period unless you meet the hours or are exempt. Waiver ended Jan 31, 2026."
+      report_how: "Report hours or an exemption in Manage My Case, by calling 1-800-843-6154, or at a Family Community Resource Center."
+      source_url: https://www.dhs.state.il.us/page.aspx?item=174187
+      secondary_source_url: https://www.dhs.state.il.us/page.aspx?item=176106
+      last_verified: 2026-10-16
+      verification: official
+
+  Medicaid:
+    name: { en: "Medicaid (health coverage)", es: "Medicaid (cobertura de salud)" }
+    agency: HFS
+    help_phone: "1-877-805-5312"
+    help_url: https://abe.illinois.gov
+    renewal:
+      period_months: 12
+      # ACA adults move to 6-month renewals after their first redetermination in 2027.
+      period_months_aca_adult_from: 2027-01-01
+      period_months_aca_adult: 6
+      how: "Renew in Manage My Case at abe.illinois.gov or return the mailed form. Your due date is under 'Benefit Details'."
+      grace_note: "If you do not respond, coverage ends a month after the due date. Keep your address updated so the form reaches you."
+      source_url: https://hfs.illinois.gov/info/fedresctr/faqshowwillfedchimpactmedicaid.html
+      last_verified: 2026-10-16
+      verification: official
+    work_requirement:
+      applies: true
+      effective_date: 2027-01-01
+      adult_age_min: 19
+      adult_age_max: 64
+      hours_per_month: 80
+      income_alternative_monthly_usd: 580
+      # Exempt if parent/guardian/caretaker of a dependent child under 14.
+      exempt_youngest_child_bands: ["under_6", "6_13"]
+      subject_youngest_child_bands: ["18_plus", "none"]
+      # Parents with a child under 18 on their case are usually in the parent/caretaker group,
+      # which is NOT the ACA adult group and is not subject. Whether a given parent is in the
+      # ACA adult group depends on income, so we never assert it: hand off to the navigator.
+      navigator_youngest_child_bands: ["14_17"]
+      qualifying_activities: [work, volunteer, training]
+      activity_note: "80 hours a month of work, volunteering, a work program, or school at least half time, in any mix. Earning $580 or more in a month also counts."
+      other_exemptions:
+        - "pregnant or postpartum"
+        - "former foster youth under 26"
+        - "medically frail (disability, serious illness, substance use or mental health condition)"
+        - "receiving Medicare"
+        - "American Indian or Alaska Native"
+        - "100% disabled veteran"
+        - "receiving TANF and meeting TANF work rules"
+      compliance_note: "In Illinois you need to meet or be exempt for one month per eligibility period."
+      report_how: "Report in Manage My Case at abe.illinois.gov or call 1-877-805-5312."
+      source_url: https://hfs.illinois.gov/info/fedresctr/faqshowwillfedchimpactmedicaid.html
+      last_verified: 2026-10-16
+      verification: official
+
+  WIC:
+    name: { en: "WIC (food for moms and kids under 5)", es: "WIC (comida para mamás y niños menores de 5)" }
+    agency: IDHS
+    help_phone: "1-844-901-0962"
+    help_url: https://www.dhs.state.il.us/page.aspx?item=31907
+    renewal:
+      # Certification periods run 6 to 12 months depending on category (infant, child, woman).
+      period_months: 6
+      how: "Call your WIC clinic to book a recertification visit. Bring photo ID, proof of income for the last 30 days, and ID for each person on WIC."
+      grace_note: "If you miss the visit, benefits stop until you recertify."
+      source_url: https://www.dhs.state.il.us/page.aspx?item=31907
+      last_verified: 2026-10-16
+      verification: secondary
+      verify_note: "Illinois category-specific certification lengths need an IDHS WIC policy citation."
+    work_requirement:
+      applies: false
+
+  TANF:
+    name: { en: "TANF (cash assistance)", es: "TANF (ayuda en efectivo)" }
+    agency: IDHS
+    help_phone: "1-800-843-6154"
+    help_url: https://abe.illinois.gov
+    renewal:
+      period_months: 12
+      how: "IDHS mails form IL 444-4002C in the 12th month. Return it and complete the REDE interview."
+      grace_note: "If you miss it, cash stops."
+      source_url: https://www.dhs.state.il.us/?item=17339
+      last_verified: 2026-10-16
+      verification: official
+    work_requirement:
+      applies: true
+      effective_date: 2015-01-01
+      hours_per_week: 30
+      hours_per_week_if_youngest_under_6: 20
+      hours_per_month: 120
+      qualifying_activities: [work, training]
+      activity_note: "Work or approved work and training activities under your Responsibility and Services Plan (RSP)."
+      other_exemptions:
+        - "caring for a child under age 1 (limited months)"
+        - "medical barrier documented with IDHS"
+      report_how: "Hours are tracked through your RSP with your IDHS caseworker."
+      source_url: https://www.illinoislegalaid.org/legal-information/responsibility-and-services-plan-or-rsp-tanf-recipients
+      secondary_source_url: https://www.dhs.state.il.us/?item=74420
+      last_verified: 2026-10-16
+      verification: secondary
+      verify_note: "Hours and exemptions summarized from legal aid; cite the PM/WAG section before the pilot."
+
+  CCAP:
+    name: { en: "CCAP (child care help)", es: "CCAP (ayuda para cuidado de niños)" }
+    agency: IDHS
+    help_phone: "1-877-202-4453"
+    help_url: https://www.dhs.state.il.us/page.aspx?item=30355
+    renewal:
+      period_months: 12
+      how: "A Redetermination form is mailed the month before your approval ends. Return it with pay stubs or school schedule to your CCR&R."
+      grace_note: "If the form is not returned, the case is canceled and your provider stops being paid."
+      source_url: https://ccrs.illinois.edu/child-care-assistance-program/parents-guide-ccap/
+      secondary_source_url: https://ilga.gov/legislation/100/HB/PDF/10000HB4965.pdf
+      last_verified: 2026-10-16
+      verification: secondary
+      verify_note: "12-month eligibility is in statute (305 ILCS 5/9A-11); confirm CCR&R hotline number and current form."
+    work_requirement:
+      applies: false
