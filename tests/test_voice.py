@@ -183,3 +183,14 @@ def test_quiet_hours_hold_reminders(db, sms):
     assert send_due_reminders(p.ctx()) == 0
     p.now = datetime(2026, 11, 14, 8, 5, tzinfo=CHICAGO)
     assert send_due_reminders(p.ctx()) > 0
+
+
+def test_kids_ages_with_update_intent_does_not_reask(db, sms):
+    p = Phone(db, sms)
+    p.onboard(programs="1", dates=("11/15",), age="3")
+    sms.clear()
+    r = p.send("my kids are 9 and 15 now")  # fixture: update_child_age + kids_ages
+    assert "I'll remember your kids' ages" in r[0]
+    assert "does not apply" in r[1]  # youngest is 9 now: exempt, said once, no question asked
+    assert not any("youngest" in x and "skip" in x for x in r)
+    assert find_user(db, TASHA).youngest_child_age_band is AgeBand.six_to_13

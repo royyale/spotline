@@ -49,7 +49,11 @@ def handle_free_text(ctx: EngineContext, user: User, inbound: InboundMessage) ->
         return True
     if result.kids_ages and result.intent not in ("crisis", "unknown"):
         reflect_kids_ages(ctx, user, result.kids_ages)
-        if result.intent in ("yes", "no", "greeting"):
+        if result.intent in ("yes", "no", "greeting", "update_child_age"):
+            if result.intent == "update_child_age":
+                from app.engine.onboarding import send_work_rule_summary
+
+                send_work_rule_summary(ctx, user)
             return True
     if result.intent in ("unknown", "yes", "no") or result.confidence < GUESS:
         return False

@@ -386,5 +386,14 @@
       "kids_ages": "9 and 12",
       "youngest_child_band": "6_13"
     }
+  },
+  {
+    "text": "my kids are 9 and 15 now",
+    "expected": {
+      "intent": "update_child_age",
+      "confidence": 0.9,
+      "kids_ages": "9 and 15",
+      "youngest_child_band": "6_13"
+    }
   }
 ]
