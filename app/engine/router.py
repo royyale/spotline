@@ -3,7 +3,7 @@
 import logging
 
 from app.decoder import service as _decoder_service  # noqa: F401  (registers LETTER)
-from app.engine import commands, onboarding
+from app.engine import commands, freeform, onboarding
 from app.engine.context import EngineContext
 from app.engine.parsing import first_word, normalize
 from app.engine.users import clear_state_data, create_user, find_user, set_state
@@ -127,6 +127,9 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
     handler = commands.COMMANDS.get(cmd) if cmd else None
     if handler is not None:
         handler(ctx, user, inbound)
+        return
+    # 6. Free text: Claude picks the action (English only); otherwise the menu hint.
+    if freeform.handle_free_text(ctx, user, inbound):
         return
     ctx.send(user, t("unknown", lang))
 

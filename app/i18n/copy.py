@@ -439,6 +439,48 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         "en": "No hours logged this month yet. Text HOURS to add some.",
         "es": "Todavía no hay horas este mes. Escribe HORAS para agregar.",
     },
+    "greeting": {
+        "en": "Hi {name}! Send me a photo of a letter, or just tell me what you need.",
+        "es": "¡Hola {name}! Mándame una foto de una carta, o dime qué necesitas.",
+    },
+    "intent_confirm": {
+        "en": "Sounds like you want to {action}. Reply 1 for that, or MENU to see everything.",
+        "es": "Parece que quieres {action}. Responde 1 para eso, o MENU para ver todo.",
+    },
+    "intent_label_decode_letter": {
+        "en": "send a photo of a letter",
+        "es": "mandar foto de una carta",
+    },
+    "intent_label_log_hours": {"en": "log hours", "es": "anotar horas"},
+    "intent_label_hours_status": {"en": "check your hours", "es": "ver tus horas"},
+    "intent_label_proof_letter": {
+        "en": "get your hours record",
+        "es": "recibir tu registro de horas",
+    },
+    "intent_label_show_dates": {"en": "see your deadlines", "es": "ver tus fechas límite"},
+    "intent_label_add_program": {"en": "add a benefit", "es": "agregar un beneficio"},
+    "intent_label_update_child_age": {
+        "en": "update your child's age",
+        "es": "actualizar la edad de tu hijo",
+    },
+    "intent_label_ask_question": {"en": "ask a question", "es": "hacer una pregunta"},
+    "intent_label_talk_to_person": {"en": "reach a person", "es": "hablar con una persona"},
+    "intent_label_set_goal": {"en": "look for opportunities", "es": "buscar oportunidades"},
+    "child_age_updated": {
+        "en": "Got it, your youngest is {band}. Here's what that means for your benefits:",
+        "es": "Listo, tu hijo menor tiene {band}. Esto es lo que significa para tus beneficios:",
+    },
+    "question_forwarded": {
+        "en": "Good question. I've sent it to {navigator_name}, who will text you back.",
+        "es": "Buena pregunta. Se la envié a {navigator_name}, que te responderá por texto.",
+    },
+    "goal_noted": {
+        "en": (
+            "Noted: you're looking for {goal}. {navigator_name} will text you when something "
+            "fits."
+        ),
+        "es": "Anotado: buscas {goal}. {navigator_name} te escribirá cuando haya algo que encaje.",
+    },
 }
 
 

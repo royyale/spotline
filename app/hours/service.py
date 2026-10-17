@@ -212,6 +212,49 @@ commands.STATE_HANDLERS.update(
 )
 
 
+def start_logging(
+    ctx: EngineContext,
+    user: User,
+    hours: float | None,
+    when: date | None,
+    activity: str | None,
+    site_name: str | None,
+) -> None:
+    """Enter the HOURS flow with whatever the person already said, asking only what's missing."""
+    lang = user.language.value
+    if hours is None or not 0 < hours <= 24:
+        ctx.send(user, status_text(ctx, user))
+        set_state(user, "hours_amount")
+        ctx.send(user, t("hours_ask_amount", lang))
+        return
+    if when is None or when > ctx.today:
+        when = ctx.today
+    set_state(user, "hours_activity", hours=hours, date=when.isoformat())
+    if activity not in ("work", "volunteer", "training"):
+        ctx.send(user, t("hours_ask_activity", lang))
+        return
+    sites = list_sites(ctx)
+    set_state(user, "hours_site", activity=activity, site_ids=[s.id for s in sites])
+    if site_name:
+        site = match_site(sites, site_name) or get_or_create_site(ctx, site_name)
+        _finish_entry(ctx, user, site)
+        return
+    lines = "\n".join(f"{i + 1} {s.name}" for i, s in enumerate(sites))
+    ctx.send(user, t("hours_ask_site", lang, sites=lines, other=len(sites) + 1))
+
+
+def match_site(sites: list[Site], name: str) -> Site | None:
+    """'the food depository' -> Greater Chicago Food Depository. Every long word must appear."""
+    words = [w for w in normalize(name).split() if len(w) > 3 and w not in ("THE", "SHELTER")]
+    if not words:
+        return None
+    for s in sites:
+        hay = normalize(s.name)
+        if all(w in hay for w in words):
+            return s
+    return None
+
+
 # --- Sites and verification ------------------------------------------------------
 
 

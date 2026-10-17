@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     # Providers
     anthropic_api_key: str | None = None
     decoder_model: str = "claude-opus-5-5"
+    intent_model: str = "claude-opus-5-5"
     twilio_account_sid: str | None = None
     twilio_auth_token: str | None = None
     twilio_from_number: str | None = None

@@ -99,8 +99,14 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
             ctx.send(user, t("ask_age_band_retry", lang))
             return
         user.youngest_child_age_band = band
+        came_from_active = bool(user.conversation_data.get("return_to"))
         clear_state_data(user, "active")
-        ctx.send(user, t("onboarding_done", lang, name=user.first_name))
+        if came_from_active:
+            from app.engine.summary import BAND_LABEL
+
+            ctx.send(user, t("child_age_updated", lang, band=BAND_LABEL[band.value]))
+        else:
+            ctx.send(user, t("onboarding_done", lang, name=user.first_name))
         send_work_rule_summary(ctx, user)
         return
 
