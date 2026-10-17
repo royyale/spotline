@@ -4,6 +4,8 @@ os.environ.setdefault("APP_ENV", "test")
 os.environ.setdefault("DATABASE_URL", "sqlite://")
 os.environ.setdefault("PHONE_HASH_PEPPER", "test-pepper")
 os.environ.setdefault("SMS_ADAPTER", "fake")
+# Tests must never hit the live API, even when .env holds a real key: force the fixture decoder.
+os.environ["ANTHROPIC_API_KEY"] = ""
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
