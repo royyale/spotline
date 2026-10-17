@@ -1,14 +1,18 @@
 <h3>Handoffs</h3>
 {% if not handoffs %}<div class="empty">No open handoffs. A denial, termination, or low-confidence letter lands here.</div>{% endif %}
 {% for h in handoffs %}
-<div class="handoff {{ h.status.value }}">
-  <div><b>{{ h.user.first_name or '?' }}</b> · {{ h.reason }}</div>
+<div class="handoff {{ h.status.value }}{% if h.urgent %} urgent{% endif %}">
+  <div>{% if h.urgent %}🚨 URGENT · {% endif %}<b>{{ h.user.first_name or '?' }}</b> · {{ h.reason }}</div>
   <div class="muted">{{ h.status.value }} · {{ h.created_at | chicago }}{% if h.document %} · <a href="/sim/media?path=file://{{ h.document.storage_path }}" target="_blank">view letter</a>{% endif %}</div>
   <form class="row" hx-post="/sim/queue/{{ h.id }}/reply" hx-target="#queue">
     <input name="message" placeholder="Text {{ h.user.first_name or 'the family' }} back…" style="flex:1; min-width:200px">
     <button type="submit">Send &amp; close</button>
   </form>
   <div class="row">
+    {% if h.kind.value == 'intro' and h.status.value != 'closed' %}
+      <button hx-post="/sim/queue/{{ h.id }}/intro_yes" hx-target="#queue">Program says yes</button>
+      <button class="secondary" hx-post="/sim/queue/{{ h.id }}/intro_no" hx-target="#queue">Program says not now</button>
+    {% endif %}
     {% if h.status.value == 'open' %}<button hx-post="/sim/queue/{{ h.id }}/claim" hx-target="#queue">Claim</button>{% endif %}
     <button class="secondary" hx-post="/sim/queue/{{ h.id }}/close" hx-target="#queue">Close</button>
   </div>

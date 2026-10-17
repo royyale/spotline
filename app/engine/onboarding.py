@@ -335,9 +335,16 @@ def _q_youngest(ctx: EngineContext, user: User, text: str) -> None:
         return
     resolve(ctx, user, "youngest", skipped=False)
     user.youngest_child_age_band = band
-    came_from_active = bool(user.conversation_data.get("return_to"))
+    return_to = user.conversation_data.get("return_to")
+    came_from_active = bool(return_to)
     programs = user.conversation_data.get("programs")
+    opp_id = user.conversation_data.get("opp_id")
     clear_state_data(user, "active")
+    if return_to == "explore" and opp_id:
+        from app.opportunities.explore import resume_after_youngest
+
+        resume_after_youngest(ctx, user, opp_id)
+        return
     if came_from_active:
         from app.engine.summary import BAND_LABEL
 

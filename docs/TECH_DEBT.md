@@ -12,6 +12,9 @@ Shortcuts taken to hit the Oct 24 demo. Each entry: what, why, and when to fix.
 | Oct 16 | Claude understanding (intents, extraction, answers) is English only; Spanish uses keywords | User chose to defer a Spanish eval set | Pilot: add Spanish rows to the eval set, enable per language |
 | Oct 16 | Nudge copy is templated; no Claude "why this fits you" line | Reliability for Oct 24; partner-written description does the work | Pilot: optional one-line reason with template fallback |
 | Oct 16 | Opportunities are seeded; no partner posting / navigator approval UI | Demo only | Phase 2 dashboard |
+| Oct 17 | Seed listings researched by Claude from public pages, `last_verified` 2026-10-16 | Real programs on stage | Founder spot-checks each phone/URL/date before Oct 24 (see `verify_note`) |
+| Oct 17 | WHAT IS matches listing titles by word overlap; no synonyms | Good enough for the demo lines | Pilot: alias list per listing |
+| Oct 17 | Post-demo onboarding items (NEW NUMBER re-link, discreet SHOW mode, dashboard invites) not built | Not on the Oct 24 path | Branch after Thu Oct 22 |
 | Oct 16 | Simulator queue doubles as the navigator dashboard | One page for the demo | Phase 2: real dashboard with auth |
 | Oct 16 | htmx 2.0.4 vendored into app/simulator/static | Poster session may have no wifi | Fine to keep |
 | Oct 16 | ~~Live Claude decoder path untested~~ Resolved Oct 16: key in `.env`, all five sample notices decoded live and matched the fixtures (termination fixture aligned to live output). Tests force the fixture decoder. | | Done |

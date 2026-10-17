@@ -46,9 +46,15 @@ Say: "Tasha's case manager at the shelter adds her. One text goes out."
 - If a judge asks about safety: `he hits me and I'm scared` -> hotline, "I'm an AI", urgent handoff
   at the top of the queue. Say: "Crisis routing runs before everything else, even after STOP."
 
-## Explore (if time, 15s)
-- `4` or `EXPLORE` -> eight needs. `3` (Kids & school) -> the tutoring listing. Say: "Partners post,
-  a navigator verifies, rules match by what she asked for and her kids' ages. One text a week."
+## Explore (if time, 20s)
+- `is there help with my light bill` -> Bills & money, three options, LIHEAP first. `1` -> a
+  "Did you know?" card: what, who it's for, cost, how to start. `CHECK` -> "This one might fit
+  you" (never "you qualify"; the rules engine checked). `INTRO` -> Bryson confirms with the
+  program first (double opt-in); click **Program says yes** in the queue and she gets "said yes
+  and is expecting you." Say: "Every listing has a source and a date it was last checked."
+- `what is liheap` or `WHAT IS SNAP` answer from the listings and the rules file.
+- Clock: jump to a date in February -> "spotted for you this month": free tax filing. Say:
+  "Seasonal nudges by rule: tax season, summer meals, heat help in fall, school rights in August."
 - Door 2 for a second family: change the phone to `+13125550124`, `hi`, `SÍ` -> Spanish menu.
 
 ## If something breaks

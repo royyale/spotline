@@ -104,14 +104,19 @@ def _last_nudge_at(user: User) -> datetime | None:
     return last if last.tzinfo else last.replace(tzinfo=UTC)
 
 
-def nudge_user(ctx: EngineContext, user: User) -> Nudge | None:
+def nudge_user(
+    ctx: EngineContext,
+    user: User,
+    candidates: list[Opportunity] | None = None,
+    copy_key: str = "nudge",
+) -> Nudge | None:
     """Send at most one matching opportunity, respecting the weekly cooldown."""
     if user.opted_out_at or user.consent_at is None or user.conversation_state != "active":
         return None
     last = _last_nudge_at(user)
     if last is not None and ctx.now - last < NUDGE_COOLDOWN:
         return None
-    matches = eligible_opportunities(ctx, user)
+    matches = candidates if candidates is not None else eligible_opportunities(ctx, user)
     if not matches:
         return None
     o = matches[0]
@@ -119,15 +124,10 @@ def nudge_user(ctx: EngineContext, user: User) -> Nudge | None:
     user.nudges.append(nudge)
     ctx.db.flush()
     set_state(user, "nudge_wait", nudge_id=nudge.id)
+    name = f"{user.first_name}, " if user.first_name else ""
     ctx.send(
         user,
-        t(
-            "nudge",
-            user.language.value,
-            name=user.first_name or "",
-            title=o.title,
-            description=o.description,
-        ),
+        t(copy_key, user.language.value, name=name, title=o.title, description=o.description),
     )
     return nudge
 
@@ -138,9 +138,15 @@ def run_nudges(ctx: EngineContext) -> int:
 
     if in_quiet_hours(ctx.now):
         return 0
+    from app.opportunities.explore import spotted_candidates
+
     sent = 0
     for user in ctx.db.scalars(select(User).where(User.deleted_at.is_(None))):
-        if nudge_user(ctx, user) is not None:
+        if (
+            nudge_user(ctx, user) is not None
+            or ctx.settings.spotted_enabled
+            and nudge_user(ctx, user, candidates=spotted_candidates(ctx, user), copy_key="spotted")
+        ):
             sent += 1
     ctx.db.commit()
     return sent

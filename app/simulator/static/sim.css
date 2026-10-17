@@ -37,6 +37,7 @@ button.danger { background:var(--red); }
 .site-name { font-weight:600; font-size:14px; }
 .handoff { border-left:4px solid var(--red); padding:6px 10px; margin:6px 0; background:#fef2f2; border-radius:6px; font-size:14px; }
 .handoff.claimed { border-color:#f59e0b; background:#fffbeb; }
+.handoff.urgent { border-color:#7f1d1d; background:#fee2e2; font-weight:600; }
 .families { width:100%; font-size:13px; border-collapse:collapse; }
 .families td { padding:6px 4px; border-top:1px solid #eee; vertical-align:top; }
 .upcoming { margin:6px 0 0; padding-left:18px; font-size:13px; }

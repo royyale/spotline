@@ -169,7 +169,12 @@ def queue_action(
     h = db.get(Handoff, handoff_id)
     if h is None:
         raise HTTPException(404)
-    if action == "claim":
+    if action in ("intro_yes", "intro_no"):
+        from app.opportunities.explore import complete_intro
+
+        complete_intro(sim.make_ctx(db), h, accepted=action == "intro_yes")
+        sim.get_state().collect_outbound(sim.adapter(), get_clock().now())
+    elif action == "claim":
         h.status = HandoffStatus.claimed
     elif action == "close":
         h.status = HandoffStatus.closed

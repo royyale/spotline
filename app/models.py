@@ -352,6 +352,7 @@ class Handoff(IdMixin, CreatedMixin, Base):
     user: Mapped[User] = relationship(back_populates="handoffs")
     navigator: Mapped[Navigator | None] = relationship(back_populates="handoffs")
     document: Mapped[Document | None] = relationship()
+    opportunity: Mapped["Opportunity | None"] = relationship()
 
 
 Index("ix_handoffs_status_created", Handoff.status, Handoff.created_at)

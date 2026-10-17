@@ -27,6 +27,7 @@ INTENT_LABEL_KEY = {
     "ask_question": "intent_label_ask_question",
     "talk_to_person": "intent_label_talk_to_person",
     "set_goal": "intent_label_set_goal",
+    "explore": "intent_label_explore",
 }
 
 
@@ -145,8 +146,19 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
         return
     if intent == "ask_question":
         from app.engine.answers import answer_question
+        from app.opportunities.explore import try_what_is
 
+        if ctx.settings.explore_enabled and try_what_is(ctx, user, inbound.body or ""):
+            return
         answer_question(ctx, user, r.question or inbound.body or "", r.program)
+        return
+    if intent == "explore":
+        from app.opportunities.explore import explore_need, start_explore
+
+        if r.need:
+            explore_need(ctx, user, r.need)
+        else:
+            start_explore(ctx, user)
         return
     if intent == "set_goal":
         from app.opportunities.service import set_goal

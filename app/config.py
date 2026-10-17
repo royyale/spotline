@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     # Web SMS simulator (demo). Never enable in prod with real data.
     simulator_enabled: bool = True
 
+    # Feature flags (CLAUDE.md: every new feature behind a flag or with a fixture fallback)
+    explore_enabled: bool = True
+    spotted_enabled: bool = True
+    intros_enabled: bool = True
+
     # Background jobs (reminders, document expiry). Off in tests; on for the demo and prod.
     scheduler_enabled: bool = False
 

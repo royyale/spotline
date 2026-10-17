@@ -18,6 +18,7 @@ from app.engine.context import EngineContext
 from app.engine.router import handle_inbound
 from app.hours.service import seed_sites
 from app.models import Base, Navigator, Org, OrgType, Site
+from app.opportunities.seeds import seed_listings
 from app.opportunities.service import run_nudges, seed_opportunities
 from app.reminders.service import send_due_reminders
 from app.rules import get_rules
@@ -155,6 +156,7 @@ def reset() -> None:
         )
         seed_sites(db, now)
         seed_opportunities(db, org.id, now)
+        seed_listings(db, org.id, now)
         db.commit()
     adapter().clear()
     get_state().clear()

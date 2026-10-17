@@ -472,6 +472,7 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     "intent_label_ask_question": {"en": "ask a question", "es": "hacer una pregunta"},
     "intent_label_talk_to_person": {"en": "reach a person", "es": "hablar con una persona"},
     "intent_label_set_goal": {"en": "look for opportunities", "es": "buscar oportunidades"},
+    "intent_label_explore": {"en": "see what's out there", "es": "ver qué hay"},
     "child_age_updated": {
         "en": "Got it, your youngest is {band}. Here's what that means for your benefits:",
         "es": "Listo, tu hijo menor tiene {band}. Esto es lo que significa para tus beneficios:",
@@ -523,12 +524,22 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "nudge": {
         "en": (
-            "{name}, something that may fit you: {title}. {description} Reply YES for how to "
-            "apply, or NO to skip."
+            "{name}something that might fit you: {title}. {description} Reply YES for how to "
+            "start, or NO to skip."
         ),
         "es": (
-            "{name}, algo que puede servirte: {title}. {description} Responde YES para saber "
-            "cómo aplicar, o NO para saltar."
+            "{name}algo que puede servirte: {title}. {description} Responde YES para saber cómo "
+            "empezar, o NO para saltar."
+        ),
+    },
+    "spotted": {
+        "en": (
+            "{name}spotted for you this month: {title}. {description} Reply YES for how to "
+            "start, or NO to skip."
+        ),
+        "es": (
+            "{name}visto para ti este mes: {title}. {description} Responde YES para saber cómo "
+            "empezar, o NO para saltar."
         ),
     },
     "nudge_details": {
@@ -716,6 +727,111 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     "renewal_done_which": {
         "en": "Which one got renewed?\n{lines}",
         "es": "¿Cuál se renovó?\n{lines}",
+    },
+    "explore_options": {
+        "en": "{need}, here's what I've got:\n{lines}\nReply a number for details.{more}",
+        "es": "{need}, esto es lo que tengo:\n{lines}\nResponde un número para ver más.{more}",
+    },
+    "explore_more_hint": {
+        "en": " Or MORE for the next few.",
+        "es": " O MAS para ver otros.",
+    },
+    "explore_more_none": {
+        "en": (
+            "That's everything I have for {need} right now. Text EXPLORE to look at another need."
+        ),
+        "es": (
+            "Eso es todo lo que tengo de {need} por ahora. Escribe EXPLORAR para ver otra cosa."
+        ),
+    },
+    "explore_card": {
+        "en": (
+            "Did you know? {title}\n{what}\nWho it's for: {who}\nCost: {cost}\nHow to start: "
+            "{how}{deadline}"
+        ),
+        "es": (
+            "¿Sabías? {title}\n{what}\nPara quién: {who}\nCosto: {cost}\nCómo empezar: "
+            "{how}{deadline}"
+        ),
+    },
+    "explore_card_actions": {
+        "en": (
+            "Want me to check if this fits you? Reply CHECK. Or SAVE to keep it, MORE for others."
+        ),
+        "es": (
+            "¿Quieres que vea si te queda? Responde REVISAR. O GUARDAR para guardarlo, MAS para "
+            "ver otros."
+        ),
+    },
+    "saved_ok": {
+        "en": "Saved: {title}. Text SAVED anytime to see your list.",
+        "es": "Guardado: {title}. Escribe SAVED cuando quieras para ver tu lista.",
+    },
+    "saved_list": {
+        "en": "Your saved list:\n{lines}\nReply a number for details.",
+        "es": "Tu lista guardada:\n{lines}\nResponde un número para ver más.",
+    },
+    "saved_none": {
+        "en": "Nothing saved yet. Text EXPLORE to look around.",
+        "es": "Nada guardado todavía. Escribe EXPLORAR para ver qué hay.",
+    },
+    "fit_yes": {
+        "en": (
+            "This one might fit you: {title}. How to start: {how} Want me to ask them to reach "
+            "out to you? Reply INTRO, or NO for not now."
+        ),
+        "es": (
+            "Este puede quedarte: {title}. Cómo empezar: {how} ¿Quieres que les pida que te "
+            "contacten? Responde INTRO, o NO por ahora."
+        ),
+    },
+    "fit_no": {
+        "en": "{title} doesn't fit right now: {reason}. Text MORE to see others.",
+        "es": "{title} no te queda por ahora: {reason}. Escribe MAS para ver otros.",
+    },
+    "fit_unknown": {
+        "en": (
+            "I can't tell from what I know. I'm an AI, so I'll ask {navigator_name} to check "
+            "{title} with you."
+        ),
+        "es": (
+            "No puedo saberlo con lo que sé. Soy una IA, así que le pediré a {navigator_name} "
+            "que revise {title} contigo."
+        ),
+    },
+    "what_is_program": {
+        "en": "{program}: {how} Questions: {phone}. {disclaimer}",
+        "es": "{program}: {how} Preguntas: {phone}. {disclaimer}",
+    },
+    "what_is_term": {
+        "en": "{term}: {definition}",
+        "es": "{term}: {definition}",
+    },
+    "intro_requested": {
+        "en": (
+            "Asked. I've let {navigator_name} know you'd like {title} to reach out. They'll "
+            "confirm with the program first, then you'll hear from them."
+        ),
+        "es": (
+            "Listo. Le avisé a {navigator_name} que quieres que {title} te contacte. Primero lo "
+            "confirmará con el programa, y luego te escribirán."
+        ),
+    },
+    "intro_recent": {
+        "en": "I already asked about {title} recently. I'll let you know as soon as they answer.",
+        "es": "Ya pregunté sobre {title} hace poco. Te aviso en cuanto respondan.",
+    },
+    "intro_connected": {
+        "en": "Good news: {title} said yes and is expecting you. {how} 💛",
+        "es": "Buena noticia: {title} dijo que sí y te espera. {how} 💛",
+    },
+    "intro_not_now": {
+        "en": "{title} can't take new families right now. I'll keep looking for you.",
+        "es": "{title} no puede recibir familias nuevas por ahora. Seguiré buscando para ti.",
+    },
+    "intro_declined": {
+        "en": "No problem. I won't bring it up again for a while.",
+        "es": "No hay problema. No lo mencionaré por un tiempo.",
     },
 }
 

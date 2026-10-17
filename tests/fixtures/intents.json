@@ -338,5 +338,53 @@
       "confidence": 0.7,
       "program": "SNAP"
     }
+  },
+  {
+    "text": "is there help with my light bill",
+    "expected": {
+      "intent": "explore",
+      "confidence": 0.9,
+      "need": "bills_money"
+    }
+  },
+  {
+    "text": "where can I get food this week",
+    "expected": {
+      "intent": "explore",
+      "confidence": 0.9,
+      "need": "food"
+    }
+  },
+  {
+    "text": "I need a lawyer my landlord is trying to put me out",
+    "expected": {
+      "intent": "explore",
+      "confidence": 0.85,
+      "need": "housing"
+    }
+  },
+  {
+    "text": "what is liheap",
+    "expected": {
+      "intent": "ask_question",
+      "confidence": 0.9,
+      "question": "What is LIHEAP?"
+    }
+  },
+  {
+    "text": "what's out there for my family",
+    "expected": {
+      "intent": "explore",
+      "confidence": 0.85
+    }
+  },
+  {
+    "text": "they're 9 and 12",
+    "expected": {
+      "intent": "update_child_age",
+      "confidence": 0.85,
+      "kids_ages": "9 and 12",
+      "youngest_child_band": "6_13"
+    }
   }
 ]
