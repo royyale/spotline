@@ -11,10 +11,21 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 log = logging.getLogger(__name__)
 
 
+def run_migrations() -> None:
+    """Bring the DB to head on startup so the demo never needs a manual alembic step."""
+    from alembic.config import Config
+
+    from alembic import command
+
+    command.upgrade(Config("alembic.ini"), "head")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
     scheduler = None
+    if settings.app_env != "test":
+        run_migrations()
     if settings.scheduler_enabled:
         from app.reminders.worker import build_scheduler
 
@@ -34,6 +45,20 @@ def create_app() -> FastAPI:
     from app.sms.webhook import router as sms_router
 
     app.include_router(sms_router)
+
+    if settings.simulator_enabled:
+        from pathlib import Path
+
+        from fastapi.staticfiles import StaticFiles
+
+        from app.simulator.routes import router as sim_router
+
+        app.mount(
+            "/sim/static",
+            StaticFiles(directory=str(Path(__file__).parent / "simulator" / "static")),
+            name="sim-static",
+        )
+        app.include_router(sim_router)
 
     @app.get("/healthz")
     def healthz() -> dict:

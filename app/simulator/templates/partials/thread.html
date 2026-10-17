@@ -1,0 +1,18 @@
+{% if not events %}
+<div class="empty">Say hi to start. Tasha's story: text <b>hi</b>, pick a language, say <b>YES</b>, give a name, pick programs, add dates, pick the youngest child's age.</div>
+{% endif %}
+{% for e in events %}
+<div class="bubble {{ 'in' if e.direction == 'in' else 'out' }}">
+  {% if e.media %}
+    {% if e.media.endswith('.pdf') %}
+      <a class="media" href="/sim/media?path={{ e.media | urlencode }}" target="_blank">📄 hours record (PDF)</a>
+    {% else %}
+      <a href="/sim/media?path={{ e.media | urlencode }}" target="_blank"><img class="media" src="/sim/media?path={{ e.media | urlencode }}" alt="photo"></a>
+    {% endif %}
+  {% endif %}
+  {% if e.body %}<div class="text">{{ e.body }}</div>{% endif %}
+  <div class="time">{{ e.at | chicago }}</div>
+</div>
+{% endfor %}
+<div id="thread-end"></div>
+<script>document.querySelector('#thread').scrollTop = 1e9;</script>

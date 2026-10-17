@@ -1,7 +1,7 @@
 """Create and send renewal reminders. The scheduler job (worker) calls `send_due_reminders`."""
 
 import logging
-from datetime import datetime, time
+from datetime import UTC, datetime, time
 
 from sqlalchemy import select
 
@@ -24,7 +24,10 @@ def schedule_reminders(benefit: Benefit, now: datetime, rules: Rules) -> list[Re
     today = now.astimezone(CHICAGO).date()
     created = []
     for slot in upcoming_reminders(benefit.renewal_date, today, rules):
-        send_at = datetime.combine(slot.send_on, time(SEND_HOUR_LOCAL), tzinfo=CHICAGO)
+        # Stored in UTC: SQLite keeps naive values, so every write must use one zone.
+        send_at = datetime.combine(slot.send_on, time(SEND_HOUR_LOCAL), tzinfo=CHICAGO).astimezone(
+            UTC
+        )
         r = Reminder(kind=ReminderKind(slot.kind), send_at=send_at, created_at=now)
         benefit.reminders.append(r)
         created.append(r)

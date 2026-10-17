@@ -1,0 +1,13 @@
+{% if not threads %}<div class="empty">When a family logs hours at a seeded site, the site contact's texts show up here.</div>{% endif %}
+{% for t in threads %}
+<div class="site-thread">
+  <div class="site-name">{{ t.name }} <span class="muted">{{ t.phone }}</span></div>
+  {% for e in t.events %}
+  <div class="bubble small {{ 'in' if e.direction == 'in' else 'out' }}"><div class="text">{{ e.body }}</div></div>
+  {% endfor %}
+  <div class="row">
+    <button hx-post="/sim/send" hx-target="#site" hx-vals='{"phone": "{{ t.phone }}", "body": "YES"}'>Reply YES</button>
+    <button class="secondary" hx-post="/sim/send" hx-target="#site" hx-vals='{"phone": "{{ t.phone }}", "body": "NO"}'>Reply NO</button>
+  </div>
+</div>
+{% endfor %}

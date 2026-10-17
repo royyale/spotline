@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     navigator_name: str = "Bryson"
     navigator_phone: str = "312-555-0100"
 
+    # Web SMS simulator (demo). Never enable in prod with real data.
+    simulator_enabled: bool = True
+
     # Background jobs (reminders, document expiry). Off in tests; on for the demo and prod.
     scheduler_enabled: bool = False
 

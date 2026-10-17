@@ -13,7 +13,7 @@ uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
 ```
 
-Simulator: http://127.0.0.1:8000/sim (coming in step 7).
+Simulator: http://127.0.0.1:8000/sim. Demo script in `docs/DEMO.md`. Migrations run on startup.
 
 ## Develop
 

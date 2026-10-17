@@ -1,0 +1,78 @@
+"""Smoke test for the demo simulator through the real HTTP app."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+
+@pytest.fixture
+def sim_client(monkeypatch, tmp_path):
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("DOCUMENTS_DIR", str(tmp_path / "docs"))
+    monkeypatch.setenv("SIMULATOR_ENABLED", "true")
+    from app.config import get_settings
+    from app.db import reset_engine
+    from app.sms import get_sms_adapter
+
+    get_settings.cache_clear()
+    get_sms_adapter.cache_clear()
+    reset_engine()
+    from app.main import create_app
+
+    client = TestClient(create_app())
+    client.post("/sim/reset")
+    yield client
+    get_settings.cache_clear()
+    get_sms_adapter.cache_clear()
+    reset_engine()
+
+
+def _say(client, body, phone="+13125550123"):
+    r = client.post("/sim/send", data={"phone": phone, "body": body})
+    assert r.status_code == 200
+    return r.text
+
+
+def test_simulator_demo_arc(sim_client):
+    c = sim_client
+    assert "Spotline" in c.get("/sim").text
+    assert c.get("/sim/static/htmx.min.js").status_code == 200
+
+    for msg in ["hi", "1", "YES", "Tasha", "1", "11/15", "3"]:
+        html = _say(c, msg)
+    assert "80 hours" in html
+
+    # Photo of a termination notice -> navigator queue
+    r = c.post("/sim/photo", data={"phone": "+13125550123", "fixture": "snap_termination"})
+    assert "benefits are ending" in r.text
+    assert "termination notice" in c.get("/sim/queue").text
+
+    # Hours -> site phone panel -> YES
+    for msg in ["HOURS", "4", "2", "1"]:
+        _say(c, msg)
+    site = c.get("/sim/site").text
+    assert "Greater Chicago Food Depository" in site and "Reply YES" in site
+    _say(c, "YES", phone="+13125550201")
+    assert "confirmed your 4 hours" in c.get("/sim/thread", params={"phone": "+13125550123"}).text
+
+    # Proof PDF is served through /sim/media
+    html = _say(c, "PROOF")
+    assert "hours record" in html
+    start = html.rindex("/sim/media?path=")
+    url = html[start : html.index('"', start)].replace("&amp;", "&")
+    pdf = c.get(url)
+    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+
+    # Time travel fires reminders
+    r = c.post("/sim/clock", data={"action": "set", "when": "2026-11-13"})
+    assert "sent" in r.text and "reminder" in r.text
+    assert "2 days" in c.get("/sim/thread", params={"phone": "+13125550123"}).text
+
+    # Reset wipes everything
+    c.post("/sim/reset")
+    assert "Say hi to start" in c.get("/sim/thread", params={"phone": "+13125550123"}).text
+    assert "No open handoffs" in c.get("/sim/queue").text
+
+
+def test_media_route_rejects_outside_paths(sim_client):
+    assert sim_client.get("/sim/media", params={"path": "file:///etc/passwd"}).status_code == 404
+    assert sim_client.get("/sim/media", params={"path": "http://x"}).status_code == 400

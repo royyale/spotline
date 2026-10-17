@@ -227,11 +227,11 @@ If confidence < 0.7, or notice_type is denial/termination: reply with what we un
 - [ ] Submit via the QR link
 
 ### Phase 1: Demo for semifinals (Oct 19 to 23; semis Oct 24, 36"x48" poster)
-- [ ] Repo scaffold, FastAPI app, Postgres schema, `benefits.yaml` for SNAP and Medicaid (Illinois)
-- [ ] Web SMS simulator page (phone-shaped UI) driving the real conversation engine
-- [ ] Onboarding flow and renewal reminders
-- [ ] Notice decoder working on 3 or 4 sample (fake/redacted) notices
-- [ ] Hours logging with a mock volunteer-site confirmation
+- [x] Repo scaffold, FastAPI app, Postgres schema, `benefits.yaml` for SNAP and Medicaid (Illinois)
+- [x] Web SMS simulator page (phone-shaped UI) driving the real conversation engine
+- [x] Onboarding flow and renewal reminders
+- [x] Notice decoder working on 3 or 4 sample (fake/redacted) notices
+- [x] Hours logging with a mock volunteer-site confirmation
 - [ ] Poster: problem stats, "Tasha" story, 4-panel text flow, business model, pilot plan, QR to demo
 - [ ] 5+ interviews (HOPES staff, a shelter case manager, a CPS STLS liaison, 2+ parents if appropriate and consented)
 - [ ] Ask HOPES for Kids (or a partner shelter) for a letter of interest

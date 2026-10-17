@@ -1,6 +1,6 @@
 """Shared test helpers: a tiny harness that drives the engine like a phone would."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.clock import CHICAGO
 from app.config import get_settings
@@ -22,7 +22,11 @@ class Phone:
 
     def ctx(self) -> EngineContext:
         return EngineContext(
-            db=self.db, sms=self.sms, now=self.now, settings=get_settings(), rules=get_rules()
+            db=self.db,
+            sms=self.sms,
+            now=self.now.astimezone(UTC),
+            settings=get_settings(),
+            rules=get_rules(),
         )
 
     def send(self, body: str = "", media: list[str] | None = None) -> list[str]:

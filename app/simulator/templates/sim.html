@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Spotline simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/sim/static/sim.css">
+  <script src="/sim/static/htmx.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Spotline <span class="muted">simulator</span></div>
+  <div class="muted">A mailbox that moves with you. Everything here runs the real engine; only the carrier is fake.</div>
+  <form hx-post="/sim/reset" hx-target="#thread" hx-swap="innerHTML" hx-confirm="Wipe the demo database and start over?">
+    <button class="danger" type="submit">Reset demo</button>
+  </form>
+</header>
+
+<main class="grid">
+
+  <!-- Parent phone -->
+  <section class="phone">
+    <div class="phone-top">
+      <span class="dot"></span>
+      <input id="phone" name="phone" value="{{ parent_phone }}" form="sendform" title="Parent's phone number"
+             hx-get="/sim/thread" hx-trigger="change" hx-target="#thread" hx-include="this">
+    </div>
+    <div id="thread" class="screen" hx-get="/sim/thread" hx-trigger="load, refresh from:body" hx-include="#phone"></div>
+    <form id="sendform" class="composer" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML"
+          hx-on::after-request="this.reset(); document.getElementById('phone').value='{{ parent_phone }}'">
+      <input type="hidden" name="phone" value="{{ parent_phone }}" id="phone-hidden">
+      <input name="body" placeholder="Text Spotline…" autocomplete="off" autofocus>
+      <button type="submit">Send</button>
+    </form>
+    <div class="chips">
+      {% for word in ["hi", "1", "YES", "DATES", "LETTER", "HOURS", "PROOF", "MENU", "HELP", "SPANISH", "ENGLISH", "STOP", "START"] %}
+      <button class="chip" hx-post="/sim/send" hx-target="#thread" hx-include="#phone" hx-vals='{"body": "{{ word }}"}'>{{ word }}</button>
+      {% endfor %}
+    </div>
+    <form class="photo" hx-post="/sim/photo" hx-target="#thread" hx-encoding="multipart/form-data" hx-include="#phone">
+      <label>Send a photo of a notice
+        <select name="fixture">
+          <option value="">— sample notice —</option>
+          {% for f in fixtures %}<option value="{{ f }}">{{ f.replace('_', ' ') }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="muted">or upload <input type="file" name="upload" accept="image/*"></label>
+      <button type="submit">Send photo</button>
+    </form>
+  </section>
+
+  <!-- Right column -->
+  <section class="column">
+    <div class="card">
+      <h2>Clock <span class="muted">(time travel for reminders)</span></h2>
+      <div id="clock" hx-get="/sim/clock" hx-trigger="load, refresh from:body"></div>
+    </div>
+
+    <div class="card">
+      <h2>Volunteer site phone</h2>
+      <div id="site" hx-get="/sim/site" hx-trigger="load, refresh from:body"></div>
+    </div>
+
+    <div class="card">
+      <h2>Navigator queue <span class="muted">({{ settings.navigator_name }})</span></h2>
+      <div id="queue" hx-get="/sim/queue" hx-trigger="load, refresh from:body"></div>
+    </div>
+  </section>
+</main>
+<script>
+  // Keep the hidden phone field in sync with the editable one.
+  document.getElementById('phone').addEventListener('input', e => {
+    document.getElementById('phone-hidden').value = e.target.value;
+  });
+</script>
+</body>
+</html>

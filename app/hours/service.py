@@ -182,10 +182,10 @@ def _finish_entry(ctx: EngineContext, user: User, site: Site | None) -> None:
         date=date.fromisoformat(data["date"]),
         hours=float(data["hours"]),
         activity=Activity(data["activity"]),
-        site=site,
         created_at=ctx.now,
     )
-    user.hours_entries.append(entry)
+    user.hours_entries.append(entry)  # joins the session via cascade before we link the site
+    entry.site = site
     clear_state_data(user, "active")
     ctx.db.flush()
     required, logged, verified = progress(ctx, user)

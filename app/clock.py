@@ -30,6 +30,13 @@ class Clock:
         self._offset = timedelta(0)
 
 
+def to_chicago(dt: datetime) -> datetime:
+    """Display helper. SQLite drops tzinfo, so a naive datetime is taken to be UTC."""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=UTC)
+    return dt.astimezone(CHICAGO)
+
+
 _clock = Clock()
 
 
