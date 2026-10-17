@@ -10,4 +10,4 @@ Shortcuts taken to hit the Oct 24 demo. Each entry: what, why, and when to fix.
 | Oct 16 | Media passed as `file://` URLs through the fake adapter | Twilio will give https URLs; same `fetch_media` handles both | Phase 2 when the number is registered |
 | Oct 16 | APScheduler runs inside the web process; migrations run on app startup | One process to run at the poster session | Phase 2: separate worker, run migrations in deploy step |
 | Oct 16 | htmx 2.0.4 vendored into app/simulator/static | Poster session may have no wifi | Fine to keep |
-| Oct 16 | Live Claude decoder path untested (no API key on dev machine yet) | Fixture path is tested end to end | Before Oct 24: put a key in .env and send each sample notice once |
+| Oct 16 | ~~Live Claude decoder path untested~~ Resolved Oct 16: key in `.env`, all five sample notices decoded live and matched the fixtures (termination fixture aligned to live output). Tests force the fixture decoder. | | Done |
