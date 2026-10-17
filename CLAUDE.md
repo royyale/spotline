@@ -8,10 +8,18 @@ The long-term vision is broader: a personal "opportunity line" covering benefits
 Read `docs/PLAN.md` before doing anything substantial. Start with section 0, the decisions log, and add new decisions to it as we make them. It has the vision, user persona, data model, architecture, compliance checklist, and roadmap. `docs/pitch.md` has the pitch narrative.
 
 ## How I want to work with you
-- **Ask before you build.** Before any new feature, schema change, or architectural decision, ask me 2 to 4 clarifying questions (multiple choice is fine). Then propose a short plan and wait for my OK.
+- **Standing permission to build past the spec** when it serves families and the vision in `docs/VOICE.md`. Log every addition in the decisions table in `docs/PLAN.md` with a one-line why.
+- **Ask only the questions that truly need my judgment** (product, policy, what we tell families). Pick sensible defaults for the rest and tell me what you picked. Lead with a recommended option.
 - I'm a comfortable developer. Don't over-explain basics, but do explain tradeoffs.
 - Work in small, reviewable steps. Commit after each working step with a clear message.
-- When something is a product or policy question (what a benefit rule is, what we tell families), flag it rather than guessing.
+- When something is a benefit rule or a policy fact, flag it rather than guessing.
+
+## The one protection: the Oct 24 demo must never break on stage
+- Every new feature ships behind a flag or with a fixture fallback, so no network and no API key can stall the demo.
+- Tests and lint are green on every commit.
+- `docs/DEMO.md` always runs end to end; a simulator test exercises its path.
+- **Feature freeze for the DEMO path: end of day Thu Oct 22.** Keep building on branches after that.
+- `docs/VOICE.md` governs every message a family sees. When speed and the voice guide conflict, the guide wins.
 
 ## Stack
 - Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2 + Alembic, Postgres (Supabase)
