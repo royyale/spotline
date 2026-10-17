@@ -1,0 +1,23 @@
+[
+  {
+    "text": "I'm so stressed about all of this",
+    "reply": {
+      "reply": "That makes sense. It's a lot to carry, and you're not doing it alone now. Want to start with one small thing, like a letter or a date I can watch for you? Or just tell me what's heaviest.",
+      "needs_navigator": false
+    }
+  },
+  {
+    "text": "Can I get a free bus pass?",
+    "reply": {
+      "reply": "I don't have a free bus pass listing yet, and I'd rather not guess. Bryson, a real person on our team, will text you back about it. Meanwhile, a free CityKey ID doubles as a Ventra card if that helps.",
+      "needs_navigator": true
+    }
+  },
+  {
+    "text": "my landlord says I have 3 days to leave what do I do",
+    "reply": {
+      "reply": "I'm sorry, that's frightening. A 3-day notice is not the same as being put out today, and free lawyers can tell you exactly what it means: Eviction Help Illinois is in my list. I'm an AI, so Bryson, a real person, will text you today too.",
+      "needs_navigator": true
+    }
+  }
+]

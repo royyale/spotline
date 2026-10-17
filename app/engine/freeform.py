@@ -93,6 +93,11 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
     intent = r.intent
 
     if intent in ("greeting", "menu"):
+        if intent == "greeting" and len((inbound.body or "").split()) >= 4:
+            from app.engine.answers import companion_reply
+
+            if companion_reply(ctx, user, inbound.body or ""):
+                return
         name = f" {user.first_name}" if user.first_name else ""
         ctx.send(user, t("greeting" if intent == "greeting" else "menu", lang, name=name))
         return

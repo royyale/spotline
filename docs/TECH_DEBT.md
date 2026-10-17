@@ -15,6 +15,8 @@ Shortcuts taken to hit the Oct 24 demo. Each entry: what, why, and when to fix.
 | Oct 17 | Seed listings researched by Claude from public pages, `last_verified` 2026-10-16 | Real programs on stage | Founder spot-checks each phone/URL/date before Oct 24 (see `verify_note`) |
 | Oct 17 | WHAT IS matches listing titles by word overlap; no synonyms | Good enough for the demo lines | Pilot: alias list per listing |
 | Oct 17 | Web companion identity is a signed cookie holding the phone; transcript is in-process memory | Demo and pre-launch only | Phase 2: server sessions + Twilio; on launch day text every `signups` row its hello |
+| Oct 17 | Voice rewrite adds one Claude call (~2-4s) per turn; no caching of rewrites | Warmth over speed for the demo; typing indicator covers it | Pilot: measure; consider rewriting only multi-sentence drafts |
+| Oct 17 | Companion replies are in the family's language only if the model follows the instruction; the guard does not check language | English-only understanding for now | Pilot: Spanish eval set |
 | Oct 17 | Post-demo onboarding items (NEW NUMBER re-link, discreet SHOW mode, dashboard invites) not built | Not on the Oct 24 path | Branch after Thu Oct 22 |
 | Oct 16 | Simulator queue doubles as the navigator dashboard | One page for the demo | Phase 2: real dashboard with auth |
 | Oct 16 | htmx 2.0.4 vendored into app/simulator/static | Poster session may have no wifi | Fine to keep |

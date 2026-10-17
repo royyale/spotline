@@ -395,5 +395,20 @@
       "kids_ages": "9 and 15",
       "youngest_child_band": "6_13"
     }
+  },
+  {
+    "text": "I'm so stressed about all of this",
+    "expected": {
+      "intent": "greeting",
+      "confidence": 0.7
+    }
+  },
+  {
+    "text": "my landlord says I have 3 days to leave what do I do",
+    "expected": {
+      "intent": "ask_question",
+      "confidence": 0.8,
+      "question": "my landlord says I have 3 days to leave what do I do"
+    }
   }
 ]

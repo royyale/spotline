@@ -148,6 +148,7 @@ def run_nudges(ctx: EngineContext) -> int:
             and nudge_user(ctx, user, candidates=spotted_candidates(ctx, user), copy_key="spotted")
         ):
             sent += 1
+    ctx.flush()
     ctx.db.commit()
     return sent
 

@@ -175,6 +175,139 @@ def rules_text_for(ctx: EngineContext, user: User, program: str | None) -> str:
     return yaml.safe_dump(picked, sort_keys=False, allow_unicode=True)
 
 
+COMPANION_PROMPT = """You are Spotline, an AI companion texting with a Chicago parent who is \
+living through housing instability and real stress. They asked something our benefit-rules \
+engine could not answer. Reply as a warm, steady, trusted friend would, in 1 to 3 short \
+sentences, about a 5th-grade reading level, under 300 characters, in their language.
+
+Hard rules:
+- Never state whether they qualify for anything, never give a deadline, dollar amount, phone \
+number, or policy fact that is not in the material provided. You may name a listing from the \
+list provided and say a real person on our team can check it with them.
+- Be honest that you're an AI if they ask or if it matters. Never pretend to be a person.
+- If the question is about a benefit rule, their specific case, money they are owed, or \
+anything where being wrong would hurt them, set needs_navigator true and say a real person on \
+our team will text back. Still answer with warmth; never leave them with nothing.
+- No guilt, no alarm, no lecture. One question at most. At most one emoji, only for warmth.
+- Never use: intake, screening, case (except case manager), client, application, eligible, \
+ineligible, comply, noncompliant, homeless, unhoused."""
+
+
+class CompanionReply(BaseModel):
+    reply: str
+    needs_navigator: bool = False
+
+
+class ClaudeCompanion:
+    name = "claude"
+
+    def __init__(self, api_key: str, model: str) -> None:
+        import anthropic
+
+        self._client = anthropic.Anthropic(api_key=api_key, timeout=30.0, max_retries=1)
+        self._model = model
+
+    def reply(
+        self, question: str, material: str, context: str, history: str
+    ) -> CompanionReply | None:
+        import anthropic
+
+        try:
+            response = self._client.messages.parse(
+                model=self._model,
+                max_tokens=500,
+                system=[
+                    {
+                        "type": "text",
+                        "text": COMPANION_PROMPT,
+                        "cache_control": {"type": "ephemeral"},
+                    }
+                ],
+                messages=[
+                    {
+                        "role": "user",
+                        "content": (
+                            f"MATERIAL YOU MAY DRAW ON:\n{material}\n\nFAMILY: {context}\n\n"
+                            f"RECENT CONVERSATION:\n{history or '(none)'}\n\n"
+                            f"THEY JUST SAID: {question.strip()[:500]}"
+                        ),
+                    }
+                ],
+                output_format=CompanionReply,
+            )
+        except anthropic.APIStatusError as e:
+            log.warning("companion API error %s: %s", e.status_code, e.message)
+            return None
+        except anthropic.APIConnectionError:
+            return None
+        if response.stop_reason == "refusal" or response.parsed_output is None:
+            return None
+        return response.parsed_output
+
+
+class FixtureCompanion:
+    name = "fixture"
+
+    def __init__(self, path: Path | None = None) -> None:
+        path = path or FIXTURE_PATH.with_name("companion.json")
+        self._by_q: dict[str, dict] = {}
+        if path.exists():
+            for row in json.loads(path.read_text()):
+                self._by_q[normalize(row["text"])] = row["reply"]
+
+    def reply(
+        self, question: str, material: str, context: str, history: str
+    ) -> CompanionReply | None:
+        data = self._by_q.get(normalize(question))
+        return CompanionReply.model_validate(data) if data else None
+
+
+def get_companion(ctx: EngineContext) -> list:
+    chain = ctx.extras.get("companion")
+    if chain is None:
+        chain = []
+        if ctx.settings.anthropic_api_key and ctx.settings.voice_enabled:
+            chain.append(ClaudeCompanion(ctx.settings.anthropic_api_key, ctx.settings.intent_model))
+        chain.append(FixtureCompanion())
+        ctx.extras["companion"] = chain
+    return chain
+
+
+def companion_material(ctx: EngineContext, user: User) -> str:
+    """What the companion may draw on: listing titles and one-liners, program names, navigator."""
+    from sqlalchemy import select
+
+    from app.models import Opportunity
+
+    lines = ["LISTINGS (name: what it is):"]
+    for o in ctx.db.scalars(select(Opportunity).where(Opportunity.active.is_(True))):
+        lines.append(f"- {o.title}: {o.description}")
+    lines.append("PROGRAMS WE TRACK: " + ", ".join(ctx.rules.programs))
+    lines.append(
+        f"NAVIGATOR: {ctx.settings.navigator_name}, a real person, {ctx.settings.navigator_phone}"
+    )
+    lines.append("COMMANDS THEY CAN TEXT: HUMAN (reach a person), MENU, EXPLORE, HOURS, DATES")
+    return "\n".join(lines)
+
+
+def companion_reply(ctx: EngineContext, user: User, text: str) -> bool:
+    """A real reply to a real message the flows didn't cover. Returns False if unavailable."""
+    from app.engine.summary import family_summary
+
+    result = None
+    material = companion_material(ctx, user)
+    for c in get_companion(ctx):
+        result = c.reply(text, material, family_summary(ctx, user), ctx._history(user))
+        if result is not None:
+            break
+    if result is None or not result.reply.strip():
+        return False
+    ctx.send(user, result.reply.strip()[:420], verbatim=True)  # already in voice; not rewritten
+    if result.needs_navigator:
+        commands.create_handoff(ctx, user, f"Needs a person: {text[:250]}")
+    return True
+
+
 def answer_question(ctx: EngineContext, user: User, question: str, program: str | None = None):
     from app.engine.summary import family_summary
 
@@ -183,6 +316,10 @@ def answer_question(ctx: EngineContext, user: User, question: str, program: str 
         question, rules_text_for(ctx, user, program), family_summary(ctx, user)
     )
     if result is None or not result.answered_from_rules:
+        # Not a rules question (or not covered): the companion answers like a friend would,
+        # and a person is looped in whenever being wrong could hurt.
+        if companion_reply(ctx, user, question):
+            return
         commands.create_handoff(ctx, user, f"Question: {question[:300]}")
         ctx.send(
             user,

@@ -14,7 +14,8 @@ def reply_to_family(ctx: EngineContext, handoff: Handoff, message: str) -> None:
         navigator_name=ctx.settings.navigator_name,
         message=message.strip()[:600],
     )
-    ctx.send(user, body)
+    ctx.send(user, body, verbatim=True)  # the navigator's own words
+    ctx.flush()
     handoff.status = HandoffStatus.closed
     handoff.resolved_at = ctx.now
     ctx.db.commit()

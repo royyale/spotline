@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     simulator_enabled: bool = True
 
     # Feature flags (CLAUDE.md: every new feature behind a flag or with a fixture fallback)
+    voice_enabled: bool = True  # Claude rewrites each turn's messages in the companion voice
     explore_enabled: bool = True
     spotted_enabled: bool = True
     intros_enabled: bool = True

@@ -62,7 +62,7 @@ def program_label(ctx: EngineContext, program_key: str, lang: str) -> str:
 def start(ctx: EngineContext, user: User) -> None:
     """Door 2: they texted first."""
     set_state(user, "hello")
-    ctx.send(user, t("welcome_hi", "en"))
+    ctx.send(user, t("welcome_hi", "en"), verbatim=True)  # consent wording stays exact
 
 
 def invite(
@@ -95,7 +95,9 @@ def invite(
             org=org_name,
             referrer=user.referrer_name or "your case manager",
         ),
+        verbatim=True,  # consent wording stays exact
     )
+    ctx.flush()
     return user
 
 
@@ -128,7 +130,7 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
                     return
             ctx.send(user, t("menu_main", user.language.value))
             return
-        ctx.send(user, t("consent_retry", user.language.value))
+        ctx.send(user, t("consent_retry", user.language.value), verbatim=True)
         return
 
     if state == "menu":

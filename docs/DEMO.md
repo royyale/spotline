@@ -43,6 +43,10 @@ Say: "There's no app and no form. A parent, or her case manager, enters a number
   Site phone panel lights up; click **Reply YES**. `PROOF` -> the PDF. Say: "No chasing signatures."
 
 ## 4. Navigator handoff and care: the system never guesses (20s)
+- `I'm so stressed about all of this` -> a real reply, not a menu. Say: "It answers like a friend
+  would, and it still never states a rule it wasn't given. When being wrong could hurt, it loops
+  in a person." Note: with the key present every message you've seen is Claude's wording of our
+  templates; pull the key and the same conversation still runs, word for word from the templates.
 - `do I still have to do the 80 hours if I'm pregnant` -> answered from the rules file only.
   `can I get a free bus pass` -> "I'm an AI, so I'm bringing in Bryson." Type a reply in the queue
   box, **Send & close**; it lands as "From Bryson:".

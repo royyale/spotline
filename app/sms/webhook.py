@@ -44,8 +44,15 @@ async def inbound(request: Request, db: Session = Depends(get_session)) -> Respo
     )
     if not msg.from_phone:
         raise HTTPException(status_code=400, detail="missing From")
+    from app.engine.voice import build_rewriter
+
     ctx = EngineContext(
-        db=db, sms=adapter, now=get_clock().now(), settings=get_settings(), rules=get_rules()
+        db=db,
+        sms=adapter,
+        now=get_clock().now(),
+        settings=get_settings(),
+        rules=get_rules(),
+        voice=build_rewriter(get_settings()),
     )
     handle_inbound(ctx, msg)
     return Response(content=EMPTY_TWIML, media_type="application/xml")

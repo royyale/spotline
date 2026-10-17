@@ -47,11 +47,11 @@ def test_case_dependent_answer_also_forwards(db, sms):
     assert any("case check" in h.reason for h in db.scalars(select(Handoff)))
 
 
-def test_not_in_rules_forwards_only(db, sms):
+def test_not_in_rules_gets_a_companion_reply_and_a_person(db, sms):
     p = _tasha(db, sms)
     r = p.send("can I get a free bus pass")
-    assert "Good question" in r[0] and len(r) == 1
-    assert any(h.reason.startswith("Question:") for h in db.scalars(select(Handoff)))
+    assert "rather not guess" in r[0] and len(r) == 1  # a real reply, no invented facts
+    assert any(h.reason.startswith("Needs a person") for h in db.scalars(select(Handoff)))
 
 
 def test_fixture_answerer_unknown_question_returns_none():

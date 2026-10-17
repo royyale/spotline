@@ -96,7 +96,7 @@ def test_question_and_person_create_handoffs(db, sms):
     r = p.send("can I talk to a real person")
     assert "Bryson" in r[0]
     reasons = [h.reason for h in db.scalars(select(Handoff))]
-    assert any(r.startswith("Question:") for r in reasons)
+    assert any(r.startswith(("Question:", "Needs a person")) for r in reasons)
     assert any(r.startswith("Asked for a person") for r in reasons)
 
 

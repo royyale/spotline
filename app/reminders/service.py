@@ -80,5 +80,6 @@ def send_due_reminders(ctx) -> int:
         ctx.send(user, body)
         r.sent_at = ctx.now
         sent += 1
+    ctx.flush()
     ctx.db.commit()
     return sent

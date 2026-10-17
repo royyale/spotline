@@ -29,11 +29,13 @@ def handle_inbound(ctx: EngineContext, inbound: InboundMessage) -> User | None:
     phone = normalize_phone(inbound.from_phone)
     # A volunteer site answering a verification request is not a family; handle it first.
     if find_user(ctx.db, phone) is None and hours_service.handle_site_reply(ctx, inbound, phone):
+        ctx.flush()
         return None
     user = find_user(ctx.db, phone)
     is_new = user is None
     if user is None:
         user = create_user(ctx.db, phone, ctx.now)
+    ctx.latest_inbound = inbound.body or ""
     ctx.log_inbound(
         user,
         inbound.body,
@@ -42,8 +44,10 @@ def handle_inbound(ctx: EngineContext, inbound: InboundMessage) -> User | None:
     )
     try:
         _dispatch(ctx, user, inbound, is_new)
+        ctx.flush()
         ctx.db.commit()
     except Exception:
+        ctx.outbox.clear()
         ctx.db.rollback()
         log.exception("engine failure for user %s", user.id)
         raise
@@ -66,7 +70,7 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
     # 1. Carrier-required keywords always win.
     if word in STOP_WORDS:
         user.opted_out_at = ctx.now
-        ctx.send(user, t("stop_ack", lang))
+        ctx.send(user, t("stop_ack", lang), verbatim=True)
         return
     if user.opted_out_at is not None:
         if word in START_WORDS or n in ("YES", "SI"):
@@ -74,7 +78,7 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
             if user.consent_at is None:
                 onboarding.start(ctx, user)
             else:
-                ctx.send(user, t("start_ack", lang))
+                ctx.send(user, t("start_ack", lang), verbatim=True)
         # Otherwise: silence. Carriers forbid replying after STOP.
         return
     if word in HELP_WORDS:
@@ -86,6 +90,7 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
                 navigator_name=ctx.settings.navigator_name,
                 navigator_phone=ctx.settings.navigator_phone,
             ),
+            verbatim=True,
         )
         return
     if word in DELETE_WORDS:
@@ -93,7 +98,7 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
             _erase(ctx, user)
             return
         set_state(user, "delete_confirm")
-        ctx.send(user, t("delete_confirm", lang))
+        ctx.send(user, t("delete_confirm", lang), verbatim=True)
         return
     if user.conversation_state == "delete_confirm":
         if n in ("YES", "SI", "DELETE YES", "BORRAR SI"):
@@ -135,6 +140,11 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
     # 6. Free text: Claude picks the action (English only); otherwise the menu hint.
     if freeform.handle_free_text(ctx, user, inbound):
         return
+    if len(text.split()) >= 3:  # open conversation: a real reply, with a person looped in if needed
+        from app.engine.answers import companion_reply
+
+        if companion_reply(ctx, user, text):
+            return
     ctx.send(user, t("unknown", lang))
 
 
@@ -142,7 +152,11 @@ def _crisis(ctx: EngineContext, user: User, category: str, text: str) -> None:
     from app.models import HandoffKind
 
     lang = user.language.value
-    ctx.send(user, t(crisis.COPY_KEY[category], lang, navigator_name=ctx.settings.navigator_name))
+    ctx.send(
+        user,
+        t(crisis.COPY_KEY[category], lang, navigator_name=ctx.settings.navigator_name),
+        verbatim=True,
+    )
     h = commands.create_handoff(
         ctx, user, f"CRISIS ({category}): {text[:200]}", kind=HandoffKind.crisis, urgent=True
     )
@@ -152,6 +166,7 @@ def _crisis(ctx: EngineContext, user: User, category: str, text: str) -> None:
 def _erase(ctx: EngineContext, user: User) -> None:
     """DELETE: wipe everything. We send the goodbye first because the row is about to go."""
     lang = user.language.value
-    ctx.send(user, t("delete_done", lang))
+    ctx.send(user, t("delete_done", lang), verbatim=True)
+    ctx.flush()
     ctx.db.flush()
     ctx.db.delete(user)

@@ -412,4 +412,5 @@ def complete_intro(ctx: EngineContext, handoff: Handoff, accepted: bool) -> None
         ctx.send(user, t("intro_connected", lang, title=o.title, how=o.how_to_apply))
     else:
         ctx.send(user, t("intro_not_now", lang, title=o.title if o else ""))
+    ctx.flush()
     ctx.db.commit()

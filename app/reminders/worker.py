@@ -19,12 +19,15 @@ log = logging.getLogger(__name__)
 
 
 def make_context(db) -> EngineContext:
+    from app.engine.voice import build_rewriter
+
     return EngineContext(
         db=db,
         sms=get_sms_adapter(),
         now=get_clock().now(),
         settings=get_settings(),
         rules=get_rules(),
+        voice=build_rewriter(get_settings()),
     )
 
 

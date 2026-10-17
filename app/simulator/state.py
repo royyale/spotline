@@ -76,8 +76,15 @@ def adapter() -> FakeSmsAdapter:
 
 
 def make_ctx(db) -> EngineContext:
+    from app.engine.voice import build_rewriter
+
     return EngineContext(
-        db=db, sms=adapter(), now=get_clock().now(), settings=get_settings(), rules=get_rules()
+        db=db,
+        sms=adapter(),
+        now=get_clock().now(),
+        settings=get_settings(),
+        rules=get_rules(),
+        voice=build_rewriter(get_settings()),
     )
 
 
@@ -185,5 +192,6 @@ def start_conversation(phone_e164: str, lang: str = "en") -> None:
         user = find_user(db, phone_e164) or create_user(db, phone_e164, now)
         if user.conversation_state in ("new", "hello"):
             onboarding.start(ctx, user)
+        ctx.flush()
         db.commit()
     get_state().collect_outbound(adapter(), now)
