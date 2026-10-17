@@ -18,6 +18,7 @@ from app.engine.context import EngineContext
 from app.engine.router import handle_inbound
 from app.hours.service import seed_sites
 from app.models import Base, Navigator, Org, OrgType, Site
+from app.opportunities.service import run_nudges, seed_opportunities
 from app.reminders.service import send_due_reminders
 from app.rules import get_rules
 from app.security import get_crypto, normalize_phone
@@ -99,6 +100,7 @@ def send_text(phone: str, body: str, media_urls: list[str] | None = None) -> Non
 def run_reminders() -> int:
     with session_factory()() as db:
         n = send_due_reminders(make_ctx(db))
+        n += run_nudges(make_ctx(db))
     get_state().collect_outbound(adapter(), get_clock().now())
     return n
 
@@ -152,6 +154,7 @@ def reset() -> None:
             )
         )
         seed_sites(db, now)
+        seed_opportunities(db, org.id, now)
         db.commit()
     adapter().clear()
     get_state().clear()

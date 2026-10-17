@@ -69,6 +69,9 @@ in the past). Child ages map to bands: under 6, 6 to 13, 14 to 17, 18 or older, 
 home. Program names: food stamps / LINK card / EBT mean SNAP; medical card / HealthChoice / \
 CountyCare / Meridian mean Medicaid; cash assistance means TANF; child care help means CCAP.
 
+Asking whether a job, class, training, housing, or a program for their kids exists for them is \
+set_goal (with the goal slot), not ask_question. Questions about benefit rules are ask_question.
+
 Confidence is how sure you are the intent is right. Short or vague texts get low confidence. \
 Anything that could be read two ways gets below 0.6. Never put a Social Security number, case \
 number, or address in any field."""

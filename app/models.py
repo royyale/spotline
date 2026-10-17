@@ -121,6 +121,20 @@ class HandoffStatus(enum.StrEnum):
     closed = "closed"
 
 
+class OpportunityKind(enum.StrEnum):
+    job = "job"
+    training = "training"
+    kids_program = "kids_program"
+    housing = "housing"
+    other = "other"
+
+
+class NudgeResponse(enum.StrEnum):
+    none = "none"
+    yes = "yes"
+    no = "no"
+
+
 # --- Tables ------------------------------------------------------------------
 
 
@@ -162,6 +176,10 @@ class User(IdMixin, CreatedMixin, Base):
         back_populates="user", cascade="all, delete-orphan"
     )
     handoffs: Mapped[list["Handoff"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    goals: Mapped[list["Goal"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    nudges: Mapped[list["Nudge"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 
@@ -286,3 +304,49 @@ class Handoff(IdMixin, CreatedMixin, Base):
 
 
 Index("ix_handoffs_status_created", Handoff.status, Handoff.created_at)
+
+
+# --- Layer 2: opportunities posted by partner orgs, family goals, nudges -----------------
+
+
+class Opportunity(IdMixin, CreatedMixin, Base):
+    """Posted by a partner org and approved by a navigator before it can be matched."""
+
+    __tablename__ = "opportunities"
+    org_id: Mapped[str | None] = mapped_column(ForeignKey("orgs.id"))
+    title: Mapped[str] = mapped_column(String(200))
+    description: Mapped[str] = mapped_column(Text)  # one plain sentence, shown in the nudge
+    kind: Mapped[OpportunityKind] = mapped_column(Enum(OpportunityKind))
+    # Youngest-child bands this is for; empty list means any family.
+    age_bands: Mapped[list] = mapped_column(JSON, default=list)
+    languages: Mapped[list] = mapped_column(JSON, default=list)  # empty means any
+    neighborhood: Mapped[str | None] = mapped_column(String(120))
+    deadline: Mapped[date | None] = mapped_column(Date)
+    how_to_apply: Mapped[str] = mapped_column(Text)
+    source_url: Mapped[str | None] = mapped_column(String(300))
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    org: Mapped[Org | None] = relationship()
+    nudges: Mapped[list["Nudge"]] = relationship(back_populates="opportunity")
+
+
+class Goal(IdMixin, CreatedMixin, Base):
+    __tablename__ = "goals"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[OpportunityKind] = mapped_column(Enum(OpportunityKind))
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    user: Mapped[User] = relationship(back_populates="goals")
+
+
+class Nudge(IdMixin, CreatedMixin, Base):
+    __tablename__ = "nudges"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    opportunity_id: Mapped[str] = mapped_column(ForeignKey("opportunities.id"), index=True)
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    response: Mapped[NudgeResponse] = mapped_column(Enum(NudgeResponse), default=NudgeResponse.none)
+    responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    user: Mapped[User] = relationship(back_populates="nudges")
+    opportunity: Mapped[Opportunity] = relationship(back_populates="nudges")

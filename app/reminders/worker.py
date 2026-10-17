@@ -47,8 +47,19 @@ def expire_documents_job() -> int:
     return n
 
 
+def nudges_job() -> int:
+    from app.opportunities.service import run_nudges
+
+    with session_factory()() as db:
+        n = run_nudges(make_context(db))
+    if n:
+        log.info("sent %d nudge(s)", n)
+    return n
+
+
 def build_scheduler() -> BackgroundScheduler:
     sched = BackgroundScheduler(timezone="America/Chicago")
     sched.add_job(reminders_job, "interval", seconds=60, id="reminders", max_instances=1)
     sched.add_job(expire_documents_job, "interval", hours=1, id="expire_documents", max_instances=1)
+    sched.add_job(nudges_job, "cron", hour=10, minute=30, id="nudges", max_instances=1)
     return sched
