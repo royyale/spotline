@@ -1,0 +1,37 @@
+"""Application settings. Loaded from environment / .env via pydantic-settings."""
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_env: Literal["dev", "test", "prod"] = "dev"
+    database_url: str = "sqlite:///./spotline.db"
+
+    # Security. See app/security.py for how these are used.
+    phone_encryption_key: str | None = None
+    phone_hash_pepper: str = "change-me"
+
+    # Providers
+    anthropic_api_key: str | None = None
+    twilio_account_sid: str | None = None
+    twilio_auth_token: str | None = None
+    twilio_from_number: str | None = None
+    sms_adapter: Literal["fake", "twilio"] = "fake"
+
+    # Human in the loop. Shown in replies that state a rule.
+    navigator_name: str = "Bryson"
+    navigator_phone: str = "312-555-0100"
+
+    # Document retention (compliance checklist: auto-expire unless saved)
+    document_retention_days: int = 30
+    documents_dir: str = "data/documents"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

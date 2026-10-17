@@ -1,0 +1,29 @@
+# Spotline: Pitch
+
+## One-liner
+Spotline is a text line that works as a mailbox that moves with Chicago families without a stable home, so they never lose food or health benefits over a letter they never got.
+
+## 2-minute application video script (~280 words, about 1:55 spoken)
+
+**[0:00 | Founder story, on camera]**
+Last year I served with AmeriCorps at Chicago HOPES for Kids, tutoring kids who live in family shelters. [Replace with one real moment, 1 to 2 sentences: e.g., a parent who showed you a letter she didn't understand, or a family who moved shelters mid-year.]
+
+**[0:20 | The problem]**
+More than 22,000 Chicago Public Schools students experienced homelessness last year. That's 1 in 15 kids, more than twice the national rate. Their families move from shelters to motels to a cousin's couch. But every benefits program in America still assumes you have a mailbox. Your SNAP renewal, your Medicaid renewal, the letter asking for one more document all go to an address you don't live at anymore. Miss it, and your benefits stop, even if you still qualify.
+
+**[0:45 | Why now]**
+It's getting worse. New federal rules already pushed Illinois SNAP enrollment down 23% in a year, and Medicaid work reporting starts in January.
+
+**[0:55 | The solution]**
+So I'm building Spotline. The one thing these families keep is their phone number. Spotline turns it into their mailbox. It texts them before every renewal deadline. They can snap a photo of any letter and get back, in English or Spanish, what it means and what to do. It tracks work and volunteer hours for the new requirements. And when it gets complicated, it connects them to a real person.
+
+**[1:25 | Business model]**
+Families never pay. Health plans and hospitals do, because every family that loses Medicaid over paperwork costs them money. Shelters and school programs license our dashboard for their case managers.
+
+**[1:40 | Ask]**
+I'm starting with one Chicago shelter network, through the relationships I built at HOPES. I'd love the chance to show you the demo at the semifinals. Thank you.
+
+## Recording tips
+- Film in landscape, face a window, phone at eye level.
+- If you have the demo running, show 5 to 10 seconds of the texting screen during "The solution."
+- Read it out loud once with a timer; cut words if you go past 1:55.

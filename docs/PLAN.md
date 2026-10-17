@@ -1,0 +1,226 @@
+# Spotline: Business + Build Plan (v0.1, Oct 16, 2026)
+
+> Name: Spotline. It spots the opportunities a family qualifies for and delivers them on one text line.
+> Founder: Bryson Royale (Brandeis). Former AmeriCorps member at Chicago HOPES for Kids (Oct 2025 to May 2026).
+
+---
+
+## 0. Decisions log (update as we go)
+| Date | Decision |
+|---|---|
+| Oct 16 | Name: **Spotline**. |
+| Oct 16 | **Long-term vision:** a personal opportunity line for families living through housing instability. It covers benefits, kids' programs, housing, and parents' jobs/training, and could be used nationally. |
+| Oct 16 | **Two layers.** (1) *Protect the floor:* never lose benefits over a missed letter. (2) *Build the ladder:* kids' programs, jobs, housing. Pitch line: "First we make sure nothing gets taken away. Then we help families move forward." |
+| Oct 16 | **Wedge = benefits (layer 1).** The pilot and v1 build focus on keeping SNAP and Medicaid. Layer 2 is designed for in the data model but not built yet. |
+| Oct 16 | **Opportunity sourcing:** partner organizations post their own programs first; Spotline-curated listings come later as it grows. |
+| Oct 16 | **"Personal" means all four:** a family profile, a named human navigator, introduction through a trusted org, and family-set goals. |
+| Oct 16 | **Team:** solo founder for now. Bryson acts as the navigator during the pilot (concierge MVP). No partners or teammates brought in until the founder decides whether to pitch. |
+| Oct 16 | **Demo infra:** SQLite locally for the Oct 24 demo (laptop only, works offline); schema and Alembic migrations are Postgres-shaped so the pilot moves to Supabase by changing `DATABASE_URL`. |
+| Oct 16 | **Decoder on stage:** live Claude vision with a fixture fallback. Known sample notices return pre-recorded JSON if the API key is missing or the call fails, so the demo never stalls. |
+| Oct 16 | **Simulator controls:** parent phone, volunteer-site phone, navigator queue panel, clock control (time travel for reminders), reset/seed button. |
+| Oct 16 | **Programs in v1:** SNAP, Medicaid, WIC, TANF, CCAP (Illinois). Whatever is most useful to the family; all five share the same renewal-tracking model. |
+| Oct 16 | **Tooling:** uv for Python env, ruff, pytest. UUID string primary keys everywhere (safe to expose in dashboard URLs later). Conversation state lives on the `users` row. |
+| Open | Whether to submit to the Brandeis Pitch (video due **Oct 18**). Founder story moment for the video. First partner org. |
+
+---
+
+## 1. The vision in one line
+
+**Spotline is a text line that works as a mailbox that moves with Chicago families who don't have a stable address, so they never lose SNAP, Medicaid, or other benefits over a letter they never got.**
+
+### The insight
+Every benefits program assumes you have a mailbox. Renewal packets, "send us this document" letters, and work-hour reporting deadlines all go to an address. Families in shelters, motels, or doubled up with relatives move often, miss the letter, and lose benefits they still qualify for. Their phone number is the most stable thing they have, so Spotline makes the phone number the mailbox.
+
+### What it does (v1)
+1. **Tracks every renewal date** for SNAP, Medicaid, WIC, and other programs, and texts reminders at 30, 14, 7, and 2 days.
+2. **Decodes letters.** A parent texts a photo of a notice and gets back, in plain English or Spanish: what it is, what they need to do, and by when.
+3. **Logs work and volunteer hours** for parents whose youngest child is 14 or older, who are now subject to SNAP work rules and will be subject to Medicaid work rules in January 2027. It suggests nearby volunteer shifts and has the site confirm hours by text.
+4. **Hands off to a human**, such as a shelter case manager or a CPS homeless liaison, when something is complicated.
+
+### Who it's for (beachhead)
+Parents with school-age kids in Chicago family shelters and temporary housing. Start with **one shelter network** reached through the founder's HOPES for Kids relationships.
+
+### Who pays
+Families never pay. Organizations that lose money or mission when a family loses coverage pay instead:
+1. **Medicaid managed care plans and safety-net hospitals.** A member lost to paperwork means lost revenue for the plan and uncompensated care for the hospital. Pricing hypothesis: per-member-per-month fee or a per-renewal-completed fee. *Validate with 2 or 3 conversations.*
+2. **Shelters, Continuum of Care agencies, and CPS Students in Temporary Living Situations (STLS) programs.** Annual license for the case-manager dashboard. Federal McKinney-Vento and CoC funds may cover it.
+3. **Philanthropy and city contracts** for the pilot year only.
+
+Lesson from Benefits Data Trust (closed in 2024): get paid for the outcome the payer values, and don't staff for 15 benefits while being paid for 2.
+
+---
+
+## 2. The person we're designing for (hypothesis; validate with interviews)
+
+**"Tasha," 34.** Two kids, ages 9 and 15. Lost her apartment in the spring, spent six weeks on a cousin's couch, and now lives in a family shelter on the West Side. She has a prepaid phone that sometimes runs out of minutes, but she has kept the same number for three years.
+
+- Her SNAP renewal letter went to her old apartment, so her benefits stopped and she found out at the checkout counter.
+- Because her youngest at home who counts is 15, she now has to document 80 hours a month of work or volunteering to keep SNAP. She works irregular shifts paid partly in cash.
+- Her Medicaid renewal is coming, and in January 2027 she'll face Medicaid work reporting too.
+- She has a stack of letters she doesn't understand and no time to sit on hold with the state.
+
+**What she needs most, ranked (hypothesis):**
+1. To know *before* something gets cut off, not after.
+2. To understand what a letter wants from her, fast, in her language.
+3. Proof of hours that the state will accept, without chasing signatures.
+4. One trusted person to call when it gets complicated.
+
+**Interview questions to test this** (shelter parents, case managers, HOPES staff, CPS STLS liaisons):
+- Tell me about the last time a benefit stopped or almost stopped. What happened?
+- How do you get your mail right now?
+- What do you do when you get a letter you don't understand?
+- Do you text more or call more? Same number for the last year?
+- (Case managers) How many families on your caseload lost a benefit over paperwork this year? How do you track deadlines now?
+
+---
+
+## 3. Evidence the problem is real (cite these on the poster)
+
+| Claim | Source |
+|---|---|
+| At least 22,000 CPS students (about 6.8%) experienced homelessness in 2024-25, more than twice the national rate | WBEZ / Chicago Coalition to End Homelessness, Aug 2026 |
+| About 58,625 people experienced homelessness in Chicago during 2024 (most doubled up, not in shelters) | CCH via WTTW, Sep 2026 |
+| Children make up about a third of Chicago's unhoused population counted in Jan 2026 | WTTW, Sep 2026 |
+| Illinois SNAP enrollment fell to about 1.5M in July 2026, down more than 23% in a year, the lowest in 13+ years, driven by new work requirements | Illinois Policy Institute via IOMC, Sep 2026 |
+| The 2025 federal law removed the SNAP work-requirement exemption for people experiencing homelessness, and now applies the rules to parents whose children are all 14 or older | KFF Health News |
+| About 1 in 8 adults reported losing food benefits because of paperwork problems | Urban Institute survey via KFF Health News |
+| Medicaid work reporting starts January 2027; parents of a child 13 or under are excluded, parents of older kids are not | Georgetown CCF, Aug 2026 |
+| Illinois estimates 270,000 to 500,000 people could lose Medicaid under the work requirement, many due to administrative burden | IL HFS via IOMC, Jan 2026 |
+| Homelessness is not on the federal Medicaid work-rule exemption list, and notices sent to an address are often missed by people without one | inkl / Stateline reporting, 2026 |
+| Missed renewal packets lead to disenrollment "due to procedural issues" for people experiencing homelessness | California Health Care Foundation |
+
+**Numbers still to find:** Illinois procedural disenrollment rate at Medicaid renewal (KFF unwinding tracker), average Illinois SNAP benefit per household (USDA), cost to a hospital of an uninsured ED visit or admission.
+
+---
+
+## 4. Competitive landscape
+
+| Player | What they do | Our difference |
+|---|---|---|
+| mRelief (Chicago) | SNAP screening and application by text and web | We focus on *keeping* benefits after enrollment, for families without stable addresses. Refer new applicants to mRelief. |
+| Propel | App for checking EBT balance | App-based, focused on spending. We're SMS-first and about deadlines and paperwork. |
+| findhelp.org, 211 | Resource directories | Directories don't track your deadlines or read your letters. |
+| State ABE portal | Official account | Requires login, email, and navigation; it's where the letters come from, not a guide to them. |
+| Case managers | Human help | We're their tool, not their replacement. The dashboard makes each case manager cover more families. |
+
+---
+
+## 5. Product architecture
+
+### Principles
+- **SMS first.** No app download, works on any phone, English and Spanish from day one.
+- **Rules decide, AI explains.** Deadlines and requirements come from a versioned, sourced rules file. The LLM only reads letters and rewrites text in plain language. It never decides eligibility.
+- **Collect the minimum.** No SSNs, no immigration status questions, ever. Phone number, first name, language, kids' age bands, programs, and dates.
+- **Human in the loop.** Low-confidence answers go to a navigator queue.
+
+### Stack
+| Layer | Choice | Why |
+|---|---|---|
+| Backend | Python 3.12 + FastAPI | Fast to build, good LLM and Twilio SDKs |
+| DB | Postgres (Supabase) | Managed, row-level security, storage for documents |
+| SMS/MMS | Twilio Programmable Messaging | Standard. **Start toll-free verification or A2P 10DLC registration now; it can take weeks.** Use the trial account plus verified numbers for the demo. |
+| AI | Claude API (vision) | Reads photographed notices, returns structured JSON plus a plain-language reply |
+| Scheduler | APScheduler worker (v1), then a proper queue | Reminder sends |
+| Navigator dashboard | FastAPI + Jinja + HTMX (v1) | One stack, ships fast; revisit Next.js later |
+| Hosting | Fly.io or Render | Simple deploy, cheap |
+| Demo | Web-based SMS simulator page | Lets you demo live at the poster session even without a registered number |
+
+### Components
+```
+Twilio ──webhook──> /sms/inbound (FastAPI, signature-verified)
+                         │
+                         ▼
+                 Conversation Engine (state machine per user)
+                  ├─ Onboarding flow (language, consent, programs, dates, kids' ages)
+                  ├─ Command router (HOURS, LETTER/photo, DATES, HELP, STOP, DELETE)
+                  ├─ Rules Engine  <── rules/benefits.yaml (sourced, versioned)
+                  ├─ Notice Decoder ──> Claude vision ──> structured JSON
+                  ├─ Hours Ledger ──> volunteer-site confirmation texts
+                  └─ Handoff ──> navigator queue (dashboard)
+                         │
+                 Postgres (users, benefits, reminders, messages, documents,
+                           hours_entries, verifications, orgs, navigators, handoffs)
+                         │
+                 Scheduler ──> outbound reminders (T-30/-14/-7/-2)
+```
+
+### Data model (v1)
+- `orgs` (id, name, type: shelter | clinic | plan | school)
+- `users` (id, phone_e164 encrypted, phone_hash, first_name, language, consent_at, youngest_child_age_band, org_id, created_at, deleted_at)
+- `benefits` (id, user_id, program, renewal_date, status, source: user | letter | navigator)
+- `reminders` (id, benefit_id, send_at, sent_at, kind)
+- `messages` (id, user_id, direction, body_redacted, media_ref, created_at)
+- `documents` (id, user_id, storage_path, doc_type, extracted_json, expires_at)
+- `hours_entries` (id, user_id, date, hours, activity, site_id, verified_at)
+- `sites` (id, name, address, contact_phone, accepts_verification)
+- `verifications` (id, hours_entry_id, site_contact_phone, status, pdf_path)
+- `navigators` (id, org_id, name, email, role)
+- `handoffs` (id, user_id, reason, status, assigned_navigator_id)
+
+### Notice decoder contract
+Input: image. Output JSON:
+```json
+{
+  "program": "SNAP | Medicaid | WIC | TANF | CCAP | other | unknown",
+  "notice_type": "renewal | request_for_info | approval | denial | termination | appointment | other",
+  "action_required": "string, plain language",
+  "deadline": "YYYY-MM-DD | null",
+  "phone_to_call": "string | null",
+  "confidence": 0.0
+}
+```
+If confidence < 0.7, or notice_type is denial/termination: reply with what we understood **and** create a handoff.
+
+### Compliance and safety checklist
+- [ ] Explicit SMS opt-in recorded; STOP, HELP, START handled (TCPA, carrier rules)
+- [ ] Twilio webhook signature validation
+- [ ] Phone numbers encrypted at rest; message bodies logged redacted
+- [ ] `DELETE` keyword wipes the user's data
+- [ ] Document images auto-expire (30 days) unless the user saves them
+- [ ] Every rule in `benefits.yaml` has a source URL and `last_verified` date
+- [ ] Every reply that states a rule includes "not legal advice; call [navigator] for help"
+- [ ] No questions about immigration status or SSN, anywhere
+- [ ] Before real pilot data: privacy policy, data-sharing agreement with partner org, and a review of whether HIPAA applies (it will if a health plan or hospital is the customer)
+
+---
+
+## 6. Roadmap
+
+### Phase 0: Application (due Sun Oct 18)
+- [ ] Pick the name
+- [ ] Record the 2-minute video (script in conversation / `docs/pitch.md`)
+- [ ] Submit via the QR link
+
+### Phase 1: Demo for semifinals (Oct 19 to 23; semis Oct 24, 36"x48" poster)
+- [ ] Repo scaffold, FastAPI app, Postgres schema, `benefits.yaml` for SNAP and Medicaid (Illinois)
+- [ ] Web SMS simulator page (phone-shaped UI) driving the real conversation engine
+- [ ] Onboarding flow and renewal reminders
+- [ ] Notice decoder working on 3 or 4 sample (fake/redacted) notices
+- [ ] Hours logging with a mock volunteer-site confirmation
+- [ ] Poster: problem stats, "Tasha" story, 4-panel text flow, business model, pilot plan, QR to demo
+- [ ] 5+ interviews (HOPES staff, a shelter case manager, a CPS STLS liaison, 2+ parents if appropriate and consented)
+- [ ] Ask HOPES for Kids (or a partner shelter) for a letter of interest
+
+### Phase 2: Pilot (Nov to Jan)
+- [ ] Twilio number registered; real SMS
+- [ ] Navigator dashboard
+- [ ] 15 to 25 families at one shelter, with consent
+- [ ] Metrics: renewals completed on time, notices decoded, hours verified, benefits retained ($/month)
+
+### Phase 3: Paid pilot
+- [ ] One payer conversation turned into an LOI (Medicaid health plan or safety-net hospital)
+- [ ] Prepare for Medicaid work rules in January 2027
+
+---
+
+## 7. Judge questions and our answers
+| Question | Answer |
+|---|---|
+| Isn't this mRelief? | mRelief gets people enrolled in SNAP. We keep families enrolled across programs when they have no stable address. We'd refer to them. |
+| Why you? | I spent a year with HOPES for Kids working with children in Chicago family shelters. I saw what instability does to a family. |
+| Who pays? | Health plans and hospitals that lose money when a member loses coverage; shelters and school programs via license. Families never pay. |
+| Why now? | SNAP rules already cut Illinois enrollment by 23%; Medicaid work reporting starts January 2027. |
+| What if you give wrong info? | Rules are sourced and versioned; the AI only explains; hard cases go to a human. |
+| Why will people trust a text? | They're introduced to it by their shelter case manager, someone they already trust. |
+| How do you run a Chicago pilot from Boston? | Partner org on the ground plus [co-founder / AmeriCorps alum]. *(Fill in.)* |
+| What's your traction? | *(Interviews, LOI, demo. Fill in by Oct 24.)* |
