@@ -52,8 +52,12 @@ def parse_number_list(text: str, allowed: set[str]) -> list[str] | None:
 _DATE = re.compile(r"^\s*(\d{1,2})\s*[/\-.]\s*(\d{1,2})(?:\s*[/\-.]\s*(\d{2}|\d{4}))?\s*$")
 
 
-def parse_date(text: str, today: date) -> date | None:
-    """M/D, M/D/YY, M/D/YYYY. A month/day with no year is the next occurrence on or after today."""
+def parse_date(text: str, today: date, prefer_past: bool = False) -> date | None:
+    """M/D, M/D/YY, M/D/YYYY.
+
+    A month/day with no year is the next occurrence on or after today (deadlines), or with
+    prefer_past the most recent occurrence on or before today (hours already worked).
+    """
     m = _DATE.match(text or "")
     if not m:
         return None
@@ -61,7 +65,9 @@ def parse_date(text: str, today: date) -> date | None:
     try:
         if year is None:
             candidate = date(today.year, month, day)
-            if candidate < today:
+            if prefer_past and candidate > today:
+                candidate = date(today.year - 1, month, day)
+            elif not prefer_past and candidate < today:
                 candidate = date(today.year + 1, month, day)
             return candidate
         y = int(year)

@@ -345,6 +345,98 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "notice_type_appointment": {"en": "appointment notice", "es": "aviso de cita"},
     "notice_type_other": {"en": "letter", "es": "carta"},
+    "hours_status": {
+        "en": (
+            "{month} so far: {logged} of {required} hours logged, {verified} confirmed by a site."
+        ),
+        "es": "{month} hasta ahora: {logged} de {required} horas anotadas, {verified} confirmadas.",
+    },
+    "hours_ask_amount": {
+        "en": (
+            "How many hours did you work or volunteer? Reply a number, like 4. Add a date "
+            "if it wasn't today, like 4 10/12.\nReply PROOF for a letter of your hours."
+        ),
+        "es": (
+            "¿Cuántas horas trabajaste o hiciste voluntariado? Responde un número, como 4. "
+            "Agrega la fecha si no fue hoy, como 4 10/12.\nResponde PRUEBA para una carta."
+        ),
+    },
+    "hours_bad_amount": {
+        "en": "Reply a number of hours between 1 and 24, like 4 or 2.5.",
+        "es": "Responde un número de horas entre 1 y 24, como 4 o 2.5.",
+    },
+    "hours_ask_activity": {
+        "en": "What kind?\n1 Work (paid)\n2 Volunteer\n3 Training or school",
+        "es": "¿De qué tipo?\n1 Trabajo (pagado)\n2 Voluntariado\n3 Capacitación o escuela",
+    },
+    "hours_ask_site": {
+        "en": "Where?\n{sites}\n{other} Somewhere else (type the name)",
+        "es": "¿Dónde?\n{sites}\n{other} Otro lugar (escribe el nombre)",
+    },
+    "hours_ask_site_name": {
+        "en": "Type the name of the place.",
+        "es": "Escribe el nombre del lugar.",
+    },
+    "hours_logged_pending": {
+        "en": (
+            "Logged {hours} hours at {site}. I texted them to confirm. You're at {logged} of "
+            "{required} this month."
+        ),
+        "es": (
+            "Anoté {hours} horas en {site}. Les mandé un texto para confirmar. Vas en {logged} "
+            "de {required} este mes."
+        ),
+    },
+    "hours_logged_no_site": {
+        "en": (
+            "Logged {hours} hours. You're at {logged} of {required} this month. Keep pay stubs "
+            "or a signed note as proof."
+        ),
+        "es": (
+            "Anoté {hours} horas. Vas en {logged} de {required} este mes. Guarda talones de "
+            "pago o una nota firmada como prueba."
+        ),
+    },
+    "site_verify_request": {
+        "en": (
+            "Spotline: {name} logged {hours} {activity} hours at {site} on {date}. Can you "
+            "confirm? Reply YES or NO. Thank you for helping families keep their benefits."
+        ),
+        "es": (
+            "Spotline: {name} anotó {hours} horas de {activity} en {site} el {date}. ¿Puede "
+            "confirmar? Responda YES o NO. Gracias por ayudar a las familias."
+        ),
+    },
+    "site_verify_thanks": {
+        "en": "Thanks, recorded.",
+        "es": "Gracias, registrado.",
+    },
+    "site_verify_retry": {
+        "en": "Please reply YES to confirm or NO if these hours are not right.",
+        "es": "Responda YES para confirmar o NO si las horas no son correctas.",
+    },
+    "hours_confirmed": {
+        "en": "{site} confirmed your {hours} hours. {verified} of {required} confirmed this month.",
+        "es": "{site} confirmó tus {hours} horas. {verified} de {required} confirmadas este mes.",
+    },
+    "hours_denied": {
+        "en": (
+            "{site} could not confirm {hours} hours. {navigator_name} will follow up with "
+            "you. The hours stay logged but unconfirmed."
+        ),
+        "es": (
+            "{site} no pudo confirmar {hours} horas. {navigator_name} te contactará. Las "
+            "horas quedan anotadas pero sin confirmar."
+        ),
+    },
+    "hours_proof_ready": {
+        "en": "Here is your hours record for this month. Show it to your caseworker.",
+        "es": "Aquí está tu registro de horas de este mes. Muéstraselo a tu trabajador social.",
+    },
+    "hours_proof_none": {
+        "en": "No hours logged this month yet. Text HOURS to add some.",
+        "es": "Todavía no hay horas este mes. Escribe HORAS para agregar.",
+    },
 }
 
 

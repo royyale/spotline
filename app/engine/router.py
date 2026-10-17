@@ -7,6 +7,7 @@ from app.engine import commands, onboarding
 from app.engine.context import EngineContext
 from app.engine.parsing import first_word, normalize
 from app.engine.users import clear_state_data, create_user, find_user, set_state
+from app.hours import service as hours_service  # registers HOURS / PROOF
 from app.i18n import t
 from app.models import User
 from app.security import normalize_phone
@@ -22,6 +23,9 @@ DELETE_WORDS = {"DELETE", "BORRAR"}
 
 def handle_inbound(ctx: EngineContext, inbound: InboundMessage) -> User | None:
     phone = normalize_phone(inbound.from_phone)
+    # A volunteer site answering a verification request is not a family; handle it first.
+    if find_user(ctx.db, phone) is None and hours_service.handle_site_reply(ctx, inbound, phone):
+        return None
     user = find_user(ctx.db, phone)
     is_new = user is None
     if user is None:
