@@ -444,3 +444,18 @@ class QuestionLog(IdMixin, CreatedMixin, Base):
     answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     user: Mapped[User] = relationship(back_populates="questions")
+
+
+# --- Public landing page: a number left with consent, before the Twilio line is live ---------
+
+
+class Signup(IdMixin, CreatedMixin, Base):
+    """A phone number a family left on the landing page, with the consent they gave there."""
+
+    __tablename__ = "signups"
+    phone_encrypted: Mapped[str] = mapped_column(Text)
+    phone_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    language: Mapped[Language] = mapped_column(Enum(Language), default=Language.en)
+    source: Mapped[str] = mapped_column(String(40), default="web")
+    texted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

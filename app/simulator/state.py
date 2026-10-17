@@ -166,3 +166,24 @@ def reset() -> None:
     for pdf in Path(get_settings().documents_dir).glob("*"):
         if pdf.name != ".gitkeep":
             pdf.unlink(missing_ok=True)
+
+
+def find_user_phone(db, phone_e164: str):
+    from app.engine.users import find_user
+
+    return find_user(db, phone_e164)
+
+
+def start_conversation(phone_e164: str, lang: str = "en") -> None:
+    """Spotline texts first (web door): no fake 'hi' from the family in the transcript."""
+    from app.engine import onboarding
+    from app.engine.users import create_user, find_user
+
+    now = get_clock().now()
+    with session_factory()() as db:
+        ctx = make_ctx(db)
+        user = find_user(db, phone_e164) or create_user(db, phone_e164, now)
+        if user.conversation_state in ("new", "hello"):
+            onboarding.start(ctx, user)
+        db.commit()
+    get_state().collect_outbound(adapter(), now)

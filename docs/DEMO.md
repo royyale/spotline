@@ -1,6 +1,10 @@
 # Demo script (Oct 24 semifinal)
 
-Run: `uv run uvicorn app.main:app --port 8000`, open http://127.0.0.1:8000/sim, click **Reset demo**.
+Run: `uv run uvicorn app.main:app --port 8000`. Two windows:
+- **Screen one (what judges see):** http://127.0.0.1:8000 — the landing page. A parent types her
+  number, or taps "try it right here", and is texting Spotline in one tap.
+- **Screen two (yours):** http://127.0.0.1:8000/sim — the navigator console: queue, site phone,
+  clock, Case manager card. Click **Reset demo** there before you start.
 Works offline. With `ANTHROPIC_API_KEY` in `.env`, photos and free text go to Claude live; the five
 sample notices and every line below also have pre-recorded results, so no network can stall it.
 
@@ -13,9 +17,10 @@ No form, no sign-up. Help first, one question at a time, always with a why and a
 Target: under 90 seconds of talking, four moments, in this order.
 
 ## 1. Renewal reminders: the mailbox moves with her (25s)
-Say: "Tasha's case manager at the shelter adds her. One text goes out."
-- Card **Case manager: add family** -> **Send hello**. Her phone: "Hi Tasha! I'm Spotline, an AI
-  helper that works with Demo Family Shelter. Ms. Johnson asked me to reach out..."
+Say: "There's no app and no form. A parent, or her case manager, enters a number. That's the door."
+- Screen one: type `312 555 0123` and tap **Text me**. The companion opens with Spotline's hello
+  already waiting. (Door 1 alternative: on screen two, **Case manager: add family** -> **Send
+  hello**, then switch to screen one.)
 - `YES` -> the four-item menu. `1` -> "Which one should I watch first?" -> `SNAP, it renews 11/15`
   -> "Done: your SNAP renewal is 11/15. I'll text you 30, 14, 7 and 2 days before. 🎉"
 - One just-in-time question, with its why and a skip: "Mind telling me how old your youngest is?

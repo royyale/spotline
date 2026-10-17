@@ -833,6 +833,89 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         "en": "No problem. I won't bring it up again for a while.",
         "es": "No hay problema. No lo mencionaré por un tiempo.",
     },
+    "web_eyebrow": {"en": "Chicago · free · by text", "es": "Chicago · gratis · por texto"},
+    "web_headline": {
+        "en": "A text line that moves with your family.",
+        "es": "Una línea de texto que se mueve con tu familia.",
+    },
+    "web_sub": {
+        "en": (
+            "Spotline watches your SNAP and Medicaid dates, explains confusing letters, and "
+            "finds good things for your kids. No app. No forms. Just texts, in English or "
+            "Spanish."
+        ),
+        "es": (
+            "Spotline vigila tus fechas de SNAP y Medicaid, explica cartas confusas y encuentra "
+            "cosas buenas para tus hijos. Sin app. Sin formularios. Solo textos, en español o "
+            "inglés."
+        ),
+    },
+    "web_phone_label": {"en": "Your phone number", "es": "Tu número de teléfono"},
+    "web_cta": {"en": "Text me", "es": "Escríbeme"},
+    "web_phone_error": {
+        "en": "That number didn't look right. Try 10 digits, like 312 555 0123.",
+        "es": "Ese número no se ve bien. Prueba 10 dígitos, como 312 555 0123.",
+    },
+    "web_consent": {
+        "en": (
+            "By tapping Text me you agree Spotline may text you. A few texts a week at most. "
+            "Message rates may apply. Text STOP anytime to end."
+        ),
+        "es": (
+            "Al tocar Escríbeme aceptas que Spotline te envíe textos. Unos pocos por semana. "
+            "Pueden aplicar tarifas. Escribe STOP cuando quieras para terminar."
+        ),
+    },
+    "web_try_link": {
+        "en": "Or try it right here, no number needed",
+        "es": "O pruébalo aquí mismo, sin número",
+    },
+    "web_f1_title": {"en": "Nothing sneaks up on you", "es": "Nada te toma por sorpresa"},
+    "web_f1": {
+        "en": "Tell it when SNAP or Medicaid renews and it texts you 30, 14, 7 and 2 days before.",
+        "es": "Dile cuándo se renueva SNAP o Medicaid y te escribe 30, 14, 7 y 2 días antes.",
+    },
+    "web_f2_title": {"en": "Letters, explained", "es": "Cartas, explicadas"},
+    "web_f2": {
+        "en": (
+            "Snap a photo of any notice and get back what it means and what to do, in plain words."
+        ),
+        "es": (
+            "Toma foto de cualquier aviso y recibe qué significa y qué hacer, en palabras simples."
+        ),
+    },
+    "web_f3_title": {"en": "A real person when it counts", "es": "Una persona real cuando importa"},
+    "web_f3": {
+        "en": (
+            "It's an AI helper, and it says so. When something is unclear, a navigator on our "
+            "team steps in."
+        ),
+        "es": (
+            "Es una IA, y lo dice. Cuando algo no está claro, un navegador de nuestro equipo "
+            "interviene."
+        ),
+    },
+    "web_footer": {
+        "en": (
+            "Spotline works with Chicago shelters and schools. Your case manager can add you too. "
+            "We never ask for a Social Security number, and you can text DELETE to erase "
+            "everything, anytime."
+        ),
+        "es": (
+            "Spotline trabaja con refugios y escuelas de Chicago. Tu trabajador social también "
+            "puede agregarte. Nunca pedimos número de Seguro Social, y puedes escribir BORRAR "
+            "para borrar todo, cuando quieras."
+        ),
+    },
+    "web_try_hint": {
+        "en": "You're texting Spotline. Reply like you would in Messages.",
+        "es": "Estás escribiéndole a Spotline. Responde como en Mensajes.",
+    },
+    "web_leave": {"en": "Start over", "es": "Empezar de nuevo"},
+    "web_compose": {"en": "Text Spotline…", "es": "Escríbele a Spotline…"},
+    "web_send": {"en": "Send", "es": "Enviar"},
+    "web_photo_label": {"en": "Send a sample letter", "es": "Enviar una carta de muestra"},
+    "web_photo_send": {"en": "Send photo", "es": "Enviar foto"},
 }
 
 

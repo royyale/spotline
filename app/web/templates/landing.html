@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>Spotline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ c.sub }}">
+  <link rel="stylesheet" href="/static/public.css">
+</head>
+<body class="landing">
+<header class="bar">
+  <a class="wordmark" href="/{{ '?lang=es' if lang == 'es' else '' }}">Spotline</a>
+  <a class="lang" href="/{{ '' if lang == 'es' else '?lang=es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a>
+</header>
+
+<main class="hero">
+  <p class="eyebrow">{{ c.eyebrow }}</p>
+  <h1>{{ c.headline }}</h1>
+  <p class="sub">{{ c.sub }}</p>
+
+  <form class="start" method="post" action="/start">
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <label class="visually-hidden" for="phone">{{ c.phone_label }}</label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{{ c.phone_label }}" {% if error %}aria-invalid="true" autofocus{% endif %}>
+    <button type="submit">{{ c.cta }}</button>
+  </form>
+  {% if error == 'phone' %}<p class="error">{{ c.phone_error }}</p>{% endif %}
+  <p class="consent">{{ c.consent }}</p>
+
+  <form method="post" action="/start" class="secondary">
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <button type="submit" class="link">{{ c.try_link }}</button>
+  </form>
+</main>
+
+<section class="three">
+  <div><h3>{{ c.f1_title }}</h3><p>{{ c.f1 }}</p></div>
+  <div><h3>{{ c.f2_title }}</h3><p>{{ c.f2 }}</p></div>
+  <div><h3>{{ c.f3_title }}</h3><p>{{ c.f3 }}</p></div>
+</section>
+
+<footer class="foot">
+  <p>{{ c.footer }}</p>
+</footer>
+</body>
+</html>

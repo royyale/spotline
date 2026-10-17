@@ -60,6 +60,15 @@ def create_app() -> FastAPI:
         )
         app.include_router(sim_router)
 
+        from app.web.routes import router as web_router
+
+        app.mount(
+            "/static",
+            StaticFiles(directory=str(Path(__file__).parent / "web" / "static")),
+            name="web-static",
+        )
+        app.include_router(web_router)
+
     @app.get("/healthz")
     def healthz() -> dict:
         return {"ok": True, "env": settings.app_env}

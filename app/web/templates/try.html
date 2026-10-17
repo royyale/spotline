@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>Spotline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/public.css">
+  <script src="/sim/static/htmx.min.js"></script>
+</head>
+<body class="companion">
+<header class="bar">
+  <a class="wordmark" href="/{{ '?lang=es' if lang == 'es' else '' }}">Spotline</a>
+  <span class="hint">{{ c.try_hint }}</span>
+  <form method="post" action="/leave"><button class="link small" type="submit">{{ c.leave }}</button></form>
+</header>
+
+<main class="phone-wrap">
+  <div class="phone">
+    <input type="hidden" id="phone" name="phone" value="{{ phone }}">
+    <div id="thread" class="screen" hx-get="/sim/thread" hx-trigger="load, refresh from:body" hx-include="#phone"></div>
+    <form class="composer" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML" hx-include="#phone"
+          hx-on::after-request="this.reset()">
+      <input name="body" placeholder="{{ c.compose }}" autocomplete="off" autofocus>
+      <button type="submit">{{ c.send }}</button>
+    </form>
+    <form class="photo" hx-post="/sim/photo" hx-target="#thread" hx-encoding="multipart/form-data" hx-include="#phone">
+      <select name="fixture" aria-label="{{ c.photo_label }}">
+        <option value="">{{ c.photo_label }}</option>
+        {% for f in fixtures %}<option value="{{ f }}">{{ f.replace('_', ' ') }}</option>{% endfor %}
+      </select>
+      <input type="file" name="upload" accept="image/*">
+      <button type="submit" class="secondary-btn">{{ c.photo_send }}</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>

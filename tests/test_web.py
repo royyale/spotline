@@ -1,0 +1,87 @@
+"""Landing page and companion through the real HTTP app."""
+
+import html
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import select
+
+from app.models import Signup
+
+
+@pytest.fixture
+def web(monkeypatch, tmp_path):
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("DOCUMENTS_DIR", str(tmp_path / "docs"))
+    from app.config import get_settings
+    from app.db import reset_engine
+    from app.sms import get_sms_adapter
+
+    get_settings.cache_clear()
+    get_sms_adapter.cache_clear()
+    reset_engine()
+    from app.main import create_app
+
+    client = TestClient(create_app())
+    client.post("/sim/reset")
+    yield client
+    get_settings.cache_clear()
+    get_sms_adapter.cache_clear()
+    reset_engine()
+
+
+def test_landing_is_one_screen_in_both_languages(web):
+    r = web.get("/")
+    assert r.status_code == 200
+    assert "A text line that moves with your family." in r.text
+    assert 'name="phone"' in r.text and "Text me" in r.text
+    assert "STOP" in r.text  # consent line
+    es = web.get("/?lang=es").text
+    assert "se mueve con tu familia" in es and "Escríbeme" in es
+
+
+def test_number_with_consent_opens_companion_and_spotline_texts_first(web):
+    from app.db import session_factory
+
+    r = web.post("/start", data={"phone": "312 555 0188", "lang": "en"}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/try"
+    assert "spot_phone" in r.cookies
+    with session_factory()() as db:
+        s = db.scalar(select(Signup))
+        assert s is not None and s.consent_at is not None and s.source == "web"
+    page = web.get("/try")
+    assert page.status_code == 200 and "You're texting Spotline" in html.unescape(page.text)
+    thread = html.unescape(web.get("/sim/thread", params={"phone": "+13125550188"}).text)
+    assert "I'm Spotline, an AI helper" in thread  # the hello is already waiting
+    assert '<div class="text">hi</div>' not in thread  # no fake 'hi' from the family
+    # And the conversation works from here
+    r = web.post("/sim/send", data={"phone": "+13125550188", "body": "YES"})
+    assert "What would help most right now" in r.text
+
+
+def test_try_without_a_number(web):
+    r = web.post("/start", data={"lang": "en"}, follow_redirects=False)
+    assert r.status_code == 303
+    from app.db import session_factory
+
+    with session_factory()() as db:
+        assert db.scalar(select(Signup)) is None  # nothing stored
+    assert web.get("/try").status_code == 200
+
+
+def test_bad_number_shows_error(web):
+    r = web.post("/start", data={"phone": "hello", "lang": "en"}, follow_redirects=False)
+    assert r.headers["location"].startswith("/?error=phone")
+    assert "didn't look right" in html.unescape(web.get("/?error=phone").text)
+
+
+def test_companion_without_cookie_redirects_home(web):
+    web.cookies.clear()
+    r = web.get("/try", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/"
+
+
+def test_tampered_cookie_is_ignored(web):
+    web.cookies.set("spot_phone", "+13125550123.deadbeef")
+    r = web.get("/try", follow_redirects=False)
+    assert r.status_code == 303

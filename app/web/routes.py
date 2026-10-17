@@ -1,0 +1,133 @@
+"""Family-facing web: one landing page and a full-screen companion. Nothing else.
+
+The product is SMS. This is the single door: say what Spotline is, take a phone number with
+consent, and start the conversation. Before the Twilio line is live the conversation runs in
+the browser against the real engine; the number is kept so we can text them on launch day.
+"""
+
+import hashlib
+import hmac
+import random
+from pathlib import Path
+
+from fastapi import APIRouter, Depends, Form, Request, Response
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.clock import get_clock
+from app.config import get_settings
+from app.db import get_session
+from app.i18n import t
+from app.models import Language, Signup
+from app.security import get_crypto, normalize_phone
+from app.simulator import state as sim
+
+router = APIRouter(tags=["web"])
+templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
+COOKIE = "spot_phone"
+
+
+def _sign(phone: str) -> str:
+    mac = hmac.new(get_settings().phone_hash_pepper.encode(), phone.encode(), hashlib.sha256)
+    return f"{phone}.{mac.hexdigest()[:24]}"
+
+
+def _unsign(value: str | None) -> str | None:
+    if not value or "." not in value:
+        return None
+    phone, _sig = value.rsplit(".", 1)
+    return phone if hmac.compare_digest(_sign(phone), value) else None
+
+
+def _lang(request: Request) -> str:
+    return "es" if request.query_params.get("lang") == "es" else "en"
+
+
+def _copy(lang: str) -> dict:
+    keys = [k for k in __import__("app.i18n.copy", fromlist=["COPY"]).COPY if k.startswith("web_")]
+    return {k[4:]: t(k, lang) for k in keys}
+
+
+@router.get("/", response_class=HTMLResponse)
+def landing(request: Request, error: str = ""):
+    lang = _lang(request)
+    return templates.TemplateResponse(
+        request, "landing.html", {"c": _copy(lang), "lang": lang, "error": error}
+    )
+
+
+def _anonymous_phone(db: Session) -> str:
+    """A throwaway number in a reserved fake range, unique in this DB."""
+    for _ in range(50):
+        candidate = f"+1312555{random.randint(7000, 9999)}"
+        if sim.find_user_phone(db, candidate) is None:
+            return candidate
+    raise RuntimeError("could not allocate an anonymous number")
+
+
+@router.post("/start")
+def start(
+    request: Request,
+    phone: str = Form(""),
+    lang: str = Form("en"),
+    db: Session = Depends(get_session),
+):
+    lang = "es" if lang == "es" else "en"
+    phone = phone.strip()
+    if phone:
+        try:
+            phone_e164 = normalize_phone(phone)
+        except ValueError:
+            url = f"/?error=phone{'&lang=es' if lang == 'es' else ''}"
+            return RedirectResponse(url, status_code=303)
+        crypto = get_crypto()
+        now = get_clock().now()
+        existing = db.scalar(select(Signup).where(Signup.phone_hash == crypto.hash(phone_e164)))
+        if existing is None:
+            db.add(
+                Signup(
+                    phone_encrypted=crypto.encrypt(phone_e164),
+                    phone_hash=crypto.hash(phone_e164),
+                    consent_at=now,
+                    language=Language(lang),
+                    created_at=now,
+                )
+            )
+            db.commit()
+    else:
+        phone_e164 = _anonymous_phone(db)
+    # Spotline texts first, like Door 2 after "hi", so the family never has to open with a word.
+    if not sim.get_state().transcript.get(phone_e164):
+        sim.start_conversation(phone_e164, lang)
+    resp = RedirectResponse(f"/try{'?lang=es' if lang == 'es' else ''}", status_code=303)
+    resp.set_cookie(
+        COOKIE, _sign(phone_e164), httponly=True, samesite="lax", max_age=60 * 60 * 24 * 30
+    )
+    return resp
+
+
+@router.get("/try", response_class=HTMLResponse)
+def companion(request: Request):
+    phone = _unsign(request.cookies.get(COOKIE))
+    lang = _lang(request)
+    if phone is None:
+        return RedirectResponse("/", status_code=303)
+    return templates.TemplateResponse(
+        request,
+        "try.html",
+        {"c": _copy(lang), "lang": lang, "phone": phone, "fixtures": sim.fixture_names()},
+    )
+
+
+@router.post("/leave")
+def leave():
+    resp = RedirectResponse("/", status_code=303)
+    resp.delete_cookie(COOKIE)
+    return resp
+
+
+@router.get("/healthz-web")
+def healthz_web(response: Response):
+    return {"ok": True}
