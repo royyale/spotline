@@ -3,10 +3,10 @@
 ## One-liner
 Spotline is a text line that works as a mailbox that moves with Chicago families without a stable home, so they never lose food or health benefits over a letter they never got.
 
-## 2-minute application video script (~280 words, about 1:55 spoken)
+## 2-minute application video script (~300 words, about 2:00 spoken; trim if over)
 
 **[0:00 | Founder story, on camera]**
-Last year I served with AmeriCorps at Chicago HOPES for Kids, tutoring kids who live in family shelters. [Replace with one real moment, 1 to 2 sentences: e.g., a parent who showed you a letter she didn't understand, or a family who moved shelters mid-year.]
+Last year I served with AmeriCorps at Chicago HOPES for Kids, tutoring children inside family shelters in Englewood and Austin. Week after week, I'd show up and a student would be gone. Their family had moved again. And I kept asking myself: if they're missing my program, what else are they missing? Food benefits. Health coverage. Opportunities that could change their kids' lives.
 
 **[0:20 | The problem]**
 More than 22,000 Chicago Public Schools students experienced homelessness last year. That's 1 in 15 kids, more than twice the national rate. Their families move from shelters to motels to a cousin's couch. But every benefits program in America still assumes you have a mailbox. Your SNAP renewal, your Medicaid renewal, the letter asking for one more document all go to an address you don't live at anymore. Miss it, and your benefits stop, even if you still qualify.

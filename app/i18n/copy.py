@@ -121,14 +121,16 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "work_rule_subject": {
         "en": (
-            "Heads up: since your youngest is 14 or older, {program} now asks for {hours} "
-            "hours a month of work, volunteering or training. I can track them for you. "
-            "Text HOURS to start. {disclaimer}"
+            "With no child 13 or under at home, {program} asks for {hours} hours a month of "
+            "work or volunteering, unless an exemption fits you (pregnancy, a disability, "
+            "chronic homelessness). Text HOURS to track hours, or HELP if you think you're "
+            "exempt. {disclaimer}"
         ),
         "es": (
-            "Atención: como tu hijo menor tiene 14 o más, {program} ahora pide {hours} horas "
-            "al mes de trabajo, voluntariado o capacitación. Yo las puedo anotar. Escribe HORAS "
-            "para empezar. {disclaimer}"
+            "Sin un hijo de 13 años o menos en casa, {program} pide {hours} horas al mes de "
+            "trabajo o voluntariado, a menos que tengas una exención (embarazo, discapacidad, "
+            "falta de vivienda crónica). Escribe HORAS para anotar horas, o AYUDA si crees que "
+            "estás exento. {disclaimer}"
         ),
     },
     "work_rule_exempt": {

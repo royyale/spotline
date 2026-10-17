@@ -109,16 +109,17 @@ def work_requirement_status(
             reason="household includes a child age 13 or younger",
             **common,
         )
-    if today < wr.effective_date:
-        return WorkRequirementResult(
-            status=WorkStatus.not_yet_in_effect,
-            reason=f"rule starts {wr.effective_date.isoformat()}",
-            **common,
-        )
+    # Unclear cases go to a person first, even before the rule starts: never guess.
     if youngest_child_band in wr.navigator_youngest_child_bands:
         return WorkRequirementResult(
             status=WorkStatus.ask_navigator,
             reason="depends on which eligibility group the parent is in",
+            **common,
+        )
+    if today < wr.effective_date:
+        return WorkRequirementResult(
+            status=WorkStatus.not_yet_in_effect,
+            reason=f"rule starts {wr.effective_date.isoformat()}",
             **common,
         )
     if youngest_child_band in wr.subject_youngest_child_bands:

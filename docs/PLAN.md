@@ -20,9 +20,10 @@
 | Oct 16 | **Simulator controls:** parent phone, volunteer-site phone, navigator queue panel, clock control (time travel for reminders), reset/seed button. |
 | Oct 16 | **Programs in v1:** SNAP, Medicaid, WIC, TANF, CCAP (Illinois). Whatever is most useful to the family; all five share the same renewal-tracking model. |
 | Oct 16 | **Tooling:** uv for Python env, ruff, pytest. UUID string primary keys everywhere (safe to expose in dashboard URLs later). Conversation state lives on the `users` row. |
-| Oct 16 | **Rules findings (verify before poster):** IDHS MR 26.03 still lists *chronic* homelessness as a SNAP work-rule exemption; only non-chronic homelessness lost automatic status. HFS confirms Medicaid exemption for parents of a child under 14, but Illinois parents with a child under 18 on their case are often in the parent/caretaker group (not subject). `rules/benefits.yaml` routes youngest 14-17 on Medicaid to the navigator instead of asserting. SNAP 6-month redetermination (post Oct 23, 2025) is sourced only from a CountyCare webinar so far. |
+| Oct 16 | **Rules findings (verify before poster):** IDHS MR 26.03 still lists *chronic* homelessness as a SNAP work-rule exemption; only non-chronic homelessness lost automatic status. HFS confirms Medicaid exemption for parents of a child under 14, but Illinois parents with a child under 18 on their case are often in the parent/caretaker group (not subject). `rules/benefits.yaml` routes youngest 14-17 on Medicaid to the navigator instead of asserting. SNAP 6-month redetermination (post Oct 23, 2025) is **unverified**: sourced only from a CountyCare webinar; keep it off the poster until IDHS or a caseworker confirms. |
 | Oct 16 | **Revenue model:** families never pay and data is never sold. Main customer is Medicaid health plans (first target: CountyCare), paid per renewal kept or per supported member per month. Then hospitals/clinics, then shelter/school dashboard licenses. Grants fund year one only. See section 1b. |
 | Oct 16 | **Company structure:** form a public benefit corporation (Delaware PBC) when real money or a contract arrives, not before. |
+| Oct 16 | **Pitch framing changed** to "families can't tell which rules apply"; hours tracking is feature #3, not the headline. Demo order: reminders, letter decoding, work-rule check (hours only if they apply), navigator handoff. Unclear cases route to the navigator even before a rule's start date. |
 | Open | Whether to submit to the Brandeis Pitch (video due **Oct 18**). Founder story moment for the video. First partner org. |
 
 ---
@@ -37,7 +38,7 @@ Every benefits program assumes you have a mailbox. Renewal packets, "send us thi
 ### What it does (v1)
 1. **Tracks every renewal date** for SNAP, Medicaid, WIC, and other programs, and texts reminders at 30, 14, 7, and 2 days.
 2. **Decodes letters.** A parent texts a photo of a notice and gets back, in plain English or Spanish: what it is, what they need to do, and by when.
-3. **Logs work and volunteer hours** for parents whose youngest child is 14 or older, who are now subject to SNAP work rules and will be subject to Medicaid work rules in January 2027. It suggests nearby volunteer shifts and has the site confirm hours by text.
+3. **Checks which work rules apply**, then logs hours only if they do. Parents with no child 13 or under at home may face SNAP work rules now and Medicaid work reporting from January 2027, but exemptions (chronic homelessness, pregnancy, disability, Medicaid case type) are common and families can't tell which fit them. Spotline tells each family what applies; unclear cases go to the navigator. For families who are subject, it tracks hours and has the volunteer site confirm them by text.
 4. **Hands off to a human**, such as a shelter case manager or a CPS homeless liaison, when something is complicated.
 
 ### Who it's for (beachhead)
@@ -90,7 +91,7 @@ BDT was paid per benefit by some states while staffing for 10 to 15 benefits, an
 **"Tasha," 34.** Two kids, ages 9 and 15. Lost her apartment in the spring, spent six weeks on a cousin's couch, and now lives in a family shelter on the West Side. She has a prepaid phone that sometimes runs out of minutes, but she has kept the same number for three years.
 
 - Her SNAP renewal letter went to her old apartment, so her benefits stopped and she found out at the checkout counter.
-- Because her youngest at home who counts is 15, she now has to document 80 hours a month of work or volunteering to keep SNAP. She works irregular shifts paid partly in cash.
+- Because her youngest at home is 15, SNAP's 80-hour work rule may apply to her, but she has no idea whether her shelter stay counts as an exemption. She works irregular shifts paid partly in cash.
 - Her Medicaid renewal is coming, and in January 2027 she'll face Medicaid work reporting too.
 - She has a stack of letters she doesn't understand and no time to sit on hold with the state.
 
@@ -117,7 +118,7 @@ BDT was paid per benefit by some states while staffing for 10 to 15 benefits, an
 | About 58,625 people experienced homelessness in Chicago during 2024 (most doubled up, not in shelters) | CCH via WTTW, Sep 2026 |
 | Children make up about a third of Chicago's unhoused population counted in Jan 2026 | WTTW, Sep 2026 |
 | Illinois SNAP enrollment fell to about 1.5M in July 2026, down more than 23% in a year, the lowest in 13+ years, driven by new work requirements | Illinois Policy Institute via IOMC, Sep 2026 |
-| The 2025 federal law removed the SNAP work-requirement exemption for people experiencing homelessness, and now applies the rules to parents whose children are all 14 or older | KFF Health News |
+| The 2025 federal law narrowed SNAP work-rule exemptions: the rules now reach parents whose children are all 14 or older. Illinois still exempts *chronic* homelessness (IDHS MR 26.03); non-chronic homelessness is case by case. | KFF Health News; IDHS MR 26.03 |
 | About 1 in 8 adults reported losing food benefits because of paperwork problems | Urban Institute survey via KFF Health News |
 | Medicaid work reporting starts January 2027; parents of a child 13 or under are excluded, parents of older kids are not | Georgetown CCF, Aug 2026 |
 | Illinois estimates 270,000 to 500,000 people could lose Medicaid under the work requirement, many due to administrative burden | IL HFS via IOMC, Jan 2026 |

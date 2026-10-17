@@ -1,3 +1,4 @@
+import re
 from datetime import date, datetime
 
 from sqlalchemy import select
@@ -22,10 +23,11 @@ def test_full_onboarding_english(db, sms):
     assert "photo" in r[0] and "youngest" in r[1]
     replies = p.send("3")  # youngest 14-17
     assert "You're set, Tasha" in replies[0]
-    # SNAP: subject to 80 hours. Medicaid: not yet in effect until 2027.
-    assert "80 hours" in replies[1] and "SNAP" in replies[1]
-    assert "1/1/2027" in replies[2] and "Medicaid" in replies[2]
+    # SNAP: subject to 80 hours unless exempt. Medicaid: unclear case -> navigator, never a guess.
+    assert "80 hours" in replies[1] and "SNAP" in replies[1] and "exemption" in replies[1]
+    assert "depends on your case type" in replies[2] and "Medicaid" in replies[2]
     assert "not legal advice" in replies[1]
+    assert db.scalar(select(Handoff)) is not None
 
     user = find_user(db, TASHA)
     assert user.consent_at is not None
@@ -51,7 +53,7 @@ def test_minimum_data_only(db, sms):
     p.onboard()
     all_out = " ".join(m.body.lower() for m in sms.sent)
     for banned in ("social security", "ssn", "address", "immigration", "citizen"):
-        assert banned not in all_out
+        assert not re.search(rf"\b{banned}\b", all_out), banned
 
 
 def test_stop_silences_and_start_restores(db, sms):

@@ -92,6 +92,8 @@ def test_snap_work_requirement_by_youngest_child(band, expected):
 
 def test_medicaid_not_in_effect_until_2027_and_routes_14_17_to_navigator():
     assert work_requirement_status("Medicaid", "none", TODAY).status is WorkStatus.not_yet_in_effect
+    # An unclear case goes to the navigator even before the rule starts: never guess.
+    assert work_requirement_status("Medicaid", "14_17", TODAY).status is WorkStatus.ask_navigator
     assert (
         work_requirement_status("Medicaid", "none", date(2027, 1, 1)).status is WorkStatus.subject
     )

@@ -34,15 +34,16 @@ programs:
     help_phone: "1-800-843-6154"
     help_url: https://abe.illinois.gov
     renewal:
-      # Households certified after Oct 23, 2025 get a full redetermination every 6 months with no
-      # mid-point report. Older-adult households on 24-month periods are not affected.
+      # UNVERIFIED: a CountyCare webinar says households certified after Oct 23, 2025 get a full
+      # redetermination every 6 months with no mid-point report (older-adult 24-month households
+      # unaffected). Not yet confirmed from IDHS. Only used to estimate a date the family doesn't know.
       period_months: 6
       how: "Manage My Case at abe.illinois.gov, call 1-800-843-6154, mail the form, or drop it at a DHS Family Community Resource Center."
       grace_note: "If you miss the date your SNAP stops. You can reapply, but there may be a gap."
       source_url: https://countycare.com/wp-content/uploads/ICTEH-SNAP-Changes-Deep-Dive-Webinar_12.12.25_Final.pdf
       last_verified: 2026-10-16
       verification: secondary
-      verify_note: "IDHS policy memo 'Reinstatement of Six-Month Redetermination Process and EZ REDE for SNAP' (10/23/25) not found online; confirm with IDHS."
+      verify_note: "UNVERIFIED. IDHS policy memo 'Reinstatement of Six-Month Redetermination Process and EZ REDE for SNAP' (10/23/25) not found online; confirm with IDHS or a caseworker before stating it anywhere."
     work_requirement:
       applies: true
       effective_date: 2026-02-01

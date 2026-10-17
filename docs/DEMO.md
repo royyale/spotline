@@ -1,33 +1,46 @@
 # Demo script (Oct 24 semifinal)
 
 Run: `uv run uvicorn app.main:app --port 8000`, open http://127.0.0.1:8000/sim, click **Reset demo**.
-Works offline. If `ANTHROPIC_API_KEY` is in `.env`, photos go to Claude vision; the five sample
-notices always work even with no key or no wifi (pre-recorded results keyed by image hash).
+Works offline. With `ANTHROPIC_API_KEY` in `.env`, photos go to Claude vision live; the five sample
+notices also have pre-recorded results keyed by image hash, so they work with no key or no wifi.
 
-Target: under 90 seconds of talking, four moments.
+Framing: "The rules keep changing, and families can't tell which ones apply to them. Spotline tells
+each family what applies to them, and when it's unclear, a human navigator steps in."
 
-## 1. The mailbox moves with her (20s)
+Target: under 90 seconds of talking, four moments, in this order.
+
+## 1. Renewal reminders: the mailbox moves with her (25s)
 Say: "Tasha's shelter case manager gives her this number. She texts hi."
 - `hi` -> `1` (English) -> `YES` -> `Tasha` -> `1 2` (SNAP + Medicaid) -> `11/15` -> `12/1` -> `3` (youngest 14-17)
-- Point at the two work-rule messages. Say: "Spotline just told her something the state never did:
-  because her youngest is 15, SNAP wants 80 hours a month. Medicaid will too, in January. The rule
-  came from a sourced rules file. The AI didn't decide that. Every line ends with 'not legal advice'
-  and a human's number."
+- Clock card: **Jump to date** 11/13 -> the 2-day SNAP warning lands on her phone. Say: "Thirty,
+  fourteen, seven, and two days out. She finds out before the checkout counter, not after. The
+  letter went to an apartment she left in March. Her phone number didn't."
 
-## 2. The letter she never got (20s)
-- Clock card: **Jump to date** 11/13 -> the 2-day warning lands on her phone. Say: "Thirty, fourteen,
-  seven, and two days out. She finds out before the checkout counter, not after."
-- Send photo -> `snap termination` -> reply explains it in one screen. Point at the navigator queue:
-  the handoff appeared because the rule says every termination goes to a human.
+## 2. Letter decoding: the letter she never got (20s)
+- Send photo -> `snap renewal` -> plain-language reply, deadline, the number to call, and
+  "not legal advice" plus a human's number on every message. Say: "English or Spanish. The AI reads
+  the letter; it never decides eligibility and never invents a deadline. The date came off the page."
 
-## 3. Proof of hours without chasing signatures (25s)
-- `HOURS` -> `4` -> `2` (volunteer) -> `1` (Food Depository). Site phone panel lights up.
-- Click **Reply YES** on the site phone. Her phone: "confirmed your 4 hours. 4 of 80."
-- `PROOF` -> open the PDF. Say: "This is what she hands her caseworker."
+## 3. Work-rule check: tells her what applies, tracks hours only if it does (25s)
+- Scroll up to the two messages after onboarding. SNAP: "With no child 13 or under at home, SNAP
+  asks for 80 hours a month... unless an exemption fits you." Medicaid: "depends on your case type.
+  Bryson will check." Say: "Two programs, two different answers, both from a sourced rules file. The
+  Medicaid one is genuinely unclear in Illinois, so the system refused to guess and sent it to me."
+- `HOURS` -> `4` -> `2` (volunteer) -> `1` (Food Depository). Site phone panel lights up; click
+  **Reply YES**. Her phone: "confirmed your 4 hours. 4 of 80." `PROOF` -> open the PDF. Say: "No
+  chasing signatures. This is what she hands her caseworker."
 
-## 4. Spanish, same engine (10s)
-- `SPANISH` then `DATES`, or reset and onboard with `2`. Everything is translated at the copy
-  layer; the rules and the engine are the same.
+## 4. Navigator handoff: the system never guesses (15s)
+- Point at the navigator queue: Tasha's Medicaid work-rule check is already there from step 3.
+- Send photo -> `snap termination`. Reply explains it; a second handoff appears. Say: "Every denial,
+  every termination, every blurry photo, every unclear rule lands on a human's desk. That's me
+  during the pilot, and a shelter case manager after."
+- Optional exempt case (10s): change the phone number to `+13125550124`, onboard as `Maria` with
+  `2` (Spanish), program `1`, date `12/1`, youngest `2` (age 6-13). She is told the work rule does
+  not apply to her and is never asked to log hours.
+
+## Spanish, same engine (if time)
+- `SPANISH` then `DATES`. Everything is translated at the copy layer; rules and engine are the same.
 
 ## If something breaks
 - Reset demo button wipes and reseeds.
@@ -37,7 +50,10 @@ Say: "Tasha's shelter case manager gives her this number. She texts hi."
 ## Lines for judge questions
 - "What if the AI is wrong?" It reads letters; it never decides eligibility or invents a deadline.
   Deadlines come from the notice or the family. Low confidence or a denial always goes to a person.
+- "Does every parent of a teen have to report hours?" No. Our rules engine never guesses. When a
+  family's situation is unclear, it routes them to a human navigator.
 - "What data do you keep?" First name, language, programs, dates, youngest child's age band, an
   encrypted phone number. No SSN, no address, no immigration status. DELETE wipes it.
 - "Why will the state accept the hours PDF?" Honest answer: it's a record the family keeps, confirmed
   by the site by text. We're validating with IDHS whether it meets verification rules.
+- Do not claim SNAP renewals are now every 6 months; that is unverified.
