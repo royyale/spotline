@@ -5,7 +5,7 @@ from sqlalchemy import select
 from app.clock import CHICAGO
 from app.engine.users import find_user
 from app.hours.service import seed_sites
-from app.models import Goal, Handoff, Nudge, NudgeResponse, Org, OrgType
+from app.models import Goal, Handoff, Need, Nudge, NudgeResponse, Org, OrgType
 from app.opportunities.service import run_nudges, seed_opportunities
 from tests.helpers import TASHA, Phone
 
@@ -41,7 +41,7 @@ def test_kids_program_filtered_by_age_band(db, sms):
     p = _setup(db, sms, age="3")  # youngest 14-17: tutoring is K-8 only
     r = p.send("is there an after school program for my 9 year old")
     assert len(r) == 1  # goal noted, nothing matched
-    assert db.scalar(select(Goal)).kind.value == "kids_program"
+    assert db.scalar(select(Goal)).kind is Need.kids_school
     p2 = Phone(db, sms, number="+13125550124")
     p2.onboard(programs="1", dates=("11/15",), age="2")  # youngest 6-13
     sms.clear()
@@ -57,7 +57,7 @@ def test_no_skips_and_cooldown_blocks_second_nudge(db, sms):
     p.send("asdfgh")  # any text; stays active
     sms.clear()
     user = find_user(db, TASHA)
-    user.goals.append(Goal(kind="training", created_at=p.now))
+    user.goals.append(Goal(kind=Need.work_training, created_at=p.now))
     db.commit()
     assert run_nudges(p.ctx()) == 0
     p.now = p.now.replace(day=24)  # 8 days later
@@ -80,7 +80,7 @@ def test_nudges_skip_opted_out_and_onboarding_users(db, sms):
     p.send("STOP")
     sms.clear()
     user = find_user(db, TASHA)
-    user.goals.append(Goal(kind="training", created_at=p.now))
+    user.goals.append(Goal(kind=Need.work_training, created_at=p.now))
     db.commit()
     p.now = p.now.replace(day=30)
     assert run_nudges(p.ctx()) == 0

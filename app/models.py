@@ -17,6 +17,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Index,
+    MetaData,
     String,
     Text,
 )
@@ -31,8 +32,18 @@ def new_id() -> str:
     return str(uuid.uuid4())
 
 
+# Named constraints so Alembic batch mode (SQLite) can alter tables.
+NAMING = {
+    "ix": "ix_%(column_0_label)s",
+    "uq": "uq_%(table_name)s_%(column_0_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+    "pk": "pk_%(table_name)s",
+}
+
+
 class Base(DeclarativeBase):
-    pass
+    metadata = MetaData(naming_convention=NAMING)
 
 
 class IdMixin:
@@ -133,6 +144,38 @@ class NudgeResponse(enum.StrEnum):
     none = "none"
     yes = "yes"
     no = "no"
+    saved = "saved"
+
+
+class Need(enum.StrEnum):
+    """Explore categories. Goals and opportunities both use these."""
+
+    food = "food"
+    health = "health"
+    kids_school = "kids_school"
+    bills_money = "bills_money"
+    housing = "housing"
+    work_training = "work_training"
+    phone_internet = "phone_internet"
+    legal = "legal"
+
+
+class FactSource(enum.StrEnum):
+    said = "said"
+    letter = "letter"
+    navigator = "navigator"
+    referral = "referral"
+
+
+class HandoffKind(enum.StrEnum):
+    general = "general"
+    letter = "letter"
+    work_rule = "work_rule"
+    question = "question"
+    person = "person"
+    interest = "interest"
+    intro = "intro"
+    crisis = "crisis"
 
 
 # --- Tables ------------------------------------------------------------------
@@ -157,6 +200,7 @@ class User(IdMixin, CreatedMixin, Base):
     opted_out_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     youngest_child_age_band: Mapped[AgeBand | None] = mapped_column(Enum(AgeBand))
     org_id: Mapped[str | None] = mapped_column(ForeignKey("orgs.id"))
+    referrer_name: Mapped[str | None] = mapped_column(String(120))  # case manager who added them
     # Conversation engine state (see app/engine). Kept here so one row = one phone.
     conversation_state: Mapped[str] = mapped_column(String(60), default="new")
     conversation_data: Mapped[dict] = mapped_column(JSON, default=dict)
@@ -179,6 +223,10 @@ class User(IdMixin, CreatedMixin, Base):
         back_populates="user", cascade="all, delete-orphan"
     )
     goals: Mapped[list["Goal"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    facts: Mapped[list["Fact"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    questions: Mapped[list["QuestionLog"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
     nudges: Mapped[list["Nudge"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
@@ -293,6 +341,9 @@ class Handoff(IdMixin, CreatedMixin, Base):
     __tablename__ = "handoffs"
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     reason: Mapped[str] = mapped_column(Text)
+    kind: Mapped[HandoffKind] = mapped_column(Enum(HandoffKind), default=HandoffKind.general)
+    urgent: Mapped[bool] = mapped_column(Boolean, default=False)
+    opportunity_id: Mapped[str | None] = mapped_column(ForeignKey("opportunities.id"))
     status: Mapped[HandoffStatus] = mapped_column(Enum(HandoffStatus), default=HandoffStatus.open)
     assigned_navigator_id: Mapped[str | None] = mapped_column(ForeignKey("navigators.id"))
     document_id: Mapped[str | None] = mapped_column(ForeignKey("documents.id"))
@@ -315,8 +366,17 @@ class Opportunity(IdMixin, CreatedMixin, Base):
     __tablename__ = "opportunities"
     org_id: Mapped[str | None] = mapped_column(ForeignKey("orgs.id"))
     title: Mapped[str] = mapped_column(String(200))
-    description: Mapped[str] = mapped_column(Text)  # one plain sentence, shown in the nudge
+    description: Mapped[str] = mapped_column(Text)  # "what": one plain sentence
     kind: Mapped[OpportunityKind] = mapped_column(Enum(OpportunityKind))
+    need: Mapped[Need] = mapped_column(Enum(Need), default=Need.kids_school)
+    who_for: Mapped[str | None] = mapped_column(String(200))  # "who it's for", plain words
+    cost: Mapped[str | None] = mapped_column(String(80))  # "Free", "$10", "Sliding scale"
+    # Months this is worth surfacing unprompted (Spotted for you); empty = any time.
+    season_months: Mapped[list] = mapped_column(JSON, default=list)
+    # Fit rules the evaluator checks: {"age_bands": [...], "programs_any": [...], "facts": [...]}
+    fit: Mapped[dict] = mapped_column(JSON, default=dict)
+    last_verified: Mapped[date | None] = mapped_column(Date)
+    verify_note: Mapped[str | None] = mapped_column(String(300))
     # Youngest-child bands this is for; empty list means any family.
     age_bands: Mapped[list] = mapped_column(JSON, default=list)
     languages: Mapped[list] = mapped_column(JSON, default=list)  # empty means any
@@ -332,9 +392,12 @@ class Opportunity(IdMixin, CreatedMixin, Base):
 
 
 class Goal(IdMixin, CreatedMixin, Base):
+    """Something the family said they want. Stored as a need so Explore can match it."""
+
     __tablename__ = "goals"
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    kind: Mapped[OpportunityKind] = mapped_column(Enum(OpportunityKind))
+    kind: Mapped[Need] = mapped_column(Enum(Need))
+    detail: Mapped[str | None] = mapped_column(String(30))  # e.g. "job" vs "training"
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     user: Mapped[User] = relationship(back_populates="goals")
@@ -350,3 +413,33 @@ class Nudge(IdMixin, CreatedMixin, Base):
 
     user: Mapped[User] = relationship(back_populates="nudges")
     opportunity: Mapped[Opportunity] = relationship(back_populates="nudges")
+
+
+# --- Voice & care: facts the family has seen us remember, and the question budget ----------
+
+
+class Fact(IdMixin, CreatedMixin, Base):
+    """A profile fact created only via reflect-and-confirm (VOICE.md section 2, rule 8)."""
+
+    __tablename__ = "facts"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    fact_key: Mapped[str] = mapped_column(String(60))  # e.g. kids_ages, neighborhood, name
+    value: Mapped[str] = mapped_column(String(300))
+    source: Mapped[FactSource] = mapped_column(Enum(FactSource), default=FactSource.said)
+    unlocks: Mapped[str] = mapped_column(String(200))  # what this fact lets us do for them
+    confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    user: Mapped[User] = relationship(back_populates="facts")
+
+
+class QuestionLog(IdMixin, CreatedMixin, Base):
+    """Every profile question we asked, so the planner can enforce the budget and skips."""
+
+    __tablename__ = "question_log"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    fact_key: Mapped[str] = mapped_column(String(60))
+    asked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    skipped_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    user: Mapped[User] = relationship(back_populates="questions")
