@@ -288,5 +288,13 @@
       "intent": "no",
       "confidence": 0.9
     }
+  },
+  {
+    "text": "can I get a free bus pass",
+    "expected": {
+      "intent": "ask_question",
+      "confidence": 0.85,
+      "question": "Can I get a free bus pass?"
+    }
   }
 ]

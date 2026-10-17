@@ -91,7 +91,7 @@ def test_child_age_update_resends_rules(db, sms):
 
 def test_question_and_person_create_handoffs(db, sms):
     p = _tasha(db, sms)
-    r = p.send("do I still have to do the 80 hours if I'm pregnant")
+    r = p.send("can I get a free bus pass")  # not in the rules -> forwarded
     assert "Bryson" in r[0]
     r = p.send("can I talk to a real person")
     assert "Bryson" in r[0]

@@ -27,6 +27,20 @@ general:
   last_verified: 2026-10-16
   verification: official
 
+glossary:
+  # Plain-language definitions the answerer may use. Definitions only; no eligibility rules here.
+  redetermination: "The renewal check the state does to see if you still qualify. Also called REDE or recertification. You get a form or a Manage My Case task before your due date."
+  recertification: "Same thing as redetermination: renewing your benefits before the due date."
+  manage_my_case: "Your online account at abe.illinois.gov. It shows your due dates, lets you upload proof, report changes, and finish renewals."
+  abe: "Application for Benefits Eligibility, the Illinois website for applying and renewing: abe.illinois.gov."
+  fcrc: "Family Community Resource Center: the local IDHS office where you can drop off forms or get help in person."
+  verification: "Proof the state asks for, like pay stubs, an ID, or a rent letter. The letter lists what to send and by when."
+  notice_of_action: "A letter saying the state approved, changed, denied, or stopped a benefit, and why. It lists the date it takes effect and how to appeal."
+  appeal: "Asking for a hearing when you think a decision is wrong. The notice says how long you have. You can keep asking while you appeal."
+  source_url: https://abe.illinois.gov
+  last_verified: 2026-10-16
+  verification: official
+
 programs:
   SNAP:
     name: { en: "SNAP (food benefits)", es: "SNAP (beneficios de comida)" }

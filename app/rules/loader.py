@@ -94,12 +94,17 @@ class Reminders(BaseModel):
     offsets_days: list[int] = Field(min_length=1)
 
 
+class Glossary(Sourced):
+    model_config = ConfigDict(extra="allow")
+
+
 class Rules(BaseModel):
     version: int
     state: str
     last_reviewed: date
     reminders: Reminders
     general: General
+    glossary: Glossary | None = None
     programs: dict[str, ProgramRules]
 
     def program(self, key: str) -> ProgramRules:

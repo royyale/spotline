@@ -504,6 +504,12 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         "en": "Nothing to undo. Text MENU to see what I can do.",
         "es": "No hay nada que deshacer. Escribe MENU para ver qué puedo hacer.",
     },
+    "question_also_forwarded": {
+        "en": (
+            "Since it depends on your case, I also sent this to {navigator_name} to double-check."
+        ),
+        "es": "Como depende de tu caso, también se lo envié a {navigator_name} para revisarlo.",
+    },
 }
 
 

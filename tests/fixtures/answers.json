@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Does the 80-hour work rule apply when pregnant?",
+    "answer": {
+      "answer": "The SNAP rules list pregnancy as an exemption from the 80-hour work rule. You can report an exemption in Manage My Case or by calling 1-800-843-6154.",
+      "answered_from_rules": true,
+      "programs_cited": ["SNAP"],
+      "needs_navigator": false
+    }
+  },
+  {
+    "question": "What does redetermination mean?",
+    "answer": {
+      "answer": "Redetermination is the renewal check the state does to see if you still qualify. For SNAP you complete it in Manage My Case, by phone, by mail, or at a DHS office before your due date.",
+      "answered_from_rules": true,
+      "programs_cited": ["SNAP"],
+      "needs_navigator": false
+    }
+  },
+  {
+    "question": "Do children lose Medicaid if the renewal date is missed?",
+    "answer": {
+      "answer": "The Medicaid rules say coverage ends a month after the due date if you do not respond. Whether that applies to the kids on your case is something a person should check with you.",
+      "answered_from_rules": true,
+      "programs_cited": ["Medicaid"],
+      "needs_navigator": true
+    }
+  },
+  {
+    "question": "Can I get a free bus pass?",
+    "answer": {
+      "answer": "I can't answer that one from what I have. A person will text you back.",
+      "answered_from_rules": false,
+      "programs_cited": [],
+      "needs_navigator": true
+    }
+  }
+]

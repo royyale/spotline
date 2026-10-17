@@ -135,7 +135,7 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
     if intent == "ask_question":
         from app.engine.answers import answer_question
 
-        answer_question(ctx, user, r.question or inbound.body or "")
+        answer_question(ctx, user, r.question or inbound.body or "", r.program)
         return
     if intent == "set_goal":
         from app.opportunities.service import set_goal
