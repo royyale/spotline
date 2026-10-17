@@ -68,26 +68,26 @@ def test_onboarding_accepts_free_text(db, sms):
     seed_sites(db, datetime(2026, 10, 1, tzinfo=CHICAGO))
     p = Phone(db, sms)
     p.send("hi")
-    p.send("1")
     p.send("YES")
-    p.send("Tasha")
-    r = p.send("SNAP, and my renewal is 11/15")  # programs state, program + date in one text
+    p.send("1")
+    r = p.send("SNAP, and my renewal is 11/15")  # program + date in one text
     assert "11/15/2026" in r[0]
-    assert "youngest" in r[1]  # skipped straight to the age question
+    assert "youngest" in r[1]  # straight to the one just-in-time question
     r = p.send("he just turned 15")
-    assert "You're set" in r[0]
+    assert "80 hours" in r[0] and "Anything else" in r[1]
     user = find_user(db, TASHA)
     assert user.youngest_child_age_band is AgeBand.fourteen_to_17
     assert str(user.benefits[0].renewal_date) == "2026-11-15"
+    assert user.first_name is None  # no name required, ever
 
 
 def test_onboarding_free_text_date_and_program_only(db, sms):
     seed_sites(db, datetime(2026, 10, 1, tzinfo=CHICAGO))
     p = Phone(db, sms)
-    for m in ["hi", "1", "YES", "Tasha"]:
+    for m in ["hi", "YES", "1"]:
         p.send(m)
     r = p.send("just the medical card")
-    assert "Medicaid" in r[0] and "renewal due" in r[0]
+    assert "Medicaid" in r[0] and "renews" in r[0]
     r = p.send("I think it's the 15th of november")
     assert "11/15/2026" in r[0]
     assert "youngest" in r[1]
@@ -95,6 +95,15 @@ def test_onboarding_free_text_date_and_program_only(db, sms):
 
 def test_onboarding_garbage_still_retries(db, sms):
     p = Phone(db, sms)
-    for m in ["hi", "1", "YES", "Tasha"]:
+    for m in ["hi", "YES", "1"]:
         p.send(m)
-    assert "numbers from 0 to 5" in p.send("asdfgh")[0]
+    assert "Which one should I watch first" in p.send("asdfgh")[0]
+
+
+def test_yeah_my_snap_consents_and_continues(db, sms):
+    """VOICE.md example: 'yeah my snap' is consent plus the thing they want."""
+    p = Phone(db, sms)
+    p.send("hi")
+    r = p.send("yeah my snap")
+    assert "renews" in r[0] and "SNAP" in r[0]
+    assert find_user(db, TASHA).consent_at is not None

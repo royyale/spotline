@@ -106,17 +106,10 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
         onboarding.start(ctx, user)
         return
 
-    # 3. Mid-onboarding states.
+    # 3. Onboarding and just-in-time question states.
     state = user.conversation_state
-    if state in ("lang", "consent", "name", "programs", "age_band"):
+    if state in onboarding.ONBOARDING_STATES or state == "renewal_date":
         onboarding.handle(ctx, user, text)
-        return
-    if state == "renewal_date":
-        onboarding.handle(ctx, user, text)
-        # The ADD flow borrows this state; return to active instead of asking the age band.
-        if user.conversation_state == "age_band" and user.conversation_data.get("return_to"):
-            clear_state_data(user, "active")
-            onboarding.send_work_rule_summary(ctx, user)
         return
     if state == "add_program":
         commands.handle_add_program(ctx, user, text)

@@ -112,7 +112,7 @@ def test_crisis_mid_onboarding(db, sms):
     p.send("hi")
     r = p.send("I want to kill myself")
     assert "988" in r[0]
-    assert find_user(db, TASHA).conversation_state == "lang"  # we did not advance the flow
+    assert find_user(db, TASHA).conversation_state == "hello"  # we did not advance the flow
 
 
 def test_what_do_you_know_and_forget(db, sms):
@@ -138,10 +138,12 @@ def test_reflect_and_confirm_kids_ages(db, sms):
     assert "I'll remember your kids' ages: 9 and 15" in r[0]
     user = find_user(db, TASHA)
     assert user.youngest_child_age_band is AgeBand.six_to_13
-    assert user.facts[0].confirmed_at is None  # not theirs until they've seen it
+    kids = next(f for f in user.facts if f.fact_key == "kids_ages")
+    assert kids.confirmed_at is None  # not theirs until they've seen it
     p.send("thanks so much")  # anything but NO confirms
     db.expire_all()
-    assert find_user(db, TASHA).facts[0].confirmed_at is not None
+    kids = next(f for f in find_user(db, TASHA).facts if f.fact_key == "kids_ages")
+    assert kids.confirmed_at is not None
 
 
 def test_reflect_no_drops_the_fact(db, sms):
@@ -149,7 +151,7 @@ def test_reflect_no_drops_the_fact(db, sms):
     p.onboard(programs="1", dates=("11/15",), age="3")
     p.send("my kids are 9 and 15")
     p.send("no")
-    assert find_user(db, TASHA).facts == []
+    assert not any(f.fact_key == "kids_ages" for f in find_user(db, TASHA).facts)
 
 
 def test_human_command_creates_person_handoff(db, sms):

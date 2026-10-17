@@ -1,5 +1,5 @@
 {% if not events %}
-<div class="empty">Say hi to start. Tasha's story: text <b>hi</b>, pick a language, say <b>YES</b>, give a name, pick programs, add dates, pick the youngest child's age.</div>
+<div class="empty">Two doors: a case manager adds the family (card on the right), or the family texts <b>hi</b>. Then <b>YES</b>, then the menu.</div>
 {% endif %}
 {% for e in events %}
 <div class="bubble {{ 'in' if e.direction == 'in' else 'out' }}">

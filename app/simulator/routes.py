@@ -260,3 +260,28 @@ def stats(db: Session = Depends(get_session)):
             list(db.scalars(select(Handoff).where(Handoff.status == HandoffStatus.open)))
         ),
     }
+
+
+# --- Door 1: case manager adds a family ---------------------------------------------------
+
+
+@router.post("/refer", response_class=HTMLResponse)
+def refer(
+    request: Request,
+    response: Response,
+    phone: str = Form(...),
+    first_name: str = Form(""),
+    referrer: str = Form(""),
+    db: Session = Depends(get_session),
+):
+    from app.engine.onboarding import invite
+    from app.models import Org
+
+    phone_e164 = normalize_phone(phone)
+    org = db.scalar(select(Org).order_by(Org.created_at))
+    ctx = sim.make_ctx(db)
+    invite(db, ctx, phone_e164, first_name, referrer, org.id if org else None, ctx.now)
+    db.commit()
+    sim.get_state().collect_outbound(sim.adapter(), get_clock().now())
+    _refresh(response)
+    return thread(request, phone_e164)

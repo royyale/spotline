@@ -56,20 +56,19 @@ def can_ask(ctx: EngineContext, user: User, fact_key: str) -> bool:
     return not open_questions
 
 
-def ask(ctx: EngineContext, user: User, fact_key: str, **copy_kwargs) -> bool:
-    """Send the question and enter its state. Returns False if the budget says no."""
+def ask(ctx: EngineContext, user: User, fact_key: str, **kwargs) -> bool:
+    """Send the question and enter its state. Returns False if the budget says no.
+
+    kwargs starting with an underscore go into the state data (e.g. _return_to); the rest are
+    copy variables.
+    """
     if not can_ask(ctx, user, fact_key):
         return False
     user.questions.append(QuestionLog(fact_key=fact_key, asked_at=ctx.now, created_at=ctx.now))
-    set_state(user, f"q_{fact_key}", **{k: v for k, v in copy_kwargs.items() if k.startswith("_")})
-    ctx.send(
-        user,
-        t(
-            QUESTION_COPY[fact_key],
-            user.language.value,
-            **{k: v for k, v in copy_kwargs.items() if not k.startswith("_")},
-        ),
-    )
+    state_data = {k.lstrip("_"): v for k, v in kwargs.items() if k.startswith("_")}
+    copy_vars = {k: v for k, v in kwargs.items() if not k.startswith("_")}
+    set_state(user, f"q_{fact_key}", **state_data)
+    ctx.send(user, t(QUESTION_COPY[fact_key], user.language.value, **copy_vars))
     return True
 
 

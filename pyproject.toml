@@ -54,3 +54,4 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Form", "f
 [tool.ruff.lint.per-file-ignores]
 "scripts/make_fixture_notices.py" = ["E501"]  # fixture text is data, keep it readable
 "app/engine/crisis.py" = ["E501"]  # regex pattern lists are data
+"app/opportunities/seeds.py" = ["E501"]  # listing text is data

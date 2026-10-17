@@ -11,40 +11,50 @@ from tests.helpers import TASHA, Phone
 
 
 def test_full_onboarding_english(db, sms):
+    """Door 1: value first, one question, warm close (VOICE.md section 2)."""
     p = Phone(db, sms)
-    assert "Spotline" in p.send("hello")[0]
-    assert "YES" in p.send("1")[0]
-    assert "first name" in p.send("YES")[0]
-    assert "Tasha" in p.send("tasha")[0]
-    assert "SNAP" in p.send("1 2")[0]  # asks SNAP date first
-    r = p.send("11/15")
-    assert "11/15/2026" in r[0] and "Medicaid" in r[1]
-    r = p.send("SKIP")
-    assert "photo" in r[0] and "youngest" in r[1]
-    replies = p.send("3")  # youngest 14-17
-    assert "You're set, Tasha" in replies[0]
-    # SNAP: subject to 80 hours unless exempt. Medicaid: unclear case -> navigator, never a guess.
-    assert "80 hours" in replies[1] and "SNAP" in replies[1] and "exception" in replies[1]
-    assert "depends on how your Medicaid" in replies[2] and "a real person" in replies[2]
-    assert "not legal advice" in replies[1]
+    hello = p.refer("Tasha", "Ms. Johnson")[0]
+    assert "Hi Tasha" in hello and "Ms. Johnson" in hello and "I'm Spotline, an AI" in hello
+    assert find_user(db, TASHA).consent_at is None  # nothing stored as consent yet
+    r = p.send("YES")
+    assert "You're in" in r[0] and "1 Keep my food or health benefits" in r[0]
+    assert "Which one should I watch first" in p.send("1")[0]
+    r = p.send("SNAP, it renews 11/15")  # program + date in one text
+    assert "11/15/2026" in r[0] and "🎉" in r[0]
+    assert "youngest" in r[1] and "skip" in r[1]  # the one just-in-time question, with why + skip
+    replies = p.send("he just turned 15")
+    assert (
+        "80 hours" in replies[0] and "exception" in replies[0] and "not legal advice" in replies[0]
+    )
+    assert "Anything else on your mind" in replies[1]  # warm close
+    # A second program mid-conversation: unclear Medicaid case goes to a person, never a guess
+    r = p.send("I also have Medicaid, due 12/1")
+    assert "12/1/2026" in r[0]
+    assert "depends on how your Medicaid" in r[1] and "a real person" in r[1]
     assert db.scalar(select(Handoff)) is not None
 
     user = find_user(db, TASHA)
     assert user.consent_at is not None
-    assert user.conversation_state == "active"
+    assert user.conversation_state in ("active", "undo_available")  # undo window may be open
     snap = next(b for b in user.benefits if b.program is Program.SNAP)
     assert snap.renewal_date == date(2026, 11, 15)
     assert sorted(r.kind.value for r in snap.reminders) == ["t14", "t2", "t30", "t7"]
     medicaid = next(b for b in user.benefits if b.program is Program.MEDICAID)
-    assert medicaid.renewal_date is None and medicaid.reminders == []
+    assert str(medicaid.renewal_date) == "2026-12-01" and len(medicaid.reminders) == 4
 
 
 def test_onboarding_spanish_and_exempt(db, sms):
+    """Door 2 in Spanish: SÍ picks the language; exempt family is told so, never asked for hours."""
     p = Phone(db, sms)
-    replies = p.onboard(lang="2", programs="1", dates=("12/1",), age="1", name="Maria")
-    assert "Listo, Maria" in replies[0]
-    assert "no aplica" in replies[1]  # exempt copy in Spanish
-    assert "no es consejo legal" in replies[1]
+    assert "SÍ para español" in p.send("hola")[0]
+    assert "Listo" in p.send("SÍ")[0]
+    assert "vigilo primero" in p.send("1")[0]
+    assert "renueva" in p.send("1")[0]
+    r = p.send("12/1")
+    assert "1/12/2026" in r[0] and "hijo menor" in r[1]
+    replies = p.send("1")  # under 6
+    assert "no aplica" in replies[0] and "no es consejo legal" in replies[0]
+    assert "Algo más esta semana" in replies[1]
 
 
 def test_minimum_data_only(db, sms):
@@ -68,11 +78,10 @@ def test_stop_silences_and_start_restores(db, sms):
 def test_help_works_mid_onboarding(db, sms):
     p = Phone(db, sms)
     p.send("hi")
-    p.send("1")
     r = p.send("HELP")
     assert "312-555-0100" in r[0]
-    # still in consent state afterwards
-    assert "YES" in p.send("maybe")[0]
+    # still waiting for consent afterwards, gently
+    assert "No rush" in p.send("maybe")[0]
 
 
 def test_delete_two_step(db, sms):
@@ -93,9 +102,8 @@ def test_delete_two_step(db, sms):
 def test_messages_logged_redacted(db, sms):
     p = Phone(db, sms)
     p.send("hi")
-    p.send("1")
     p.send("yes")
-    p.send("Tasha call me 312-555-0199")
+    p.send("call me at 312-555-0199")
     bodies = [m.body_redacted for m in db.scalars(select(Message))]
     assert not any("312-555-0199" in b for b in bodies)
     assert any("[REDACTED-NUM]" in b for b in bodies)
@@ -121,7 +129,7 @@ def test_dates_and_add(db, sms):
 def test_medicaid_14_17_creates_handoff(db, sms):
     p = Phone(db, sms, now=datetime(2027, 2, 1, 9, 0, tzinfo=CHICAGO))
     replies = p.onboard(programs="2", dates=("6/1",), age="3")
-    assert "depends on how your Medicaid" in replies[1]
+    assert "depends on how your Medicaid" in replies[0]
     assert db.scalar(select(Handoff)) is not None
 
 

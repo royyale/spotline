@@ -88,9 +88,8 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
     intent = r.intent
 
     if intent in ("greeting", "menu"):
-        ctx.send(
-            user, t("greeting" if intent == "greeting" else "menu", lang, name=user.first_name)
-        )
+        name = f" {user.first_name}" if user.first_name else ""
+        ctx.send(user, t("greeting" if intent == "greeting" else "menu", lang, name=name))
         return
     if intent == "decode_letter":
         commands.COMMANDS["LETTER"](ctx, user, inbound)
@@ -118,8 +117,10 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
         return
     if intent == "update_child_age":
         if r.youngest_child_band is None:
-            set_state(user, "age_band", return_to="active")
-            ctx.send(user, t("ask_age_band", lang))
+            from app.engine.questions import ask
+
+            if not ask(ctx, user, "youngest", _return_to="active"):
+                ctx.send(user, t("skipped_ok", lang))
             return
         old = user.youngest_child_age_band.value if user.youngest_child_age_band else None
         user.youngest_child_age_band = AgeBand(r.youngest_child_band)
@@ -160,16 +161,13 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
 
 def reflect_kids_ages(ctx: EngineContext, user: User, ages_text: str) -> None:
     """'my son's 9' -> remember kids_ages (unconfirmed) and set the youngest band if derivable."""
-    import re
 
     from app.engine.facts import FACT_KEYS, remember
 
-    ages = [int(a) for a in re.findall(r"\d{1,2}", ages_text) if int(a) < 30]
     remember(ctx, user, "kids_ages", ages_text)
-    if ages:
-        y = min(ages)
-        band = "under_6" if y < 6 else "6_13" if y <= 13 else "14_17" if y <= 17 else "18_plus"
-        user.youngest_child_age_band = AgeBand(band)
+    band = band_from_ages(ages_text)
+    if band is not None:
+        user.youngest_child_age_band = band
     ctx.send(
         user,
         t("remembered", user.language.value, label=FACT_KEYS["kids_ages"][0], value=ages_text),
@@ -206,5 +204,24 @@ def _add_program(ctx: EngineContext, user: User, r: IntentResult) -> None:
         suffix = offer_undo(ctx, user, "benefit_date_changed", benefit_id=existing.id, old_date=old)
     ctx.send(
         user,
-        t("renewal_recorded", lang, program=label, date=fmt_date(r.renewal_date, lang)) + suffix,
+        t("celebrate_date_set", lang, program=label, date=fmt_date(r.renewal_date, lang)) + suffix,
     )
+    if existing is None:
+        from app.engine.onboarding import after_first_win
+
+        after_first_win(ctx, user, programs=[program.value])
+        set_state(user, "undo_available", undo={"kind": "benefit_added", "benefit_id": b.id})
+
+
+def band_from_ages(ages_text: str) -> AgeBand | None:
+    """'9 and 15' -> the youngest child's band. Words like 'baby' or 'newborn' count as under 6."""
+    import re
+
+    low = (ages_text or "").lower()
+    ages = [int(a) for a in re.findall(r"\d{1,2}", low) if int(a) < 30]
+    if any(w in low for w in ("baby", "newborn", "infant", "bebe", "bebé", "recien")):
+        ages.append(0)
+    if not ages:
+        return None
+    y = min(ages)
+    return AgeBand("under_6" if y < 6 else "6_13" if y <= 13 else "14_17" if y <= 17 else "18_plus")

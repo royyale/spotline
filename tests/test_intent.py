@@ -71,7 +71,7 @@ def test_add_program_with_date_and_without(db, sms):
     r = p.send("I also have WIC, it renews 1/10")
     assert "WIC" in r[0] and "1/10/2027" in r[0]
     r = p.send("I get cash assistance too")
-    assert "TANF" in r[0] and "renewal due" in r[0]
+    assert "TANF" in r[0] and "renews" in r[0]
     p.send("12/5")
     user = find_user(db, TASHA)
     assert {b.program for b in user.benefits} == {Program.SNAP, Program.WIC, Program.TANF}

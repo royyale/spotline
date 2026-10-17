@@ -5,61 +5,37 @@ Placeholders use str.format. A value may be a list to send several texts in a ro
 """
 
 COPY: dict[str, dict[str, str | list[str]]] = {
-    "welcome": {
+    "welcome_hi": {
         "en": (
-            "Hi! This is Spotline, a free text line that helps you keep SNAP, Medicaid and "
-            "other benefits.\nReply 1 for English.\nResponde 2 para español."
+            "Hi! I'm Spotline, an AI helper your shelter partners with. I can watch your benefit "
+            "renewal dates, explain confusing letters, and point you to good stuff for your "
+            "family. Reply YES to start (or SÍ para español). Text STOP anytime to end."
         ),
         "es": (
-            "Hi! This is Spotline, a free text line that helps you keep SNAP, Medicaid and "
-            "other benefits.\nReply 1 for English.\nResponde 2 para español."
+            "Hi! I'm Spotline, an AI helper your shelter partners with. I can watch your benefit "
+            "renewal dates, explain confusing letters, and point you to good stuff for your "
+            "family. Reply YES to start (or SÍ para español). Text STOP anytime to end."
         ),
     },
-    "consent": {
+    "welcome_invited": {
         "en": (
-            "Spotline will text you about your benefit deadlines and letters, a few texts a "
-            "week at most. Msg & data rates may apply.\nReply YES to agree.\nReply STOP any "
-            "time to end."
+            "Hi {name}! I'm Spotline, an AI helper that works with {org}. {referrer} asked me to "
+            "reach out. I can watch your benefit renewal dates, explain confusing letters, and "
+            "point you to good stuff for your family. Reply YES to start (or SÍ para español). "
+            "Text STOP anytime."
         ),
         "es": (
-            "Spotline te enviará textos sobre tus fechas límite y cartas de beneficios, unos "
-            "pocos por semana. Pueden aplicar tarifas de mensajes.\nResponde SI para aceptar.\n"
-            "Responde STOP para terminar."
+            "Hi {name}! I'm Spotline, an AI helper that works with {org}. {referrer} asked me to "
+            "reach out. I can watch your benefit renewal dates, explain confusing letters, and "
+            "point you to good stuff for your family. Reply YES to start (or SÍ para español). "
+            "Text STOP anytime."
         ),
     },
     "consent_retry": {
-        "en": "Reply YES to start, or STOP to end.",
-        "es": "Responde SI para empezar, o STOP para terminar.",
-    },
-    "ask_name": {
-        "en": "Great. What's your first name?",
-        "es": "Perfecto. ¿Cuál es tu nombre?",
-    },
-    "ask_programs": {
         "en": (
-            "Thanks {name}! Which benefits do you have now? Reply the numbers, like 1 2.\n"
-            "1 SNAP (food)\n2 Medicaid (health)\n3 WIC\n4 TANF (cash)\n5 CCAP (child care)\n"
-            "0 None yet"
+            "No rush. Reply YES whenever you're ready (or SÍ para español). STOP ends it anytime."
         ),
-        "es": (
-            "¡Gracias {name}! ¿Qué beneficios tienes ahora? Responde los números, como 1 2.\n"
-            "1 SNAP (comida)\n2 Medicaid (salud)\n3 WIC\n4 TANF (efectivo)\n"
-            "5 CCAP (cuidado de niños)\n0 Ninguno todavía"
-        ),
-    },
-    "ask_programs_retry": {
-        "en": "Please reply with numbers from 0 to 5, like 1 2.",
-        "es": "Responde con números del 0 al 5, como 1 2.",
-    },
-    "ask_renewal_date": {
-        "en": (
-            "When is your {program} renewal due? Reply the date, like 11/15.\n"
-            "Reply SKIP if you don't know."
-        ),
-        "es": (
-            "¿Cuándo vence tu renovación de {program}? Responde la fecha, como 11/15.\n"
-            "Responde SKIP si no sabes."
-        ),
+        "es": "Sin prisa. Responde SÍ cuando quieras. STOP termina cuando quieras.",
     },
     "bad_date": {
         "en": "I didn't get that date. Reply like 11/15 or 11/15/2026, or SKIP.",
@@ -82,41 +58,64 @@ COPY: dict[str, dict[str, str | list[str]]] = {
             "encuentro la fecha."
         ),
     },
-    "ask_age_band": {
-        "en": (
-            "Last one. How old is your youngest child living with you?\n1 Under 6\n"
-            "2 Age 6 to 13\n3 Age 14 to 17\n4 18 or older\n5 No kids at home"
-        ),
-        "es": (
-            "Última pregunta. ¿Qué edad tiene tu hijo menor que vive contigo?\n1 Menos de 6\n"
-            "2 De 6 a 13\n3 De 14 a 17\n4 18 o más\n5 No hay niños en casa"
-        ),
-    },
     "ask_age_band_retry": {
         "en": "Please reply with a number from 1 to 5.",
         "es": "Responde con un número del 1 al 5.",
     },
-    "onboarding_done": {
-        "en": (
-            "You're set, {name}! Text me any time:\nLETTER to send a photo of a notice\n"
-            "HOURS to log work or volunteer hours\nDATES to see your deadlines\n"
-            "HELP to reach a person"
-        ),
-        "es": (
-            "¡Listo, {name}! Escríbeme cuando quieras:\nCARTA para mandar foto de un aviso\n"
-            "HORAS para anotar horas de trabajo o voluntariado\nFECHAS para ver tus fechas "
-            "límite\nAYUDA para hablar con una persona"
-        ),
-    },
     "menu": {
         "en": (
-            "Text me:\nLETTER to send a photo of a notice\nHOURS to log work or volunteer "
-            "hours\nDATES to see your deadlines\nADD to add a benefit\nHELP to reach a person"
+            "What would help most right now?\n1 Keep my food or health benefits\n2 Explain a "
+            "letter I got\n3 Find something for my kids\n4 Explore what's out there for my "
+            "family\nOr just tell me. HUMAN reaches a person anytime."
         ),
         "es": (
-            "Escríbeme:\nCARTA para mandar foto de un aviso\nHORAS para anotar horas\n"
-            "FECHAS para ver tus fechas límite\nAGREGAR para agregar un beneficio\n"
-            "AYUDA para hablar con una persona"
+            "¿Qué te ayudaría más ahora?\n1 Mantener mis beneficios de comida o salud\n2 "
+            "Explicar una carta que recibí\n3 Encontrar algo para mis hijos\n4 Explorar qué hay "
+            "para mi familia\nO solo dímelo. PERSONA te comunica con alguien."
+        ),
+    },
+    "menu_main": {
+        "en": (
+            "You're in. 💛 What would help most right now?\n1 Keep my food or health benefits\n"
+            "2 Explain a letter I got\n3 Find something for my kids\n4 Explore what's out there "
+            "for my family\nOr just tell me."
+        ),
+        "es": (
+            "Listo. 💛 ¿Qué te ayudaría más ahora?\n1 Mantener mis beneficios de comida o "
+            "salud\n2 Explicar una carta que recibí\n3 Encontrar algo para mis hijos\n4 "
+            "Explorar qué hay para mi familia\nO solo dímelo."
+        ),
+    },
+    "menu_again": {
+        "en": "Reply 1, 2, 3 or 4, or tell me in your own words what you need.",
+        "es": "Responde 1, 2, 3 o 4, o dime con tus palabras qué necesitas.",
+    },
+    "warm_close": {
+        "en": (
+            "That's it for now. Anything else on your mind this week? Text me anytime, and HUMAN "
+            "reaches {navigator_name}, a real person on our team."
+        ),
+        "es": (
+            "Eso es todo por ahora. ¿Algo más esta semana? Escríbeme cuando quieras, y PERSONA "
+            "te comunica con {navigator_name}, una persona real de nuestro equipo."
+        ),
+    },
+    "name_thanks": {
+        "en": "Nice to meet you, {name}. 💛",
+        "es": "Mucho gusto, {name}. 💛",
+    },
+    "explore_menu": {
+        "en": "What are you looking for? Reply a number:\n{needs}\nOr just tell me.",
+        "es": "¿Qué buscas? Responde un número:\n{needs}\nO solo dímelo.",
+    },
+    "explore_nothing_yet": {
+        "en": (
+            "I don't have anything for {need} that fits yet. I'll remember you're looking and "
+            "text you when something does."
+        ),
+        "es": (
+            "Todavía no tengo nada de {need} que encaje. Recordaré que lo buscas y te escribiré "
+            "cuando haya algo."
         ),
     },
     "work_rule_subject": {
@@ -447,8 +446,8 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         "es": "Todavía no hay horas este mes. Escribe HORAS para agregar.",
     },
     "greeting": {
-        "en": "Hi {name}! Send me a photo of a letter, or just tell me what you need.",
-        "es": "¡Hola {name}! Mándame una foto de una carta, o dime qué necesitas.",
+        "en": "Hi{name}! Send me a photo of a letter, or just tell me what you need.",
+        "es": "¡Hola{name}! Mándame una foto de una carta, o dime qué necesitas.",
     },
     "intent_confirm": {
         "en": "Sounds like you want to {action}. Reply 1 for that, or MENU to see everything.",

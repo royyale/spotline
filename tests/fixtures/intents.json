@@ -312,5 +312,31 @@
       "confidence": 0.9,
       "program": "SNAP"
     }
+  },
+  {
+    "text": "SNAP, it renews 11/15",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.92,
+      "program": "SNAP",
+      "renewal_date": "2026-11-15"
+    }
+  },
+  {
+    "text": "I also have Medicaid, due 12/1",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.9,
+      "program": "Medicaid",
+      "renewal_date": "2026-12-01"
+    }
+  },
+  {
+    "text": "my snap",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.7,
+      "program": "SNAP"
+    }
   }
 ]

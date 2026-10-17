@@ -7,6 +7,7 @@ from app.config import get_settings
 from app.engine.context import EngineContext
 from app.engine.router import handle_inbound
 from app.rules import get_rules
+from app.security import normalize_phone
 from app.sms.adapter import InboundMessage
 from app.sms.fake import FakeSmsAdapter
 
@@ -41,12 +42,38 @@ class Phone:
         m = self.sms.last_to(self.number)
         return m.body if m else ""
 
+    def refer(self, name: str = "Tasha", referrer: str = "Ms. Johnson") -> list[str]:
+        """Door 1: a case manager adds the family. Returns the hello text(s)."""
+        from app.engine.onboarding import invite
+
+        before = len(self.sms.sent)
+        ctx = self.ctx()
+        invite(self.db, ctx, normalize_phone(self.number), name, referrer, None, ctx.now)
+        self.db.commit()
+        return [m.body for m in self.sms.sent[before:] if m.to == self.number]
+
     def onboard(self, lang="1", programs="1 2", dates=("11/15", "12/1"), age="3", name="Tasha"):
-        self.send("hi")
-        self.send(lang)
-        self.send("YES")
-        self.send(name)
-        self.send(programs)
-        for d in dates:
-            self.send(d)
-        return self.send(age)
+        """Door 1 when a name is given, Door 2 otherwise; then option 1 for each program.
+
+        Mirrors the old helper's signature so existing tests keep reading naturally.
+        """
+        if name:
+            self.refer(name)
+        else:
+            self.send("hi")
+        self.send("YES" if lang == "1" else "SÍ")
+        picks = programs.split()
+        dates = list(dates)
+        replies: list[str] = []
+        for i, pick in enumerate(picks):
+            if pick == "0":
+                continue
+            if i == 0:
+                self.send("1")  # menu: keep my benefits
+            else:
+                self.send("ADD")
+            self.send(pick)
+            replies = self.send(dates[i] if i < len(dates) else "SKIP")
+            if any("youngest" in r or "hijo menor" in r for r in replies):
+                replies = self.send(age)
+        return replies

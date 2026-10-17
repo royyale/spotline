@@ -37,9 +37,14 @@ def test_simulator_demo_arc(sim_client):
     assert "Spotline" in c.get("/sim").text
     assert c.get("/sim/static/htmx.min.js").status_code == 200
 
-    for msg in ["hi", "1", "YES", "Tasha", "1", "11/15", "3"]:
+    r = c.post(
+        "/sim/refer",
+        data={"phone": "+13125550123", "first_name": "Tasha", "referrer": "Ms. Johnson"},
+    )
+    assert r.status_code == 200 and "Hi Tasha" in r.text
+    for msg in ["YES", "1", "SNAP, it renews 11/15", "he just turned 15"]:
         html = _say(c, msg)
-    assert "80 hours" in html
+    assert "80 hours" in html and "Anything else on your mind" in html
 
     # Photo of a termination notice -> navigator queue
     r = c.post("/sim/photo", data={"phone": "+13125550123", "fixture": "snap_termination"})
@@ -79,7 +84,7 @@ def test_simulator_demo_arc(sim_client):
 
     # Reset wipes everything
     c.post("/sim/reset")
-    assert "Say hi to start" in c.get("/sim/thread", params={"phone": "+13125550123"}).text
+    assert "Two doors" in c.get("/sim/thread", params={"phone": "+13125550123"}).text
     assert "No open handoffs" in c.get("/sim/queue").text
 
 
