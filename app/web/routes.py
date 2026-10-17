@@ -53,8 +53,17 @@ def _copy(lang: str) -> dict:
 @router.get("/", response_class=HTMLResponse)
 def landing(request: Request, error: str = ""):
     lang = _lang(request)
+    number = get_settings().twilio_from_number
     return templates.TemplateResponse(
-        request, "landing.html", {"c": _copy(lang), "lang": lang, "error": error}
+        request,
+        "landing.html",
+        {
+            "c": _copy(lang),
+            "lang": lang,
+            "error": error,
+            "number": pretty_number(number),
+            "sms_href": f"sms:{number}?&body={'hola' if lang == 'es' else 'hi'}" if number else "",
+        },
     )
 
 
@@ -131,3 +140,32 @@ def leave():
 @router.get("/healthz-web")
 def healthz_web(response: Response):
     return {"ok": True}
+
+
+@router.get("/qr.png")
+def qr_png(lang: str = "en"):
+    """QR that opens Messages with 'hi' typed, for the configured Twilio number."""
+    from io import BytesIO
+
+    from fastapi import HTTPException
+    from fastapi.responses import Response as RawResponse
+
+    from scripts.make_qr import sms_link
+
+    number = get_settings().twilio_from_number
+    if not number:
+        raise HTTPException(404, "no number configured yet")
+    import qrcode
+
+    qr = qrcode.QRCode(box_size=10, border=2)
+    qr.add_data(sms_link(number, "hola" if lang == "es" else "hi"))
+    qr.make(fit=True)
+    buf = BytesIO()
+    qr.make_image(fill_color="#1B1A17", back_color="#FBF7F0").save(buf, format="PNG")
+    return RawResponse(buf.getvalue(), media_type="image/png")
+
+
+def pretty_number(e164: str | None) -> str | None:
+    if not e164 or len(e164) != 12:
+        return e164
+    return f"({e164[2:5]}) {e164[5:8]}-{e164[8:]}"

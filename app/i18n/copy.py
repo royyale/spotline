@@ -910,6 +910,21 @@ COPY: dict[str, dict[str, str | list[str]]] = {
             "para borrar todo, cuando quieras."
         ),
     },
+    "web_text_hi": {"en": "Text HI to", "es": "Escribe HOLA al"},
+    "web_text_consent": {
+        "en": (
+            "Texting HI opts you in. A few texts a week at most. Message rates may apply. "
+            "Text STOP anytime to end."
+        ),
+        "es": (
+            "Al escribir HOLA aceptas recibir textos. Unos pocos por semana. Pueden aplicar "
+            "tarifas. Escribe STOP cuando quieras."
+        ),
+    },
+    "web_no_phone": {
+        "en": "No phone handy? Chat right here instead.",
+        "es": "¿Sin teléfono a la mano? Chatea aquí.",
+    },
     "web_try_hint": {
         "en": "You're texting Spotline. Reply like you would in Messages.",
         "es": "Estás escribiéndole a Spotline. Responde como en Mensajes.",

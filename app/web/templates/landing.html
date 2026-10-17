@@ -18,6 +18,14 @@
   <h1>{{ c.headline }}</h1>
   <p class="sub">{{ c.sub }}</p>
 
+  {% if number %}
+  <div class="textline">
+    <a class="bignum" href="{{ sms_href }}">{{ c.text_hi }} {{ number }}</a>
+    <img class="qr" src="/qr.png?lang={{ lang }}" alt="QR: text Spotline" width="160" height="160">
+  </div>
+  <p class="consent">{{ c.text_consent }}</p>
+  <details class="fallback"><summary>{{ c.no_phone }}</summary>
+  {% endif %}
   <form class="start" method="post" action="/start">
     <input type="hidden" name="lang" value="{{ lang }}">
     <label class="visually-hidden" for="phone">{{ c.phone_label }}</label>
@@ -31,6 +39,7 @@
     <input type="hidden" name="lang" value="{{ lang }}">
     <button type="submit" class="link">{{ c.try_link }}</button>
   </form>
+  {% if number %}</details>{% endif %}
 </main>
 
 <section class="three">

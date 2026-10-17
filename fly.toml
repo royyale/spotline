@@ -1,0 +1,27 @@
+# fly launch --copy-config --no-deploy ; fly secrets set ... ; fly deploy
+app = "spotline"
+primary_region = "ord"
+
+[build]
+
+[env]
+  APP_ENV = "prod"
+  SMS_ADAPTER = "twilio"
+  SCHEDULER_ENABLED = "true"
+  SIMULATOR_ENABLED = "false"
+  DOCUMENTS_DIR = "/data/documents"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[mounts]
+  source = "spotline_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

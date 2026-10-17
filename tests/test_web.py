@@ -86,3 +86,33 @@ def test_tampered_cookie_is_ignored(web):
     web.cookies.set("spot_phone", "+13125550123.deadbeef")
     r = web.get("/try", follow_redirects=False)
     assert r.status_code == 303
+
+
+def test_landing_shows_the_number_and_qr_when_configured(monkeypatch, tmp_path):
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("TWILIO_FROM_NUMBER", "+18885550123")
+    from app.config import get_settings
+    from app.db import reset_engine
+    from app.sms import get_sms_adapter
+
+    get_settings.cache_clear()
+    get_sms_adapter.cache_clear()
+    reset_engine()
+    from app.main import create_app
+
+    c = TestClient(create_app())
+    page = c.get("/").text
+    assert "Text HI to (888) 555-0123" in page
+    assert (
+        'href="sms:+18885550123?&amp;body=hi"' in page or 'href="sms:+18885550123?&body=hi"' in page
+    )
+    assert "/qr.png" in page and "No phone handy" in page
+    qr = c.get("/qr.png")
+    assert qr.status_code == 200 and qr.content[:4] == b"\x89PNG"
+    get_settings.cache_clear()
+    get_sms_adapter.cache_clear()
+    reset_engine()
+
+
+def test_qr_404_without_a_number(web):
+    assert web.get("/qr.png").status_code == 404

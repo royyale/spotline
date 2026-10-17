@@ -17,6 +17,7 @@ Shortcuts taken to hit the Oct 24 demo. Each entry: what, why, and when to fix.
 | Oct 17 | Web companion identity is a signed cookie holding the phone; transcript is in-process memory | Demo and pre-launch only | Phase 2: server sessions + Twilio; on launch day text every `signups` row its hello |
 | Oct 17 | Voice rewrite adds one Claude call (~2-4s) per turn; no caching of rewrites | Warmth over speed for the demo; typing indicator covers it | Pilot: measure; consider rewriting only multi-sentence drafts |
 | Oct 17 | Companion replies are in the family's language only if the model follows the instruction; the guard does not check language | English-only understanding for now | Pilot: Spanish eval set |
+| Oct 17 | Console transcript comes from the fake adapter; with the Twilio adapter the console shows nothing live | Demo uses the fake adapter; real SMS is for the pilot | Pilot: console reads the messages table (redacted) or mirror the founder's phone on stage |
 | Oct 17 | Post-demo onboarding items (NEW NUMBER re-link, discreet SHOW mode, dashboard invites) not built | Not on the Oct 24 path | Branch after Thu Oct 22 |
 | Oct 16 | Simulator queue doubles as the navigator dashboard | One page for the demo | Phase 2: real dashboard with auth |
 | Oct 16 | htmx 2.0.4 vendored into app/simulator/static | Poster session may have no wifi | Fine to keep |
