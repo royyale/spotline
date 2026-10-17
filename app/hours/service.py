@@ -175,7 +175,11 @@ def _hours_site_name(ctx: EngineContext, user: User, inbound: InboundMessage) ->
     _finish_entry(ctx, user, get_or_create_site(ctx, name))
 
 
-def _finish_entry(ctx: EngineContext, user: User, site: Site | None) -> None:
+def _finish_entry(
+    ctx: EngineContext, user: User, site: Site | None, from_free_text: bool = False
+) -> None:
+    from app.engine.undo import offer_undo
+
     lang = user.language.value
     data = user.conversation_data
     entry = HoursEntry(
@@ -197,9 +201,12 @@ def _finish_entry(ctx: EngineContext, user: User, site: Site | None) -> None:
     )
     if site and site.accepts_verification and site.contact_phone_encrypted:
         request_verification(ctx, user, entry, site)
-        ctx.send(user, t("hours_logged_pending", lang, **common))
+        body = t("hours_logged_pending", lang, **common)
     else:
-        ctx.send(user, t("hours_logged_no_site", lang, **common))
+        body = t("hours_logged_no_site", lang, **common)
+    if from_free_text:
+        body += offer_undo(ctx, user, "hours_logged", entry_id=entry.id)
+    ctx.send(user, body)
 
 
 commands.STATE_HANDLERS.update(
@@ -237,7 +244,7 @@ def start_logging(
     set_state(user, "hours_site", activity=activity, site_ids=[s.id for s in sites])
     if site_name:
         site = match_site(sites, site_name) or get_or_create_site(ctx, site_name)
-        _finish_entry(ctx, user, site)
+        _finish_entry(ctx, user, site, from_free_text=True)
         return
     lines = "\n".join(f"{i + 1} {s.name}" for i, s in enumerate(sites))
     ctx.send(user, t("hours_ask_site", lang, sites=lines, other=len(sites) + 1))

@@ -8,6 +8,7 @@ from app.engine.context import EngineContext
 from app.engine.intent import CONFIDENT, GUESS, IntentResult, get_classifier
 from app.engine.parsing import fmt_date
 from app.engine.summary import family_summary
+from app.engine.undo import offer_undo
 from app.engine.users import clear_state_data, set_state
 from app.i18n import t
 from app.models import AgeBand, Program, User
@@ -110,12 +111,14 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
             set_state(user, "age_band", return_to="active")
             ctx.send(user, t("ask_age_band", lang))
             return
+        old = user.youngest_child_age_band.value if user.youngest_child_age_band else None
         user.youngest_child_age_band = AgeBand(r.youngest_child_band)
         from app.engine.onboarding import send_work_rule_summary
         from app.engine.summary import BAND_LABEL
 
         ctx.send(user, t("child_age_updated", lang, band=BAND_LABEL[r.youngest_child_band]))
         send_work_rule_summary(ctx, user)
+        offer_undo(ctx, user, "child_band_changed", old_band=old)
         return
     if intent == "talk_to_person":
         commands.create_handoff(ctx, user, f"Asked for a person: {(inbound.body or '')[:200]}")
@@ -161,12 +164,15 @@ def _add_program(ctx: EngineContext, user: User, r: IntentResult) -> None:
         _next_date_or_finish(ctx, user, [program.value])
         return
     if existing is None:
-        _add_benefit(ctx, user, program.value, r.renewal_date)
+        b = _add_benefit(ctx, user, program.value, r.renewal_date)
+        suffix = offer_undo(ctx, user, "benefit_added", benefit_id=b.id)
     else:
+        old = existing.renewal_date.isoformat() if existing.renewal_date else None
         existing.renewal_date = r.renewal_date
         ctx.db.flush()
         schedule_reminders(existing, ctx.now, ctx.rules)
+        suffix = offer_undo(ctx, user, "benefit_date_changed", benefit_id=existing.id, old_date=old)
     ctx.send(
         user,
-        t("renewal_recorded", lang, program=label, date=fmt_date(r.renewal_date, lang)),
+        t("renewal_recorded", lang, program=label, date=fmt_date(r.renewal_date, lang)) + suffix,
     )

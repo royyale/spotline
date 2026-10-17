@@ -4,6 +4,7 @@ import logging
 
 from app.decoder import service as _decoder_service  # noqa: F401  (registers LETTER)
 from app.engine import commands, freeform, onboarding
+from app.engine import undo as _undo  # noqa: F401  (registers undo_available)
 from app.engine.context import EngineContext
 from app.engine.parsing import first_word, normalize
 from app.engine.users import clear_state_data, create_user, find_user, set_state

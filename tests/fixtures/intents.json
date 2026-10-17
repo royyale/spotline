@@ -1,34 +1,292 @@
 [
-  {"text": "I got a letter about my food stamps and I don't get it", "expected": {"intent": "decode_letter", "confidence": 0.95, "program": "SNAP"}},
-  {"text": "can I send you a picture of this notice", "expected": {"intent": "decode_letter", "confidence": 0.9}},
-  {"text": "they mailed me something from the medical card people", "expected": {"intent": "decode_letter", "confidence": 0.7, "program": "Medicaid"}},
-  {"text": "I volunteered 4 hours at the food depository today", "expected": {"intent": "log_hours", "confidence": 0.95, "hours": 4, "activity": "volunteer", "site_name": "the food depository"}},
-  {"text": "worked 6 hrs yesterday at my cousin's shop", "expected": {"intent": "log_hours", "confidence": 0.9, "hours": 6, "hours_date": "2026-10-15", "activity": "work", "site_name": "my cousin's shop"}},
-  {"text": "I did 3 hours", "expected": {"intent": "log_hours", "confidence": 0.75, "hours": 3}},
-  {"text": "i want to put in my hours", "expected": {"intent": "log_hours", "confidence": 0.85}},
-  {"text": "how many hours do I have so far", "expected": {"intent": "hours_status", "confidence": 0.95}},
-  {"text": "am I at 80 yet", "expected": {"intent": "hours_status", "confidence": 0.8}},
-  {"text": "I need the paper showing my hours for my caseworker", "expected": {"intent": "proof_letter", "confidence": 0.9}},
-  {"text": "when is my snap due", "expected": {"intent": "show_dates", "confidence": 0.95, "program": "SNAP"}},
-  {"text": "whats my next deadline", "expected": {"intent": "show_dates", "confidence": 0.9}},
-  {"text": "I also have WIC, it renews 1/10", "expected": {"intent": "add_program", "confidence": 0.9, "program": "WIC", "renewal_date": "2027-01-10"}},
-  {"text": "I get cash assistance too", "expected": {"intent": "add_program", "confidence": 0.85, "program": "TANF"}},
-  {"text": "my medicaid renewal is december 1st", "expected": {"intent": "add_program", "confidence": 0.9, "program": "Medicaid", "renewal_date": "2026-12-01"}},
-  {"text": "my youngest just turned 14", "expected": {"intent": "update_child_age", "confidence": 0.9, "youngest_child_band": "14_17"}},
-  {"text": "I have a baby now", "expected": {"intent": "update_child_age", "confidence": 0.8, "youngest_child_band": "under_6"}},
-  {"text": "the kids live with their dad now", "expected": {"intent": "update_child_age", "confidence": 0.55, "youngest_child_band": "none"}},
-  {"text": "do I still have to do the 80 hours if I'm pregnant", "expected": {"intent": "ask_question", "confidence": 0.95, "program": "SNAP", "question": "Does the 80-hour work rule apply when pregnant?"}},
-  {"text": "what does redetermination mean", "expected": {"intent": "ask_question", "confidence": 0.95, "question": "What does redetermination mean?"}},
-  {"text": "will my kids lose medicaid if I miss the date", "expected": {"intent": "ask_question", "confidence": 0.9, "program": "Medicaid", "question": "Do children lose Medicaid if the renewal date is missed?"}},
-  {"text": "can I talk to a real person", "expected": {"intent": "talk_to_person", "confidence": 0.95}},
-  {"text": "this is too confusing I need help from someone", "expected": {"intent": "talk_to_person", "confidence": 0.85}},
-  {"text": "what can you do", "expected": {"intent": "menu", "confidence": 0.9}},
-  {"text": "I'm looking for work", "expected": {"intent": "set_goal", "confidence": 0.9, "goal": "job"}},
-  {"text": "is there an after school program for my 9 year old", "expected": {"intent": "set_goal", "confidence": 0.85, "goal": "kids_program"}},
-  {"text": "thanks so much", "expected": {"intent": "greeting", "confidence": 0.95}},
-  {"text": "hey", "expected": {"intent": "greeting", "confidence": 0.9}},
-  {"text": "ok", "expected": {"intent": "yes", "confidence": 0.6}},
-  {"text": "the thing", "expected": {"intent": "unknown", "confidence": 0.2}},
-  {"text": "asdfgh", "expected": {"intent": "unknown", "confidence": 0.1}},
-  {"text": "my hours", "expected": {"intent": "log_hours", "confidence": 0.45}}
+  {
+    "text": "I got a letter about my food stamps and I don't get it",
+    "expected": {
+      "intent": "decode_letter",
+      "confidence": 0.95,
+      "program": "SNAP"
+    }
+  },
+  {
+    "text": "can I send you a picture of this notice",
+    "expected": {
+      "intent": "decode_letter",
+      "confidence": 0.9
+    }
+  },
+  {
+    "text": "they mailed me something from the medical card people",
+    "expected": {
+      "intent": "decode_letter",
+      "confidence": 0.7,
+      "program": "Medicaid"
+    }
+  },
+  {
+    "text": "I volunteered 4 hours at the food depository today",
+    "expected": {
+      "intent": "log_hours",
+      "confidence": 0.95,
+      "hours": 4,
+      "activity": "volunteer",
+      "site_name": "the food depository"
+    }
+  },
+  {
+    "text": "worked 6 hrs yesterday at my cousin's shop",
+    "expected": {
+      "intent": "log_hours",
+      "confidence": 0.9,
+      "hours": 6,
+      "hours_date": "2026-10-15",
+      "activity": "work",
+      "site_name": "my cousin's shop"
+    }
+  },
+  {
+    "text": "I did 3 hours",
+    "expected": {
+      "intent": "log_hours",
+      "confidence": 0.75,
+      "hours": 3
+    }
+  },
+  {
+    "text": "i want to put in my hours",
+    "expected": {
+      "intent": "log_hours",
+      "confidence": 0.85
+    }
+  },
+  {
+    "text": "how many hours do I have so far",
+    "expected": {
+      "intent": "hours_status",
+      "confidence": 0.95
+    }
+  },
+  {
+    "text": "am I at 80 yet",
+    "expected": {
+      "intent": "hours_status",
+      "confidence": 0.8
+    }
+  },
+  {
+    "text": "I need the paper showing my hours for my caseworker",
+    "expected": {
+      "intent": "proof_letter",
+      "confidence": 0.9
+    }
+  },
+  {
+    "text": "when is my snap due",
+    "expected": {
+      "intent": "show_dates",
+      "confidence": 0.95,
+      "program": "SNAP"
+    }
+  },
+  {
+    "text": "whats my next deadline",
+    "expected": {
+      "intent": "show_dates",
+      "confidence": 0.9
+    }
+  },
+  {
+    "text": "I also have WIC, it renews 1/10",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.9,
+      "program": "WIC",
+      "renewal_date": "2027-01-10"
+    }
+  },
+  {
+    "text": "I get cash assistance too",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.85,
+      "program": "TANF"
+    }
+  },
+  {
+    "text": "my medicaid renewal is december 1st",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.9,
+      "program": "Medicaid",
+      "renewal_date": "2026-12-01"
+    }
+  },
+  {
+    "text": "my youngest just turned 14",
+    "expected": {
+      "intent": "update_child_age",
+      "confidence": 0.9,
+      "youngest_child_band": "14_17"
+    }
+  },
+  {
+    "text": "I have a baby now",
+    "expected": {
+      "intent": "update_child_age",
+      "confidence": 0.8,
+      "youngest_child_band": "under_6"
+    }
+  },
+  {
+    "text": "the kids live with their dad now",
+    "expected": {
+      "intent": "update_child_age",
+      "confidence": 0.55,
+      "youngest_child_band": "none"
+    }
+  },
+  {
+    "text": "do I still have to do the 80 hours if I'm pregnant",
+    "expected": {
+      "intent": "ask_question",
+      "confidence": 0.95,
+      "program": "SNAP",
+      "question": "Does the 80-hour work rule apply when pregnant?"
+    }
+  },
+  {
+    "text": "what does redetermination mean",
+    "expected": {
+      "intent": "ask_question",
+      "confidence": 0.95,
+      "question": "What does redetermination mean?"
+    }
+  },
+  {
+    "text": "will my kids lose medicaid if I miss the date",
+    "expected": {
+      "intent": "ask_question",
+      "confidence": 0.9,
+      "program": "Medicaid",
+      "question": "Do children lose Medicaid if the renewal date is missed?"
+    }
+  },
+  {
+    "text": "can I talk to a real person",
+    "expected": {
+      "intent": "talk_to_person",
+      "confidence": 0.95
+    }
+  },
+  {
+    "text": "this is too confusing I need help from someone",
+    "expected": {
+      "intent": "talk_to_person",
+      "confidence": 0.85
+    }
+  },
+  {
+    "text": "what can you do",
+    "expected": {
+      "intent": "menu",
+      "confidence": 0.9
+    }
+  },
+  {
+    "text": "I'm looking for work",
+    "expected": {
+      "intent": "set_goal",
+      "confidence": 0.9,
+      "goal": "job"
+    }
+  },
+  {
+    "text": "is there an after school program for my 9 year old",
+    "expected": {
+      "intent": "set_goal",
+      "confidence": 0.85,
+      "goal": "kids_program"
+    }
+  },
+  {
+    "text": "thanks so much",
+    "expected": {
+      "intent": "greeting",
+      "confidence": 0.95
+    }
+  },
+  {
+    "text": "hey",
+    "expected": {
+      "intent": "greeting",
+      "confidence": 0.9
+    }
+  },
+  {
+    "text": "ok",
+    "expected": {
+      "intent": "yes",
+      "confidence": 0.6
+    }
+  },
+  {
+    "text": "the thing",
+    "expected": {
+      "intent": "unknown",
+      "confidence": 0.2
+    }
+  },
+  {
+    "text": "asdfgh",
+    "expected": {
+      "intent": "unknown",
+      "confidence": 0.1
+    }
+  },
+  {
+    "text": "my hours",
+    "expected": {
+      "intent": "log_hours",
+      "confidence": 0.45
+    }
+  },
+  {
+    "text": "SNAP, and my renewal is 11/15",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.9,
+      "program": "SNAP",
+      "renewal_date": "2026-11-15"
+    }
+  },
+  {
+    "text": "just the medical card",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.8,
+      "program": "Medicaid"
+    }
+  },
+  {
+    "text": "I think it's the 15th of november",
+    "expected": {
+      "intent": "add_program",
+      "confidence": 0.7,
+      "renewal_date": "2026-11-15"
+    }
+  },
+  {
+    "text": "he just turned 15",
+    "expected": {
+      "intent": "update_child_age",
+      "confidence": 0.9,
+      "youngest_child_band": "14_17"
+    }
+  },
+  {
+    "text": "no that's wrong",
+    "expected": {
+      "intent": "no",
+      "confidence": 0.9
+    }
+  }
 ]

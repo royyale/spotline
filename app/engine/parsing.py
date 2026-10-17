@@ -37,7 +37,9 @@ def first_word(text: str) -> str:
 
 def parse_number_list(text: str, allowed: set[str]) -> list[str] | None:
     """'1 2', '1,2', '12' -> ['1','2']. Returns None if anything isn't allowed."""
-    digits = re.findall(r"\d", text or "")
+    if not re.fullmatch(r"[\d\s,.;/and&y]*", (text or "").strip().lower()) or not text:
+        return None  # free text like "SNAP, due 11/15" is not a menu pick
+    digits = re.findall(r"\d", text)
     if not digits:
         return None
     seen: list[str] = []

@@ -69,7 +69,24 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
     if state == "programs":
         picks = parse_number_list(text, set("012345"))
         if picks is None:
-            ctx.send(user, t("ask_programs_retry", lang))
+            r = _extract(ctx, user, text)
+            if r is None or r.program is None:
+                ctx.send(user, t("ask_programs_retry", lang))
+                return
+            if r.renewal_date is not None:
+                _add_benefit(ctx, user, r.program, r.renewal_date)
+                ctx.send(
+                    user,
+                    t(
+                        "renewal_recorded",
+                        lang,
+                        program=program_label(ctx, r.program, lang),
+                        date=fmt_date(r.renewal_date, lang),
+                    ),
+                )
+                _next_date_or_finish(ctx, user, [])
+                return
+            _next_date_or_finish(ctx, user, [r.program])
             return
         pending = [PROGRAM_BY_NUMBER[p].value for p in picks if p != "0"]
         _next_date_or_finish(ctx, user, pending)
@@ -86,6 +103,9 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
         else:
             d = parse_date(text, ctx.today)
             if d is None:
+                r = _extract(ctx, user, text)
+                d = r.renewal_date if r else None
+            if d is None:
                 ctx.send(user, t("bad_date", lang))
                 return
             _add_benefit(ctx, user, program_key, d)
@@ -95,6 +115,12 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
 
     if state == "age_band":
         band = AGE_BAND_BY_NUMBER.get(n)
+        if band is None:
+            r = _extract(ctx, user, text)
+            if r is not None and r.youngest_child_band is not None:
+                from app.models import AgeBand
+
+                band = AgeBand(r.youngest_child_band)
         if band is None:
             ctx.send(user, t("ask_age_band_retry", lang))
             return
@@ -112,6 +138,17 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
 
     # Unknown onboarding state: restart safely.
     start(ctx, user)
+
+
+def _extract(ctx: EngineContext, user: User, text: str):
+    """Free-text answer during onboarding, e.g. 'SNAP, due 11/15' or 'he just turned 15'."""
+    if user.language.value != "en" or not (text or "").strip():
+        return None
+    from app.engine.intent import CONFIDENT, get_classifier
+    from app.engine.summary import family_summary
+
+    r = get_classifier(ctx).classify(text, family_summary(ctx, user), ctx.today)
+    return r if r is not None and r.confidence >= CONFIDENT else None
 
 
 def _next_date_or_finish(ctx: EngineContext, user: User, pending: list[str]) -> None:

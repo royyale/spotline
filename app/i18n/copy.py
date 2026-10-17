@@ -476,10 +476,33 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "goal_noted": {
         "en": (
-            "Noted: you're looking for {goal}. {navigator_name} will text you when something "
-            "fits."
+            "Noted: you're looking for {goal}. {navigator_name} will text you when something fits."
         ),
         "es": "Anotado: buscas {goal}. {navigator_name} te escribirá cuando haya algo que encaje.",
+    },
+    "undo_hint": {
+        "en": "Reply NO to fix.",
+        "es": "Responde NO para corregir.",
+    },
+    "undo_benefit_removed": {
+        "en": "OK, I removed {program}. Text ADD to try again.",
+        "es": "OK, quité {program}. Escribe AGREGAR para intentar de nuevo.",
+    },
+    "undo_date_restored": {
+        "en": "OK, I put your {program} date back the way it was. Text DATES to check.",
+        "es": "OK, dejé tu fecha de {program} como estaba. Escribe FECHAS para revisar.",
+    },
+    "undo_hours_removed": {
+        "en": "OK, I removed those {hours} hours. Text HOURS to log them again.",
+        "es": "OK, quité esas {hours} horas. Escribe HORAS para anotarlas de nuevo.",
+    },
+    "undo_band_restored": {
+        "en": "OK, I put your youngest back to {band}.",
+        "es": "OK, dejé a tu hijo menor en {band}.",
+    },
+    "undo_nothing": {
+        "en": "Nothing to undo. Text MENU to see what I can do.",
+        "es": "No hay nada que deshacer. Escribe MENU para ver qué puedo hacer.",
     },
 }
 
