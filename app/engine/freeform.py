@@ -45,7 +45,8 @@ def handle_free_text(ctx: EngineContext, user: User, inbound: InboundMessage) ->
         return False
     if result.confidence < CONFIDENT:
         if result.intent in ("greeting", "menu"):
-            return False
+            run_intent(ctx, user, result, inbound)  # harmless if wrong, so act on a guess
+            return True
         set_state(user, "intent_confirm", pending=result.model_dump(mode="json"))
         ctx.send(
             user,

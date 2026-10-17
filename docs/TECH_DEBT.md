@@ -9,5 +9,9 @@ Shortcuts taken to hit the Oct 24 demo. Each entry: what, why, and when to fix.
 | Oct 16 | Simulator keeps full-text transcripts in process memory | DB stores redacted bodies only (rule 4); the demo needs to show real text. Lost on restart. | Phase 2: simulator is dev-only; never ship it with real data |
 | Oct 16 | Media passed as `file://` URLs through the fake adapter | Twilio will give https URLs; same `fetch_media` handles both | Phase 2 when the number is registered |
 | Oct 16 | APScheduler runs inside the web process; migrations run on app startup | One process to run at the poster session | Phase 2: separate worker, run migrations in deploy step |
+| Oct 16 | Claude understanding (intents, extraction, answers) is English only; Spanish uses keywords | User chose to defer a Spanish eval set | Pilot: add Spanish rows to the eval set, enable per language |
+| Oct 16 | Nudge copy is templated; no Claude "why this fits you" line | Reliability for Oct 24; partner-written description does the work | Pilot: optional one-line reason with template fallback |
+| Oct 16 | Opportunities are seeded; no partner posting / navigator approval UI | Demo only | Phase 2 dashboard |
+| Oct 16 | Simulator queue doubles as the navigator dashboard | One page for the demo | Phase 2: real dashboard with auth |
 | Oct 16 | htmx 2.0.4 vendored into app/simulator/static | Poster session may have no wifi | Fine to keep |
 | Oct 16 | ~~Live Claude decoder path untested~~ Resolved Oct 16: key in `.env`, all five sample notices decoded live and matched the fixtures (termination fixture aligned to live output). Tests force the fixture decoder. | | Done |

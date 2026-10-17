@@ -9,9 +9,14 @@ each family what applies to them, and when it's unclear, a human navigator steps
 
 Target: under 90 seconds of talking, four moments, in this order.
 
+Everything below can be typed in plain English; the keyword chips still work. Claude only picks
+which action runs and fills in what she said. The rules file still decides everything.
+
 ## 1. Renewal reminders: the mailbox moves with her (25s)
 Say: "Tasha's shelter case manager gives her this number. She texts hi."
-- `hi` -> `1` (English) -> `YES` -> `Tasha` -> `1 2` (SNAP + Medicaid) -> `11/15` -> `12/1` -> `3` (youngest 14-17)
+- `hi` -> `1` (English) -> `YES` -> `Tasha` -> `SNAP and Medicaid, my SNAP renewal is 11/15`
+  -> `12/1` -> `he just turned 15`. Say: "No menus. She answered two questions in one text and
+  it skipped ahead."
 - Clock card: **Jump to date** 11/13 -> the 2-day SNAP warning lands on her phone. Say: "Thirty,
   fourteen, seven, and two days out. She finds out before the checkout counter, not after. The
   letter went to an apartment she left in March. Her phone number didn't."
@@ -26,18 +31,28 @@ Say: "Tasha's shelter case manager gives her this number. She texts hi."
   asks for 80 hours a month... unless an exemption fits you." Medicaid: "depends on your case type.
   Bryson will check." Say: "Two programs, two different answers, both from a sourced rules file. The
   Medicaid one is genuinely unclear in Illinois, so the system refused to guess and sent it to me."
-- `HOURS` -> `4` -> `2` (volunteer) -> `1` (Food Depository). Site phone panel lights up; click
-  **Reply YES**. Her phone: "confirmed your 4 hours. 4 of 80." `PROOF` -> open the PDF. Say: "No
+- `I volunteered 4 hours at the food depository today` -> logged in one text, "Reply NO to fix."
+  Site phone panel lights up; click **Reply YES**. Her phone: "confirmed your 4 hours. 4 of 80." `PROOF` -> open the PDF. Say: "No
   chasing signatures. This is what she hands her caseworker."
 
 ## 4. Navigator handoff: the system never guesses (15s)
+- `do I still have to do the 80 hours if I'm pregnant` -> answered from the rules file, with the
+  disclaimer. Then `can I get a free bus pass` -> "Good question, I've sent it to Bryson." Say:
+  "It answers only from the sourced rules. Anything else goes to a person."
 - Point at the navigator queue: Tasha's Medicaid work-rule check is already there from step 3.
+  Type a reply in the box and click **Send & close**; it lands on her phone as "From Bryson:".
 - Send photo -> `snap termination`. Reply explains it; a second handoff appears. Say: "Every denial,
   every termination, every blurry photo, every unclear rule lands on a human's desk. That's me
   during the pilot, and a shelter case manager after."
 - Optional exempt case (10s): change the phone number to `+13125550124`, onboard as `Maria` with
   `2` (Spanish), program `1`, date `12/1`, youngest `2` (age 6-13). She is told the work rule does
   not apply to her and is never asked to log hours.
+
+## Opportunities (if time, 15s)
+- `I'm looking for work` -> "Noted" and, right away, the warehouse shifts posting a partner
+  org put up. `YES` -> how to apply, and an "Interested in" handoff for Bryson. Say: "Layer two.
+  Partners post, a navigator verifies, a rule matches by what she asked for and her kids' ages.
+  One text a week, never more. No AI deciding who gets what."
 
 ## Spanish, same engine (if time)
 - `SPANISH` then `DATES`. Everything is translated at the copy layer; rules and engine are the same.
