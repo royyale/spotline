@@ -11,7 +11,7 @@ This guide governs **every message Spotline sends** and every question it asks. 
 |---|---|
 | **Safety** | Nothing we send should make someone feel judged, watched, or in trouble. Crisis signals pause everything and bring in a human. |
 | **Trustworthiness & transparency** | Say what we're doing and why. Say what we remember. Admit when we're unsure. Never pretend to be human. |
-| **Peer support** | Over time, introduce families to parents who've been through it, always double opt-in. |
+| **Peer support** | Spotline never matches families to each other. Peer connection happens through partner orgs' own programs, which Spotline can point to. |
 | **Collaboration** | We work *with* the family. They set the goals; we help reach them. |
 | **Empowerment, voice & choice** | Every question is skippable. Families control pace, quiet hours, and what we remember. |
 | **Cultural humility** | Their language (EN/ES at launch), their words, no jargon, no assumptions about family structure. |
@@ -57,7 +57,7 @@ Notice: no name required, no household size, no address. We learned two facts, a
 
 ## 4. Warm introductions (the "Series for families" layer)
 - **Always double opt-in.** The family says yes, then the other side says yes, then we connect them.
-- **Intro types:** navigator (human help), program staff (camps, tutoring, job training), peer parent (someone who's been through it).
+- **Intro types:** navigator (human help), program staff (camps, tutoring, job training). Never another family (decision Oct 16).
 - Each intro message explains **why this person, why now**, in one sentence.
 - **Never introduce based on who pays Spotline.** Only fit for the family.
 - Families can say "not now" with no penalty, and we don't re-ask about the same intro for 30 days.

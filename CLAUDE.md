@@ -3,7 +3,7 @@
 ## What this project is
 Spotline is an SMS-first service that acts as a "mailbox that moves with you" for Chicago families experiencing homelessness or housing instability. It tracks benefit renewal dates (SNAP, Medicaid, and more), decodes photographed government notices into plain language, logs work and volunteer hours for new work requirements, and hands complex cases to a human navigator.
 
-The long-term vision is broader: a personal "opportunity line" covering benefits, kids' programs, housing, and parents' jobs. **v1 builds only the benefits layer.** Design the data model so an `opportunities` table (posted by partner orgs) and family `goals` can be added later without rewrites, but don't build them until asked.
+The long-term vision is broader: a personal "opportunity line" covering benefits, kids' programs, housing, and parents' jobs. v1 started with the benefits layer; layer 2 (`opportunities`, `goals`, Explore) began Oct 16. Partner orgs post listings, a navigator verifies them, and rules match them to what a family asked for.
 
 Read `docs/PLAN.md` before doing anything substantial. Start with section 0, the decisions log, and add new decisions to it as we make them. It has the vision, user persona, data model, architecture, compliance checklist, and roadmap. `docs/pitch.md` has the pitch narrative.
 
