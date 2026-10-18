@@ -3,8 +3,9 @@
 Run: `uv run uvicorn app.main:app --port 8000`. Two windows:
 - **Screen one (what judges see):** http://127.0.0.1:8000 — the landing page. A parent types her
   number, or taps "try it right here", and is texting Spotline in one tap.
-- **Screen two (yours):** http://127.0.0.1:8000/sim — the navigator console: queue, site phone,
-  clock, Case manager card. Click **Reset demo** there before you start.
+- **Screen two (yours):** http://127.0.0.1:8000/sim — the demo console: phone, clock, Case manager
+  card, site phone, navigator queue. Click **Reset demo** (top right) before you start. If a judge
+  asks what shelter staff see, open http://127.0.0.1:8000/nav: the queue alone.
 Works offline. With `ANTHROPIC_API_KEY` in `.env`, photos and free text go to Claude live; the five
 sample notices and every line below also have pre-recorded results, so no network can stall it.
 
@@ -30,7 +31,7 @@ Say: "There's no app and no form. A parent, or her case manager, enters a number
 - Clock card: **Jump to date** 11/13 -> the 2-day reminder, calm, with DONE and HUMAN on it.
 
 ## 2. Letter decoding: the letter she never got (20s)
-- Send photo -> `snap renewal` -> plain-language reply, deadline, the number to call, and "not
+- Tap **Photo**, pick `snap renewal`, **Send photo** -> plain-language reply, deadline, the number to call, and "not
   legal advice" plus a human's number. Say: "The AI reads the letter; it never decides eligibility
   and never invents a deadline. The date came off the page."
 
@@ -67,7 +68,7 @@ Say: "There's no app and no form. A parent, or her case manager, enters a number
 - Door 2 for a second family: change the phone to `+13125550124`, `hi`, `SÍ` -> Spanish menu.
 
 ## If something breaks
-- Reset demo button wipes and reseeds.
+- **Reset demo** (top right of the console) wipes and reseeds.
 - Logs: terminal running uvicorn.
 
 ## Lines for judge questions
