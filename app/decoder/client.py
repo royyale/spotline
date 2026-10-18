@@ -94,8 +94,8 @@ class ClaudeNoticeDecoder:
         except anthropic.APIStatusError as e:
             log.warning("decoder API error %s: %s", e.status_code, e.message)
             return None
-        except anthropic.APIConnectionError:
-            log.warning("decoder connection error")
+        except Exception as e:  # connection, timeout, or a reply we couldn't parse: fixtures
+            log.warning("decoder failed: %s", type(e).__name__)
             return None
         if response.stop_reason == "refusal" or response.parsed_output is None:
             log.warning("decoder returned no parse (stop_reason=%s)", response.stop_reason)

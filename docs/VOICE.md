@@ -74,6 +74,8 @@ Notice: no name required, no household size, no address. We learned two facts, a
 
 ## 6. Engineering implications
 - **Conversation layer:** an LLM drafts replies inside these guardrails (system prompt built from this file). Deterministic code owns: rules/eligibility, commands (STOP, HELP, DELETE, FORGET, WHAT DO YOU KNOW), crisis routing, question budget, quiet hours.
+- **Listen first (Oct 18).** On every turn the voice responds to what the family just said before it carries the facts the engine prepared. It may merge messages and skip command words; it may never add a number, date, place, or promise, and it never answers a question with a form. Even before YES, the hello answers what the person wrote; the consent sentence survives word for word.
+- **The training loop is the eval set.** `scripts/eval_voice.py` runs `tests/fixtures/voice_eval.json` through the real engine and scores each reply: did it respond to the text, keep the facts, avoid guilt and banned words, ask at most one question. When a reply feels robotic, add that text as a case, change the prompt, run again.
 - **Profile facts table:** `fact_key`, `value`, `source` (said / letter / navigator), `confirmed_at`, `unlocks`. Facts are created only via reflect-and-confirm.
 - **Question planner:** picks at most one next question based on what it would unlock; respects the budget and skips.
 - **Crisis classifier** runs on every inbound message *before* anything else, with conservative thresholds (false positives go to a human, which is fine).

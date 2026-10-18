@@ -110,7 +110,7 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
 
     # 2. Brand-new phone: greet, regardless of what they sent.
     if is_new or user.conversation_state == "new":
-        onboarding.start(ctx, user)
+        onboarding.start(ctx, user, text)
         return
 
     # 3. Onboarding and just-in-time question states.
@@ -140,7 +140,7 @@ def _dispatch(ctx: EngineContext, user: User, inbound: InboundMessage, is_new: b
     # 6. Free text: Claude picks the action (English only); otherwise the menu hint.
     if freeform.handle_free_text(ctx, user, inbound):
         return
-    if len(text.split()) >= 3:  # open conversation: a real reply, with a person looped in if needed
+    if len(text.split()) >= 2:  # open conversation: a real reply, with a person looped in if needed
         from app.engine.answers import companion_reply
 
         if companion_reply(ctx, user, text):

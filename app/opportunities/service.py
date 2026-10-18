@@ -47,8 +47,9 @@ def set_goal(ctx: EngineContext, user: User, goal: str | None) -> None:
         ctx.send(user, t("goal_noted", lang, goal=GOAL_LABEL["other"]))
         return
     add_goal(ctx, user, need, detail=goal)
-    ctx.send(user, t("goal_noted", lang, goal=GOAL_LABEL[goal]))
-    nudge_user(ctx, user)
+    # Deliver what we already have, right now. "I'll text you later" is only for an empty match.
+    if nudge_user(ctx, user) is None:
+        ctx.send(user, t("goal_noted", lang, goal=GOAL_LABEL[goal]))
 
 
 def add_goal(ctx: EngineContext, user: User, need: Need, detail: str | None = None) -> Goal:
@@ -111,8 +112,10 @@ def nudge_user(
     copy_key: str = "nudge",
 ) -> Nudge | None:
     """Send at most one matching opportunity, respecting the weekly cooldown."""
-    if user.opted_out_at or user.consent_at is None or user.conversation_state != "active":
+    if user.opted_out_at or user.consent_at is None:
         return None
+    if user.conversation_state not in ("active", "undo_available"):
+        return None  # mid-flow (a question is open); the scheduled run will catch up
     last = _last_nudge_at(user)
     if last is not None and ctx.now - last < NUDGE_COOLDOWN:
         return None

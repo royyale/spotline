@@ -22,7 +22,7 @@ Say: "There's no app and no form. A parent, or her case manager, enters a number
 - Screen one: type `312 555 0123` and tap **Text me**. The companion opens with Spotline's hello
   already waiting. (Door 1 alternative: on screen two, **Case manager: add family** -> **Send
   hello**, then switch to screen one.)
-- `YES` -> the four-item menu. `1` -> "Which one should I watch first?" -> `SNAP, it renews 11/15`
+- `YES` -> "what would help most", in words (1 to 4 still work). `1` -> "Which one should I watch first?" -> `SNAP, it renews 11/15`
   -> "Done: your SNAP renewal is 11/15. I'll text you 30, 14, 7 and 2 days before. 🎉"
 - One just-in-time question, with its why and a skip: "Mind telling me how old your youngest is?
   It tells me whether the new work rules apply to you." -> `he just turned 15` -> the work-rule

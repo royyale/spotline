@@ -143,8 +143,8 @@ class ClaudeIntentClassifier:
         except anthropic.APIStatusError as e:
             log.warning("intent API error %s: %s", e.status_code, e.message)
             return None
-        except anthropic.APIConnectionError:
-            log.warning("intent connection error")
+        except Exception as e:  # connection, timeout, or a reply we couldn't parse: keywords
+            log.warning("intent failed: %s", type(e).__name__)
             return None
         if response.stop_reason == "refusal" or response.parsed_output is None:
             return None

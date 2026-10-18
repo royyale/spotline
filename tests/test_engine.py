@@ -17,7 +17,7 @@ def test_full_onboarding_english(db, sms):
     assert "Hi Tasha" in hello and "Ms. Johnson" in hello and "I'm Spotline, an AI" in hello
     assert find_user(db, TASHA).consent_at is None  # nothing stored as consent yet
     r = p.send("YES")
-    assert "You're in" in r[0] and "1 Keep my food or health benefits" in r[0]
+    assert "You're in" in r[0] and "keeping your food or health benefits" in r[0]
     assert "Which one should I watch first" in p.send("1")[0]
     r = p.send("SNAP, it renews 11/15")  # program + date in one text
     assert "11/15/2026" in r[0] and "🎉" in r[0]

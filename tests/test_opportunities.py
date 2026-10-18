@@ -27,8 +27,8 @@ def _setup(db, sms, age="3"):
 def test_goal_triggers_matching_nudge_and_yes_gets_details(db, sms):
     p = _setup(db, sms)
     r = p.send("I'm looking for work")
-    assert "looking for a job" in r[0]
-    assert "warehouse" in r[1] and "Reply YES" in r[1]  # job kind matched, not training
+    # A match goes out right away, with no "I'll text you later" in front of it.
+    assert len(r) == 1 and "warehouse" in r[0] and "Reply YES" in r[0]  # job kind, not training
     r = p.send("YES")
     assert "Text Bryson your availability" in r[0]
     assert any(h.reason.startswith("Interested in") for h in db.scalars(select(Handoff)))
@@ -46,7 +46,7 @@ def test_kids_program_filtered_by_age_band(db, sms):
     p2.onboard(programs="1", dates=("11/15",), age="2")  # youngest 6-13
     sms.clear()
     r = p2.send("is there an after school program for my 9 year old")
-    assert "tutoring" in r[1]
+    assert len(r) == 1 and "tutoring" in r[0]
 
 
 def test_no_skips_and_cooldown_blocks_second_nudge(db, sms):

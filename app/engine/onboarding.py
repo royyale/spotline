@@ -59,10 +59,23 @@ def program_label(ctx: EngineContext, program_key: str, lang: str) -> str:
 # --- Doors ---------------------------------------------------------------------------
 
 
-def start(ctx: EngineContext, user: User) -> None:
-    """Door 2: they texted first."""
+CONSENT_LINE = {
+    "en": "Reply YES to start (or SÍ para español). Text STOP anytime to end.",
+    "es": "Responde SÍ para empezar. Escribe STOP cuando quieras para terminar.",
+}
+
+
+def start(ctx: EngineContext, user: User, text: str = "") -> None:
+    """Door 2: they texted first. If they opened with a real message, the voice answers it in
+    the hello; the consent sentence and "AI" survive word for word (guard)."""
     set_state(user, "hello")
-    ctx.send(user, t("welcome_hi", "en"), verbatim=True)  # consent wording stays exact
+    listen = ctx.voice is not None and len((text or "").split()) >= 2
+    ctx.send(
+        user,
+        t("welcome_hi", "en"),
+        verbatim=not listen,
+        must_keep=(CONSENT_LINE["en"], "AI|IA") if listen else (),
+    )
 
 
 def invite(
@@ -130,7 +143,15 @@ def handle(ctx: EngineContext, user: User, text: str) -> None:
                     return
             ctx.send(user, t("menu_main", user.language.value))
             return
-        ctx.send(user, t("consent_retry", user.language.value), verbatim=True)
+        # They said something that wasn't YES. Listen to it; the ask for YES stays verbatim.
+        lang = user.language.value
+        listen = ctx.voice is not None and len((text or "").split()) >= 2
+        ctx.send(
+            user,
+            t("consent_retry", lang),
+            verbatim=not listen,
+            must_keep=(CONSENT_LINE[lang],) if listen else (),
+        )
         return
 
     if state == "menu":

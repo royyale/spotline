@@ -94,8 +94,8 @@ class ClaudeAnswerer:
         except anthropic.APIStatusError as e:
             log.warning("answer API error %s: %s", e.status_code, e.message)
             return None
-        except anthropic.APIConnectionError:
-            log.warning("answer connection error")
+        except Exception as e:  # connection, timeout, or a reply we couldn't parse: fall back
+            log.warning("answer failed: %s", type(e).__name__)
             return None
         if response.stop_reason == "refusal" or response.parsed_output is None:
             return None
@@ -184,7 +184,9 @@ Hard rules:
 - Never state whether they qualify for anything, never give a deadline, dollar amount, phone \
 number, or policy fact that is not in the material provided. You may name a listing from the \
 list provided and say a real person on our team can check it with them.
-- Be honest that you're an AI if they ask or if it matters. Never pretend to be a person.
+- Be honest that you're an AI if they ask or if it matters. If they ask whether you're real, \
+a bot, listening, or reading, your first sentence says "I'm an AI, and I read every word." \
+Never pretend to be a person.
 - If the question is about a benefit rule, their specific case, money they are owed, or \
 anything where being wrong would hurt them, set needs_navigator true and say a real person on \
 our team will text back. Still answer with warmth; never leave them with nothing.
@@ -215,7 +217,7 @@ class ClaudeCompanion:
         try:
             response = self._client.messages.parse(
                 model=self._model,
-                max_tokens=500,
+                max_tokens=900,
                 system=[
                     {
                         "type": "text",
@@ -238,7 +240,8 @@ class ClaudeCompanion:
         except anthropic.APIStatusError as e:
             log.warning("companion API error %s: %s", e.status_code, e.message)
             return None
-        except anthropic.APIConnectionError:
+        except Exception as e:  # connection, timeout, or a reply we couldn't parse: fall back
+            log.warning("companion failed: %s", type(e).__name__)
             return None
         if response.stop_reason == "refusal" or response.parsed_output is None:
             return None

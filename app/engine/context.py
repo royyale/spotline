@@ -22,6 +22,7 @@ class Pending:
     body: str
     media_urls: list[str]
     verbatim: bool
+    must_keep: tuple[str, ...] = ()  # substrings the rewrite must carry verbatim (consent line)
 
 
 @dataclass
@@ -55,12 +56,14 @@ class EngineContext:
         body: str | list[str],
         media_urls: list[str] | None = None,
         verbatim: bool = False,
+        must_keep: tuple[str, ...] | list[str] = (),
     ) -> None:
-        """Queue (voice on) or send (voice off). verbatim=True protects legal/crisis wording."""
+        """Queue (voice on) or send (voice off). verbatim=True protects legal/crisis wording;
+        must_keep lets the voice speak while a sentence (consent wording) survives as written."""
         bodies = body if isinstance(body, list) else [body]
         for b in bodies:
             if self.voice is not None:
-                self.outbox.append(Pending(user, b, media_urls or [], verbatim))
+                self.outbox.append(Pending(user, b, media_urls or [], verbatim, tuple(must_keep)))
             else:
                 self._deliver(user, b, media_urls or [])
 
@@ -97,6 +100,7 @@ class EngineContext:
                 run.append(pending[j])
                 j += 1
             drafts = [r.body for r in run]
+            must_keep = tuple(piece for r in run for piece in r.must_keep)
             rewritten = None
             try:
                 rewritten = guard(
@@ -107,13 +111,27 @@ class EngineContext:
                         self._history(item.user),
                         self.latest_inbound,
                         item.user.language.value,
+                        keep=must_keep,
                     ),
+                    must_keep=must_keep,
+                    # Numbers the family said or that sit on their profile are not inventions.
+                    allow=self.latest_inbound + "\n" + self._summary(item.user),
                 )
             except Exception:  # the voice must never break a turn
                 log.exception("voice rewrite failed; sending drafts")
-            bodies = rewritten or drafts
-            for r, b in zip(run, bodies, strict=True):
-                self._deliver(r.user, b, r.media_urls)
+            if rewritten is None:
+                for r in run:
+                    self._deliver(r.user, r.body, r.media_urls)
+            else:
+                # The voice may merge drafts or split one in two; media rides with the first
+                # message it can, and never gets lost.
+                media = [list(r.media_urls) for r in run]
+                while len(media) > len(rewritten):
+                    media[-2].extend(media.pop())
+                while len(media) < len(rewritten):
+                    media.append([])
+                for b, m in zip(rewritten, media, strict=True):
+                    self._deliver(item.user, b, m)
             i = j
 
     def _summary(self, user: User) -> str:

@@ -103,7 +103,7 @@ def test_question_and_person_create_handoffs(db, sms):
 def test_low_confidence_offers_one_guess(db, sms):
     p = _tasha(db, sms)
     r = p.send("the kids live with their dad now")  # confidence 0.55
-    assert "Sounds like you want to update your child's age" in r[0]
+    assert "Sounds like you might want to update your child's age" in r[0]
     r = p.send("1")
     assert "no children at home" in r[0]
     assert find_user(db, TASHA).youngest_child_age_band is AgeBand.no_children

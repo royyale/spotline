@@ -33,9 +33,13 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "consent_retry": {
         "en": (
-            "No rush. Reply YES whenever you're ready (or SÍ para español). STOP ends it anytime."
+            "No rush, and I'm here when you are. Reply YES to start (or SÍ para español). "
+            "Text STOP anytime to end."
         ),
-        "es": "Sin prisa. Responde SÍ cuando quieras. STOP termina cuando quieras.",
+        "es": (
+            "Sin prisa, aquí estoy. Responde SÍ para empezar. Escribe STOP cuando quieras "
+            "para terminar."
+        ),
     },
     "bad_date": {
         "en": "I didn't get that date. Reply like 11/15 or 11/15/2026, or SKIP.",
@@ -76,9 +80,9 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "menu_main": {
         "en": (
-            "You're in. 💛 What would help most right now?\n1 Keep my food or health benefits\n"
-            "2 Explain a letter I got\n3 Find something for my kids\n4 Explore what's out there "
-            "for my family\nOr just tell me."
+            "You're in. 💛 What would help most right now: keeping your food or health benefits "
+            "on track, a letter you got, something for your kids, or seeing what's out there for "
+            "your family? Just tell me in your own words."
         ),
         "es": (
             "Listo. 💛 ¿Qué te ayudaría más ahora?\n1 Mantener mis beneficios de comida o "
@@ -450,8 +454,8 @@ COPY: dict[str, dict[str, str | list[str]]] = {
         "es": "¡Hola{name}! Mándame una foto de una carta, o dime qué necesitas.",
     },
     "intent_confirm": {
-        "en": "Sounds like you want to {action}. Reply 1 for that, or MENU to see everything.",
-        "es": "Parece que quieres {action}. Responde 1 para eso, o MENU para ver todo.",
+        "en": "Sounds like you might want to {action}. Say YES and I'll do that, or tell me more.",
+        "es": "Parece que quieres {action}. Responde SÍ para eso, o cuéntame más.",
     },
     "intent_label_decode_letter": {
         "en": "send a photo of a letter",

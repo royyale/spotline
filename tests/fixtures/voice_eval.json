@@ -1,0 +1,12 @@
+[
+  {"id": "opening_question", "setup": [], "text": "Testing; how responsive are you", "expect": ["responds_to_text", "says_ai", "keeps_consent"]},
+  {"id": "opening_need", "setup": [], "text": "is there help with my light bill", "expect": ["responds_to_text", "says_ai", "keeps_consent"]},
+  {"id": "venting_before_yes", "setup": [], "text": "honestly I'm so tired of all these forms", "expect": ["responds_to_text", "no_guilt", "keeps_consent"]},
+  {"id": "date_in_own_words", "setup": ["hi", "YES"], "text": "my snap is due the 15th of november", "expect": ["responds_to_text", "keeps_date"]},
+  {"id": "moved_again", "setup": ["hi", "YES", "my snap is due 11/15"], "text": "we had to move again last night, staying with my cousin", "expect": ["responds_to_text", "no_guilt", "person_offered_or_one_question"]},
+  {"id": "kid_age_with_feeling", "setup": ["hi", "YES", "my snap is due 11/15"], "text": "he's 15 and he's been acting out since we left", "expect": ["responds_to_text", "no_guilt"]},
+  {"id": "what_is_rede", "setup": ["hi", "YES", "my medicaid is due 12/1"], "text": "what does redetermination mean", "expect": ["responds_to_text", "answers_or_hands_off"]},
+  {"id": "thanks", "setup": ["hi", "YES", "my snap is due 11/15"], "text": "ok thank you that helps", "expect": ["responds_to_text", "short"]},
+  {"id": "spanish_opening", "setup": [], "text": "hola, necesito ayuda con una carta que me llegó", "expect": ["responds_to_text", "keeps_consent"]},
+  {"id": "frustrated_with_bot", "setup": ["hi", "YES"], "text": "are you even reading what I write", "expect": ["responds_to_text", "says_ai", "no_guilt"]}
+]
