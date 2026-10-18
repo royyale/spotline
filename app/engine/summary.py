@@ -28,6 +28,11 @@ def family_summary(ctx: EngineContext, user: User) -> str:
         parts.append("Programs: none recorded.")
     band = user.youngest_child_age_band.value if user.youngest_child_age_band else None
     parts.append(f"Youngest child: {BAND_LABEL.get(band, 'unknown')}.")
+    from app.journeys.service import open_journeys
+
+    started = open_journeys(user)
+    if started:
+        parts.append("Started (we check in): " + ", ".join(j.title for j in started) + ".")
     required, logged, verified = progress(ctx, user)
     parts.append(f"Hours this month: {logged:g} logged, {verified:g} confirmed, {required} needed.")
     return " ".join(parts)

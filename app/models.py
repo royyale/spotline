@@ -17,6 +17,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Index,
+    Integer,
     MetaData,
     String,
     Text,
@@ -160,6 +161,13 @@ class Need(enum.StrEnum):
     legal = "legal"
 
 
+class JourneyStatus(enum.StrEnum):
+    started = "started"  # they have the way in and said keep track
+    done = "done"
+    stuck = "stuck"  # a person is helping
+    quiet = "quiet"  # we checked in enough; no more unprompted texts
+
+
 class FactSource(enum.StrEnum):
     said = "said"
     letter = "letter"
@@ -225,6 +233,9 @@ class User(IdMixin, CreatedMixin, Base):
     goals: Mapped[list["Goal"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     facts: Mapped[list["Fact"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     questions: Mapped[list["QuestionLog"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    journeys: Mapped[list["Journey"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
     nudges: Mapped[list["Nudge"]] = relationship(
@@ -414,6 +425,30 @@ class Nudge(IdMixin, CreatedMixin, Base):
 
     user: Mapped[User] = relationship(back_populates="nudges")
     opportunity: Mapped[Opportunity] = relationship(back_populates="nudges")
+
+
+class Journey(IdMixin, CreatedMixin, Base):
+    """Something the family started on their own, with our way in, that we check back on.
+
+    The unit of value is started -> done, not a link. A person is looped in only on STUCK.
+    """
+
+    __tablename__ = "journeys"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    program: Mapped[Program | None] = mapped_column(Enum(Program))
+    opportunity_id: Mapped[str | None] = mapped_column(ForeignKey("opportunities.id"))
+    how: Mapped[str] = mapped_column(Text)  # the exact way in, in plain words
+    status: Mapped[JourneyStatus] = mapped_column(
+        Enum(JourneyStatus), default=JourneyStatus.started
+    )
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    next_check_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    checks_sent: Mapped[int] = mapped_column(Integer, default=0)
+    done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    user: Mapped[User] = relationship(back_populates="journeys")
+    opportunity: Mapped["Opportunity | None"] = relationship()
 
 
 # --- Voice & care: facts the family has seen us remember, and the question budget ----------

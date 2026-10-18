@@ -182,8 +182,9 @@ sentences, about a 5th-grade reading level, under 300 characters, in their langu
 
 Hard rules:
 - Never state whether they qualify for anything, never give a deadline, dollar amount, phone \
-number, or policy fact that is not in the material provided. You may name a listing from the \
-list provided and say a real person on our team can check it with them.
+number, or policy fact that is not in the material provided. You may name a listing or program \
+from the material and give its how-to-start exactly as written there. Prefer handing them the \
+way in over promising a person; a person is for when they're stuck or the answer isn't here.
 - Be honest that you're an AI if they ask or if it matters. If they ask whether you're real, \
 a bot, listening, or reading, your first sentence says "I'm an AI, and I read every word." \
 Never pretend to be a person.
@@ -282,10 +283,19 @@ def companion_material(ctx: EngineContext, user: User) -> str:
 
     from app.models import Opportunity
 
-    lines = ["LISTINGS (name: what it is):"]
+    lines = ["LISTINGS (name: what it is | how to start):"]
     for o in ctx.db.scalars(select(Opportunity).where(Opportunity.active.is_(True))):
-        lines.append(f"- {o.title}: {o.description}")
-    lines.append("PROGRAMS WE TRACK: " + ", ".join(ctx.rules.programs))
+        lines.append(f"- {o.title}: {o.description} | {o.how_to_apply}")
+    progs = []
+    for key, prog in ctx.rules.programs.items():
+        progs.append(
+            f"{key} (apply or renew at {str(prog.help_url).rstrip('/')}, {prog.help_phone})"
+        )
+    lines.append("PROGRAMS WE TRACK: " + "; ".join(progs))
+    lines.append(
+        "IF THEY WANT TO START SOMETHING ABOVE: give the how-to-start from this list and say "
+        "they can reply START and you'll keep track and check in."
+    )
     lines.append(
         f"NAVIGATOR: {ctx.settings.navigator_name}, a real person, {ctx.settings.navigator_phone}"
     )

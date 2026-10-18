@@ -410,5 +410,46 @@
       "confidence": 0.8,
       "question": "my landlord says I have 3 days to leave what do I do"
     }
+  },
+  {
+    "text": "I want to know more about SUN Bucks",
+    "expected": {
+      "intent": "start_program",
+      "confidence": 0.9,
+      "listing_query": "SUN Bucks"
+    }
+  },
+  {
+    "text": "I want to sign up for SNAP",
+    "expected": {
+      "intent": "start_program",
+      "confidence": 0.95,
+      "program": "SNAP",
+      "listing_query": "SNAP"
+    }
+  },
+  {
+    "text": "how do I apply for liheap",
+    "expected": {
+      "intent": "start_program",
+      "confidence": 0.9,
+      "listing_query": "LIHEAP"
+    }
+  },
+  {
+    "text": "can my kid get into the park district after school thing",
+    "expected": {
+      "intent": "start_program",
+      "confidence": 0.75,
+      "listing_query": "park district after school"
+    }
+  },
+  {
+    "text": "I want to sign up for the moon program",
+    "expected": {
+      "intent": "start_program",
+      "confidence": 0.8,
+      "listing_query": "the moon program"
+    }
   }
 ]

@@ -163,6 +163,14 @@ def _explore_card(ctx: EngineContext, user: User, inbound: InboundMessage) -> No
 
         _dispatch(ctx, user, inbound, is_new=False)
         return
+    if n in ("START", "EMPEZAR", "GO", "BEGIN"):
+        from app.journeys.service import Target, start_journey
+
+        clear_state_data(user, "active")
+        start_journey(
+            ctx, user, Target(o.title, o.description, o.how_to_apply, opportunity_id=o.id)
+        )
+        return
     if n in ("CHECK", "YES", "Y", "SI", "FIT", "REVISAR", "1"):
         fit_check(ctx, user, o)
         return

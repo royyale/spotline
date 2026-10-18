@@ -476,6 +476,7 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     "intent_label_ask_question": {"en": "ask a question", "es": "hacer una pregunta"},
     "intent_label_talk_to_person": {"en": "reach a person", "es": "hablar con una persona"},
     "intent_label_set_goal": {"en": "look for opportunities", "es": "buscar oportunidades"},
+    "intent_label_start_program": {"en": "get started on that", "es": "empezar con eso"},
     "intent_label_explore": {"en": "see what's out there", "es": "ver qué hay"},
     "child_age_updated": {
         "en": "Got it, your youngest is {band}. Here's what that means for your benefits:",
@@ -760,11 +761,12 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     },
     "explore_card_actions": {
         "en": (
-            "Want me to check if this fits you? Reply CHECK. Or SAVE to keep it, MORE for others."
+            "Reply START to begin and I'll check in on how it goes, CHECK to see if it fits you, "
+            "or MORE for others."
         ),
         "es": (
-            "¿Quieres que vea si te queda? Responde REVISAR. O GUARDAR para guardarlo, MAS para "
-            "ver otros."
+            "Responde EMPEZAR para comenzar y te doy seguimiento, REVISAR para ver si te queda, "
+            "o MAS para ver otros."
         ),
     },
     "saved_ok": {
@@ -939,6 +941,105 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     "web_typing": {"en": "Spotline is typing…", "es": "Spotline está escribiendo…"},
     "web_photo_label": {"en": "Send a sample letter", "es": "Enviar una carta de muestra"},
     "web_photo_send": {"en": "Send photo", "es": "Enviar foto"},
+    # --- Journeys: the way in, then check-ins until it's done ---
+    "journey_card": {
+        "en": "{title}\n{what}\nTo start: {how}",
+        "es": "{title}\n{what}\nPara empezar: {how}",
+    },
+    "journey_card_program": {
+        "en": "{title}\nTo start: {how}",
+        "es": "{title}\nPara empezar: {how}",
+    },
+    "journey_program_how": {
+        "en": (
+            "apply online at {url}, or call {phone}. Your local IDHS office can help in person too."
+        ),
+        "es": (
+            "solicita en línea en {url}, o llama al {phone}. Tu oficina local de IDHS también "
+            "puede ayudarte en persona."
+        ),
+    },
+    "journey_offer": {
+        "en": (
+            "Want me to keep track of this one? I'll check in in a few days to see how it went. "
+            "Reply YES, or NO if not now."
+        ),
+        "es": (
+            "¿Quieres que le dé seguimiento? Te escribo en unos días para ver cómo te fue. "
+            "Responde SÍ, o NO si ahora no."
+        ),
+    },
+    "journey_started": {
+        "en": (
+            "Got it, I'm keeping track of {title}. I'll check in on {date}. Reply DONE whenever "
+            "it's in, or STUCK if something gets in the way. 💛"
+        ),
+        "es": (
+            "Listo, le doy seguimiento a {title}. Te escribo el {date}. Responde LISTO cuando "
+            "esté hecho, o ATASCADO si algo se complica. 💛"
+        ),
+    },
+    "journey_already": {
+        "en": "I'm already keeping track of {title}. Reply DONE when it's in, or STUCK for help.",
+        "es": (
+            "Ya le doy seguimiento a {title}. Responde LISTO cuando esté, o ATASCADO si "
+            "necesitas ayuda."
+        ),
+    },
+    "journey_declined": {
+        "en": "No problem. It's here whenever you want it; just say the word.",
+        "es": "No hay problema. Aquí está cuando lo quieras; solo dime.",
+    },
+    "journey_checkin": {
+        "en": (
+            "Checking in: did you get a chance to start {title}? Reply DONE if it's in, STUCK if "
+            "something's in the way, or NOT YET and I'll check back."
+        ),
+        "es": (
+            "Te escribo para saber: ¿pudiste empezar {title}? Responde LISTO si ya está, "
+            "ATASCADO si algo se complica, o TODAVIA NO y vuelvo a preguntar."
+        ),
+    },
+    "journey_done": {
+        "en": "{title}: done. That's a real win. 🎉 I'll stop checking in on it.",
+        "es": "{title}: hecho. Es un gran logro. 🎉 Ya no te preguntaré por esto.",
+    },
+    "journey_stuck": {
+        "en": (
+            "Okay. Here's the way in again: {how}\nAnd I'm bringing in {navigator_name}, a real "
+            "person on our team, to help you get unstuck."
+        ),
+        "es": (
+            "Está bien. Aquí está el camino otra vez: {how}\nY traigo a {navigator_name}, una "
+            "persona real de nuestro equipo, para ayudarte a destrabarlo."
+        ),
+    },
+    "journey_not_yet": {
+        "en": "No rush. I'll check back in a week. Reply DONE whenever it's in.",
+        "es": "Sin prisa. Vuelvo a preguntar en una semana. Responde LISTO cuando esté.",
+    },
+    "journey_none_found": {
+        "en": (
+            "I don't have that one on my list yet, so I'm asking {navigator_name}, a real person "
+            "on our team, to find the way in and text you."
+        ),
+        "es": (
+            "Todavía no tengo eso en mi lista, así que le pido a {navigator_name}, una persona "
+            "real de nuestro equipo, que encuentre el camino y te escriba."
+        ),
+    },
+    "journey_start_what": {
+        "en": "What would you like to start? Tell me the program or the thing you saw.",
+        "es": "¿Qué quieres empezar? Dime el programa o lo que viste.",
+    },
+    "journey_line": {
+        "en": "{title}: started {date}{next}",
+        "es": "{title}: empezaste {date}{next}",
+    },
+    "journey_line_next": {
+        "en": ", I'll check in {next}",
+        "es": ", te escribo el {next}",
+    },
     "web_photo": {"en": "Photo", "es": "Foto"},
     "web_photo_pick": {"en": "Choose a photo", "es": "Elegir una foto"},
     "web_person": {"en": "Get a person", "es": "Hablar con una persona"},

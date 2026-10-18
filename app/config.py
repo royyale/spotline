@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     explore_enabled: bool = True
     spotted_enabled: bool = True
     intros_enabled: bool = True
+    journeys_enabled: bool = True  # "start it": the way in, then check-ins until done
 
     # Background jobs (reminders, document expiry). Off in tests; on for the demo and prod.
     scheduler_enabled: bool = False

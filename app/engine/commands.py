@@ -116,6 +116,9 @@ def dates(ctx: EngineContext, user: User, _: InboundMessage) -> None:
             )
         else:
             lines.append(t("dates_line_unknown", lang, program=label))
+    from app.journeys.service import journey_lines
+
+    lines += journey_lines(ctx, user, lang)
     ctx.send(user, t("dates_list", lang, lines="\n".join(lines)))
 
 
@@ -239,6 +242,12 @@ def renewal_done(ctx: EngineContext, user: User, _: InboundMessage) -> None:
 
     lang = user.language.value
     candidates = [b for b in user.benefits if b.renewal_date] or list(user.benefits)
+    from app.journeys.service import mark_done, open_journeys
+
+    started = open_journeys(user)
+    if started and not [b for b in user.benefits if b.renewal_date]:
+        mark_done(ctx, user, sorted(started, key=lambda j: j.started_at)[-1])
+        return
     if not candidates:
         ctx.send(user, t("dates_none", lang))
         return

@@ -28,6 +28,7 @@ INTENT_LABEL_KEY = {
     "talk_to_person": "intent_label_talk_to_person",
     "set_goal": "intent_label_set_goal",
     "explore": "intent_label_explore",
+    "start_program": "intent_label_start_program",
 }
 
 
@@ -176,6 +177,11 @@ def run_intent(ctx: EngineContext, user: User, r: IntentResult, inbound: Inbound
         return
     if intent == "renewal_done":
         commands.COMMANDS["DONE"](ctx, user, inbound)
+        return
+    if intent == "start_program":
+        from app.journeys.service import start_from_intent
+
+        start_from_intent(ctx, user, r.program, r.listing_query or inbound.body)
         return
     ctx.send(user, t("unknown", lang))
 

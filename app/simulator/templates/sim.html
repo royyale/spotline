@@ -41,7 +41,7 @@
       </form>
     </div>
     <div class="chips">
-      {% for word in ["hi", "YES", "SÍ", "1", "2", "3", "4", "DATES", "HOURS", "PROOF", "DONE", "EXPLORE", "SAVED", "WHAT IS SNAP", "WHAT DO YOU KNOW", "FORGET", "HUMAN", "MENU", "STOP", "START"] %}
+      {% for word in ["hi", "YES", "SÍ", "1", "2", "3", "4", "DATES", "HOURS", "PROOF", "DONE", "EXPLORE", "SAVED", "WHAT IS SNAP", "WHAT DO YOU KNOW", "START", "STUCK", "FORGET", "HUMAN", "MENU", "STOP"] %}
       <button class="chip" hx-post="/sim/send" hx-target="#thread" hx-include="#phone" hx-indicator="#typing" hx-vals='{"body": "{{ word }}"}'>{{ word }}</button>
       {% endfor %}
     </div>

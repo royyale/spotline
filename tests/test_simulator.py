@@ -122,3 +122,21 @@ def test_design_system_assets_serve(sim_client):
     assert sim_client.get("/static/spotline.css").status_code == 200
     assert sim_client.get("/static/fonts/atkinson-next.woff2").status_code == 200
     assert sim_client.get("/static/fonts/fraunces-600.woff2").status_code == 200
+
+
+def test_start_it_checkin_lands_in_the_simulator_thread(sim_client):
+    """DEMO.md 'Start it': the way in, keep track, clock jump, check-in, DONE."""
+    c = sim_client
+    c.post("/sim/refer", data={"phone": "+13125550123", "first_name": "Tasha"})
+    _say(c, "YES")
+    html = _say(c, "I want to know more about SUN Bucks")
+    assert "To start:" in html and "keep track" in html
+    html = _say(c, "YES")
+    assert "keeping track" in html
+    r = c.post("/sim/clock", data={"action": "set", "when": "2026-10-25"})
+    assert r.status_code == 200
+    thread = c.get("/sim/thread", params={"phone": "+13125550123"}).text
+    assert "did you get a chance to start" in thread.lower()
+    html = _say(c, "DONE")
+    assert "real win" in html
+    c.post("/sim/clock", data={"action": "reset"})

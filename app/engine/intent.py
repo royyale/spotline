@@ -32,6 +32,7 @@ Intent = Literal[
     "menu",  # what can you do
     "set_goal",  # looking for work, training, housing, a kids program
     "explore",  # wants to see what's out there for a need (food, bills, legal help...)
+    "start_program",  # wants to sign up for / apply for / get a specific program or listing
     "renewal_done",  # says they finished/renewed/got approved
     "crisis",  # danger, abuse, self-harm, a child at risk, medical emergency (backstop)
     "yes",
@@ -75,6 +76,10 @@ class IntentResult(BaseModel):
         default=None, description="Ages of their kids as stated, e.g. '9 and 15'. Verbatim."
     )
     question: str | None = Field(default=None, description="The question, rephrased in one line.")
+    listing_query: str | None = Field(
+        default=None,
+        description="For start_program: the program or listing in their words, e.g. 'SUN Bucks'.",
+    )
 
 
 SYSTEM_PROMPT = """You are the understanding layer of Spotline, a text-message service that helps \
@@ -92,7 +97,10 @@ Asking whether a job, class, training, housing, or a program for their kids exis
 set_goal (with the goal slot), not ask_question. Questions about benefit rules are ask_question. \
 Asking what help exists for a need (food this week, a light bill, a lawyer, a phone, housing) \
 is explore with the need slot. Saying a renewal went through, got approved, or is done is \
-renewal_done. Any sign of danger, abuse, self-harm, a child at risk, or a medical emergency is \
+renewal_done. Wanting to sign up for, apply for, start, get, or know more about one \
+specific program or listing (SUN Bucks, LIHEAP, SNAP, a camp, a bus pass) is start_program: \
+fill program if it is one of ours, and always fill listing_query with their words for it. \
+Any sign of danger, abuse, self-harm, a child at risk, or a medical emergency is \
 crisis, even if unsure.
 
 Confidence is how sure you are the intent is right. Short or vague texts get low confidence. \

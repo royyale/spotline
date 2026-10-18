@@ -62,6 +62,11 @@ Say: "There's no app and no form. A parent, or her case manager, enters a number
   you" (never "you qualify"; the rules engine checked). `INTRO` -> Bryson confirms with the
   program first (double opt-in); click **Program says yes** in the queue and she gets "said yes
   and is expecting you." Say: "Every listing has a source and a date it was last checked."
+- **Start it:** `I want to know more about SUN Bucks` -> what it is, the exact way in, then
+  "Want me to keep track of this one?" `YES` -> "I'll check in on <date>." Clock: **+7 days** ->
+  the check-in lands. `DONE` -> "That's a real win." Say: "It's not a link. It walks with her
+  until it's done, and a person only steps in if she says STUCK." (`I want to sign up for SNAP`
+  points at abe.illinois.gov and the IDHS line the same way.)
 - `what is liheap` or `WHAT IS SNAP` answer from the listings and the rules file.
 - Clock: jump to a date in February -> "spotted for you this month": free tax filing. Say:
   "Seasonal nudges by rule: tax season, summer meals, heat help in fall, school rights in August."

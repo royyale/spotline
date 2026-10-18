@@ -32,8 +32,11 @@ def make_context(db) -> EngineContext:
 
 
 def reminders_job() -> int:
+    from app.journeys.service import send_due_checkins
+
     with session_factory()() as db:
         n = send_due_reminders(make_context(db))
+        n += send_due_checkins(make_context(db))
     if n:
         log.info("sent %d reminder(s)", n)
     return n

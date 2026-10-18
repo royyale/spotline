@@ -108,6 +108,10 @@ def known_items(ctx: EngineContext, user: User) -> list[tuple[str, str, str]]:
                 BAND_PLAIN[user.youngest_child_age_band.value],
             )
         )
+    from app.journeys.service import open_journeys
+
+    for j in open_journeys(user):
+        items.append((f"journey:{j.id}", "something you started", j.title))
     for g in user.goals:
         if g.closed_at is None:
             items.append(

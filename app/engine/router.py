@@ -10,6 +10,7 @@ from app.engine.parsing import first_word, normalize
 from app.engine.users import clear_state_data, create_user, find_user, set_state
 from app.hours import service as hours_service  # registers HOURS / PROOF
 from app.i18n import t
+from app.journeys import service as _journeys  # noqa: F401  (registers START / STUCK)
 from app.models import User
 from app.opportunities import service as _opps  # noqa: F401  (registers nudge_wait)
 from app.security import normalize_phone

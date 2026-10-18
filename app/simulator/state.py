@@ -107,7 +107,11 @@ def send_text(phone: str, body: str, media_urls: list[str] | None = None) -> Non
 
 def run_reminders() -> int:
     with session_factory()() as db:
+        from app.journeys.service import send_due_checkins
+
+        # Order matters: deadlines, then something they started, then something new.
         n = send_due_reminders(make_ctx(db))
+        n += send_due_checkins(make_ctx(db))
         n += run_nudges(make_ctx(db))
     get_state().collect_outbound(adapter(), get_clock().now())
     return n
