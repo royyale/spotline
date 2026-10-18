@@ -1,10 +1,10 @@
 <div class="now">Now: <b>{{ now.strftime('%a %b %d, %Y %I:%M %p') }}</b> Chicago{% if sent %} · <span class="ok">sent {{ sent }} reminder{{ 's' if sent != 1 }}</span>{% endif %}</div>
 <form class="row" hx-post="/sim/clock" hx-target="#clock">
-  <input type="date" name="when" value="{{ now.strftime('%Y-%m-%d') }}">
-  <button name="action" value="set">Jump to date</button>
-  <button name="action" value="day" class="secondary">+1 day</button>
-  <button name="action" value="week" class="secondary">+7 days</button>
-  <button name="action" value="reset" class="secondary">Real time</button>
+  <input type="date" name="when" aria-label="Date" value="{{ now.strftime('%Y-%m-%d') }}">
+  <button name="action" value="set" class="btn">Jump to date</button>
+  <button name="action" value="day" class="btn btn-quiet">+1 day</button>
+  <button name="action" value="week" class="btn btn-quiet">+7 days</button>
+  <button name="action" value="reset" class="btn btn-quiet">Real time</button>
 </form>
 <div class="muted">Every jump also runs the reminder job. Next reminders queued:</div>
 {% if not upcoming %}<div class="empty">None. Onboard a family with a renewal date.</div>{% endif %}

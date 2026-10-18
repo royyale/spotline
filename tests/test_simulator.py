@@ -109,3 +109,16 @@ def test_thread_markup_has_no_whitespace_padding(sim_client):
 def test_media_route_rejects_outside_paths(sim_client):
     assert sim_client.get("/sim/media", params={"path": "file:///etc/passwd"}).status_code == 404
     assert sim_client.get("/sim/media", params={"path": "http://x"}).status_code == 400
+
+
+def test_navigator_page_is_the_queue_alone(sim_client):
+    r = sim_client.get("/nav")
+    assert r.status_code == 200
+    assert "Queue" in r.text and 'hx-get="/sim/queue"' in r.text
+    assert "chip" not in r.text  # no demo controls on the staff page
+
+
+def test_design_system_assets_serve(sim_client):
+    assert sim_client.get("/static/spotline.css").status_code == 200
+    assert sim_client.get("/static/fonts/atkinson-next.woff2").status_code == 200
+    assert sim_client.get("/static/fonts/fraunces-600.woff2").status_code == 200

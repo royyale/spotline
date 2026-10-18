@@ -51,6 +51,7 @@ def create_app() -> FastAPI:
 
         from fastapi.staticfiles import StaticFiles
 
+        from app.simulator.routes import nav_router
         from app.simulator.routes import router as sim_router
 
         app.mount(
@@ -59,6 +60,7 @@ def create_app() -> FastAPI:
             name="sim-static",
         )
         app.include_router(sim_router)
+        app.include_router(nav_router)
 
         from app.web.routes import router as web_router
 

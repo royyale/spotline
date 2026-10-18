@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Spotline navigator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/spotline.css">
+  <link rel="stylesheet" href="/sim/static/sim.css">
+  <script src="/sim/static/htmx.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="wordmark" href="/nav">Spotline</a>
+  <span class="role">Navigator: {{ settings.navigator_name }}</span>
+  <nav class="links">
+    <a href="/sim">Demo console</a>
+  </nav>
+</header>
+
+<main class="nav-main">
+  <div class="panel">
+    <h2>Queue</h2>
+    <div id="queue" hx-get="/sim/queue" hx-trigger="load, every 15s, refresh from:body"></div>
+  </div>
+</main>
+</body>
+</html>

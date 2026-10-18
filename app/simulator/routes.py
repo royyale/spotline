@@ -18,6 +18,7 @@ from app.security import get_crypto, normalize_phone
 from app.simulator import state as sim
 
 router = APIRouter(prefix="/sim", tags=["simulator"])
+nav_router = APIRouter(tags=["navigator"])  # staff page at /nav; reuses the queue partial
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 templates.env.filters["chicago"] = lambda dt, fmt="%b %d %I:%M %p": to_chicago(dt).strftime(fmt)
 
@@ -291,3 +292,9 @@ def refer(
     sim.get_state().collect_outbound(sim.adapter(), get_clock().now())
     _refresh(response)
     return thread(request, phone_e164)
+
+
+@nav_router.get("/nav", response_class=HTMLResponse)
+def navigator(request: Request):
+    """Quiet staff view: handoffs and families only. Same data as the console's queue card."""
+    return _render(request, "nav.html", settings=get_settings())

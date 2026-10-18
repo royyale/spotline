@@ -2,78 +2,89 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Spotline simulator</title>
+  <title>Spotline demo console</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/spotline.css">
   <link rel="stylesheet" href="/sim/static/sim.css">
   <script src="/sim/static/htmx.min.js"></script>
 </head>
 <body>
 <header class="top">
-  <div class="brand">Spotline <span class="muted">navigator console</span></div>
-  <div class="muted">Families never see this. The family door is <a href="/" target="_blank">the landing page</a>; this is the machinery.</div>
-  <form hx-post="/sim/reset" hx-target="#thread" hx-swap="innerHTML" hx-confirm="Wipe the demo database and start over?">
-    <button class="danger" type="submit">Reset demo</button>
-  </form>
+  <a class="wordmark" href="/sim">Spotline</a>
+  <span class="role">Demo console. Families never see this.</span>
+  <nav class="links">
+    <a href="/" target="_blank">Family page</a>
+    <a href="/nav" target="_blank">Navigator</a>
+    <form hx-post="/sim/reset" hx-target="#thread" hx-swap="innerHTML" hx-confirm="Wipe the demo database and start over?">
+      <button class="btn-link" type="submit">Reset demo</button>
+    </form>
+  </nav>
 </header>
 
 <main class="grid">
 
-  <!-- Parent phone -->
-  <section class="phone">
-    <div class="phone-top">
-      <span class="dot"></span>
+  <!-- The family's phone -->
+  <section class="device" aria-label="Family phone">
+    <div class="device-top">
+      <label for="phone">Phone</label>
       <input id="phone" name="phone" value="{{ parent_phone }}" form="sendform" title="Parent's phone number"
              hx-get="/sim/thread" hx-trigger="change" hx-target="#thread" hx-include="this">
     </div>
-    <div id="thread" class="screen" hx-get="/sim/thread" hx-trigger="load, refresh from:body" hx-include="#phone"></div>
-    <div id="typing" class="typing htmx-indicator">Spotline is typing…</div>
-    <form id="sendform" class="composer" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML"
-          hx-indicator="#typing" hx-disabled-elt="find button"
-          hx-on::before-request="this.querySelector('[name=body]').value=''">
-      <input name="body" placeholder="Text Spotline…" autocomplete="off" autofocus required>
-      <button type="submit">Send</button>
-    </form>
+    <div class="screen">
+      <div id="thread" class="thread" hx-get="/sim/thread" hx-trigger="load, refresh from:body" hx-include="#phone"></div>
+      <div id="typing" class="typing htmx-indicator">Spotline is typing…</div>
+      <form id="sendform" class="composer" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML"
+            hx-indicator="#typing" hx-disabled-elt="find button"
+            hx-on::before-request="this.querySelector('[name=body]').value=''">
+        <input type="text" name="body" placeholder="Text Spotline…" autocomplete="off" autofocus required aria-label="Text Spotline">
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </div>
     <div class="chips">
       {% for word in ["hi", "YES", "SÍ", "1", "2", "3", "4", "DATES", "HOURS", "PROOF", "DONE", "EXPLORE", "SAVED", "WHAT IS SNAP", "WHAT DO YOU KNOW", "FORGET", "HUMAN", "MENU", "STOP", "START"] %}
       <button class="chip" hx-post="/sim/send" hx-target="#thread" hx-include="#phone" hx-indicator="#typing" hx-vals='{"body": "{{ word }}"}'>{{ word }}</button>
       {% endfor %}
     </div>
-    <form class="photo" hx-post="/sim/photo" hx-target="#thread" hx-encoding="multipart/form-data" hx-include="#phone">
+    <form class="photo" hx-post="/sim/photo" hx-target="#thread" hx-encoding="multipart/form-data" hx-include="#phone" hx-indicator="#typing">
       <label>Send a photo of a notice
         <select name="fixture">
-          <option value="">— sample notice —</option>
+          <option value="">sample notice</option>
           {% for f in fixtures %}<option value="{{ f }}">{{ f.replace('_', ' ') }}</option>{% endfor %}
         </select>
       </label>
-      <label class="muted">or upload <input type="file" name="upload" accept="image/*"></label>
-      <button type="submit">Send photo</button>
+      <input type="file" name="upload" accept="image/*" aria-label="Upload a photo">
+      <button type="submit" class="btn btn-quiet">Send photo</button>
     </form>
   </section>
 
-  <!-- Right column -->
+  <!-- Right column: two panels, always the same shape -->
   <section class="column">
-    <div class="card">
-      <h2>Case manager: add family <span class="muted">(Door 1)</span></h2>
-      <form class="row" hx-post="/sim/refer" hx-target="#thread" hx-swap="innerHTML">
-        <input name="first_name" placeholder="First name" value="Tasha" style="width:110px">
-        <input name="phone" placeholder="Phone" value="{{ parent_phone }}" style="width:150px">
-        <input name="referrer" placeholder="Referred by" value="Ms. Johnson" style="width:140px">
-        <button type="submit">Send hello</button>
-      </form>
-      <div class="muted">One opt-in text goes out. Nothing else until the family replies YES. Door 2 is just texting <b>hi</b>.</div>
+    <div class="panel">
+      <h2>Demo controls</h2>
+
+      <div class="sub-panel">
+        <h3>Clock</h3>
+        <div id="clock" hx-get="/sim/clock" hx-trigger="load, refresh from:body"></div>
+      </div>
+
+      <div class="sub-panel">
+        <h3>Case manager adds a family <span class="muted">(Door 1)</span></h3>
+        <form class="row" hx-post="/sim/refer" hx-target="#thread" hx-swap="innerHTML">
+          <input name="first_name" placeholder="First name" value="Tasha" style="width:120px" aria-label="First name">
+          <input name="phone" placeholder="Phone" value="{{ parent_phone }}" style="width:160px" aria-label="Phone">
+          <input name="referrer" placeholder="Referred by" value="Ms. Johnson" style="width:140px" aria-label="Referred by">
+          <button type="submit" class="btn">Send hello</button>
+        </form>
+        <div class="muted">One opt-in text goes out. Nothing else until the family replies YES. Door 2 is the family texting <b>hi</b>.</div>
+      </div>
+
+      <div class="sub-panel">
+        <h3>Volunteer site phone</h3>
+        <div id="site" hx-get="/sim/site" hx-trigger="load, refresh from:body"></div>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>Clock <span class="muted">(time travel for reminders)</span></h2>
-      <div id="clock" hx-get="/sim/clock" hx-trigger="load, refresh from:body"></div>
-    </div>
-
-    <div class="card">
-      <h2>Volunteer site phone</h2>
-      <div id="site" hx-get="/sim/site" hx-trigger="load, refresh from:body"></div>
-    </div>
-
-    <div class="card">
+    <div class="panel">
       <h2>Navigator queue <span class="muted">({{ settings.navigator_name }})</span></h2>
       <div id="queue" hx-get="/sim/queue" hx-trigger="load, refresh from:body"></div>
     </div>

@@ -5,7 +5,7 @@
 <div class="bubble {{ 'in' if e.direction == 'in' else 'out' }}">
 {%- if e.media -%}
 {%- if e.media.endswith('.pdf') -%}
-<a class="media" href="/sim/media?path={{ e.media | urlencode }}" target="_blank">📄 hours record (PDF)</a>
+<a class="media" href="/sim/media?path={{ e.media | urlencode }}" target="_blank">Hours record (PDF)</a>
 {%- else -%}
 <a href="/sim/media?path={{ e.media | urlencode }}" target="_blank"><img class="media" src="/sim/media?path={{ e.media | urlencode }}" alt="photo"></a>
 {%- endif -%}

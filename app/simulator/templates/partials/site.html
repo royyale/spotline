@@ -6,8 +6,8 @@
   <div class="bubble small {{ 'in' if e.direction == 'in' else 'out' }}"><div class="text">{{ e.body }}</div></div>
   {% endfor %}
   <div class="row">
-    <button hx-post="/sim/send" hx-target="#site" hx-vals='{"phone": "{{ t.phone }}", "body": "YES"}'>Reply YES</button>
-    <button class="secondary" hx-post="/sim/send" hx-target="#site" hx-vals='{"phone": "{{ t.phone }}", "body": "NO"}'>Reply NO</button>
+    <button class="btn" hx-post="/sim/send" hx-target="#site" hx-vals='{"phone": "{{ t.phone }}", "body": "YES"}'>Reply YES</button>
+    <button class="btn btn-quiet" hx-post="/sim/send" hx-target="#site" hx-vals='{"phone": "{{ t.phone }}", "body": "NO"}'>Reply NO</button>
   </div>
 </div>
 {% endfor %}
