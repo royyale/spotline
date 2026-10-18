@@ -4,35 +4,57 @@
   <meta charset="utf-8">
   <title>Spotline</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6EF">
+  <link rel="stylesheet" href="/static/spotline.css">
   <link rel="stylesheet" href="/static/public.css">
   <script src="/sim/static/htmx.min.js"></script>
 </head>
 <body class="companion">
+{# The three things a family can always reach: a person, what we know, stop. Nothing else up here. #}
 <header class="bar">
   <a class="wordmark" href="/{{ '?lang=es' if lang == 'es' else '' }}">Spotline</a>
-  <span class="hint">{{ c.try_hint }}</span>
-  <form method="post" action="/leave"><button class="link small" type="submit">{{ c.leave }}</button></form>
+  <span class="spacer"></span>
+  <input type="hidden" id="phone" name="phone" value="{{ phone }}">
+  <button type="button" class="btn btn-quiet" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML"
+          hx-include="#phone" hx-indicator="#typing" hx-vals='{"body": "{{ 'PERSONA' if lang == 'es' else 'HUMAN' }}"}'>{{ c.person }}</button>
+  <details class="more">
+    <summary class="btn btn-quiet">{{ c.more }}</summary>
+    <div class="menu">
+      <button type="button" class="btn-link" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML" hx-include="#phone"
+              hx-indicator="#typing" hx-vals='{"body": "{{ 'QUE SABES DE MI' if lang == 'es' else 'WHAT DO YOU KNOW' }}"}'
+              hx-on::after-request="this.closest('details').open=false">{{ c.know }}</button>
+      <button type="button" class="btn-link" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML" hx-include="#phone"
+              hx-indicator="#typing" hx-vals='{"body": "STOP"}'
+              hx-on::after-request="this.closest('details').open=false">{{ c.stop }}</button>
+      <form method="post" action="/leave"><button class="btn-link" type="submit">{{ c.leave }}</button></form>
+    </div>
+  </details>
 </header>
+<p class="hint">{{ c.try_hint }}</p>
 
 <main class="phone-wrap">
   <div class="phone">
-    <input type="hidden" id="phone" name="phone" value="{{ phone }}">
-    <div id="thread" class="screen" hx-get="/sim/thread" hx-trigger="load, refresh from:body" hx-include="#phone"></div>
+    <div id="thread" class="thread" hx-get="/sim/thread" hx-trigger="load, refresh from:body" hx-include="#phone"></div>
     <div id="typing" class="typing htmx-indicator">{{ c.typing }}</div>
     <form class="composer" hx-post="/sim/send" hx-target="#thread" hx-swap="innerHTML" hx-include="#phone"
           hx-indicator="#typing" hx-disabled-elt="find button"
           hx-on::before-request="this.querySelector('[name=body]').value=''">
-      <input name="body" placeholder="{{ c.compose }}" autocomplete="off" autofocus required>
-      <button type="submit">{{ c.send }}</button>
+      <label class="visually-hidden" for="body">{{ c.compose }}</label>
+      <input id="body" type="text" name="body" placeholder="{{ c.compose }}" autocomplete="off" autofocus required>
+      <button type="submit" class="btn">{{ c.send }}</button>
     </form>
-    <form class="photo" hx-post="/sim/photo" hx-target="#thread" hx-encoding="multipart/form-data" hx-include="#phone">
-      <select name="fixture" aria-label="{{ c.photo_label }}">
-        <option value="">{{ c.photo_label }}</option>
-        {% for f in fixtures %}<option value="{{ f }}">{{ f.replace('_', ' ') }}</option>{% endfor %}
-      </select>
-      <input type="file" name="upload" accept="image/*">
-      <button type="submit" class="secondary-btn">{{ c.photo_send }}</button>
-    </form>
+    <details class="sheet">
+      <summary class="btn btn-quiet">{{ c.photo }}</summary>
+      <form class="sheet-body" hx-post="/sim/photo" hx-target="#thread" hx-encoding="multipart/form-data" hx-include="#phone"
+            hx-indicator="#typing" hx-on::after-request="this.closest('details').open=false">
+        <select name="fixture" aria-label="{{ c.photo_label }}">
+          <option value="">{{ c.photo_label }}</option>
+          {% for f in fixtures %}<option value="{{ f }}">{{ f.replace('_', ' ') }}</option>{% endfor %}
+        </select>
+        <label class="file">{{ c.photo_pick }} <input type="file" name="upload" accept="image/*"></label>
+        <button type="submit" class="btn">{{ c.photo_send }}</button>
+      </form>
+    </details>
   </div>
 </main>
 </body>

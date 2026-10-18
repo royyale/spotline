@@ -116,3 +116,17 @@ def test_landing_shows_the_number_and_qr_when_configured(monkeypatch, tmp_path):
 
 def test_qr_404_without_a_number(web):
     assert web.get("/qr.png").status_code == 404
+
+
+def test_companion_keeps_person_know_and_stop_in_reach(web):
+    """From the chat, a family can reach a person, see what we know, and stop, without typing."""
+    web.post("/start", data={"lang": "en"}, follow_redirects=False)
+    page = html.unescape(web.get("/try").text)
+    assert "Get a person" in page and '"body": "HUMAN"' in page
+    assert "What do you know about me?" in page and '"body": "WHAT DO YOU KNOW"' in page
+    assert "Stop texts" in page and '"body": "STOP"' in page
+
+    web.post("/start", data={"lang": "es"}, follow_redirects=False)
+    page = html.unescape(web.get("/try?lang=es").text)
+    assert "Hablar con una persona" in page and '"body": "PERSONA"' in page
+    assert '"body": "QUE SABES DE MI"' in page

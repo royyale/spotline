@@ -935,6 +935,12 @@ COPY: dict[str, dict[str, str | list[str]]] = {
     "web_typing": {"en": "Spotline is typing…", "es": "Spotline está escribiendo…"},
     "web_photo_label": {"en": "Send a sample letter", "es": "Enviar una carta de muestra"},
     "web_photo_send": {"en": "Send photo", "es": "Enviar foto"},
+    "web_photo": {"en": "Photo", "es": "Foto"},
+    "web_photo_pick": {"en": "Choose a photo", "es": "Elegir una foto"},
+    "web_person": {"en": "Get a person", "es": "Hablar con una persona"},
+    "web_more": {"en": "More", "es": "Más"},
+    "web_know": {"en": "What do you know about me?", "es": "¿Qué sabes de mí?"},
+    "web_stop": {"en": "Stop texts", "es": "Parar los textos"},
 }
 
 

@@ -5,11 +5,14 @@
   <title>Spotline</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ c.sub }}">
+  <meta name="theme-color" content="#FAF6EF">
+  <link rel="stylesheet" href="/static/spotline.css">
   <link rel="stylesheet" href="/static/public.css">
 </head>
 <body class="landing">
 <header class="bar">
   <a class="wordmark" href="/{{ '?lang=es' if lang == 'es' else '' }}">Spotline</a>
+  <span class="spacer"></span>
   <a class="lang" href="/{{ '' if lang == 'es' else '?lang=es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a>
 </header>
 
@@ -20,7 +23,7 @@
 
   {% if number %}
   <div class="textline">
-    <a class="bignum" href="{{ sms_href }}">{{ c.text_hi }} {{ number }}</a>
+    <a class="btn bignum" href="{{ sms_href }}">{{ c.text_hi }} {{ number }}</a>
     <img class="qr" src="/qr.png?lang={{ lang }}" alt="QR: text Spotline" width="160" height="160">
   </div>
   <p class="consent">{{ c.text_consent }}</p>
@@ -30,22 +33,22 @@
     <input type="hidden" name="lang" value="{{ lang }}">
     <label class="visually-hidden" for="phone">{{ c.phone_label }}</label>
     <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{{ c.phone_label }}" {% if error %}aria-invalid="true" autofocus{% endif %}>
-    <button type="submit">{{ c.cta }}</button>
+    <button type="submit" class="btn">{{ c.cta }}</button>
   </form>
   {% if error == 'phone' %}<p class="error">{{ c.phone_error }}</p>{% endif %}
   <p class="consent">{{ c.consent }}</p>
 
   <form method="post" action="/start" class="secondary">
     <input type="hidden" name="lang" value="{{ lang }}">
-    <button type="submit" class="link">{{ c.try_link }}</button>
+    <button type="submit" class="btn-link">{{ c.try_link }}</button>
   </form>
   {% if number %}</details>{% endif %}
 </main>
 
-<section class="three">
-  <div><h3>{{ c.f1_title }}</h3><p>{{ c.f1 }}</p></div>
-  <div><h3>{{ c.f2_title }}</h3><p>{{ c.f2 }}</p></div>
-  <div><h3>{{ c.f3_title }}</h3><p>{{ c.f3 }}</p></div>
+<section class="facts">
+  <div><h2>{{ c.f1_title }}</h2><p>{{ c.f1 }}</p></div>
+  <div><h2>{{ c.f2_title }}</h2><p>{{ c.f2 }}</p></div>
+  <div><h2>{{ c.f3_title }}</h2><p>{{ c.f3 }}</p></div>
 </section>
 
 <footer class="foot">
