@@ -6,9 +6,15 @@ primary_region = "ord"
 
 [env]
   APP_ENV = "prod"
-  SMS_ADAPTER = "twilio"
+  # Demo deployment (Oct 19): Twilio is not live, the browser chat at /try is the demo.
+  SMS_ADAPTER = "fake"
   SCHEDULER_ENABLED = "true"
-  SIMULATOR_ENABLED = "false"
+  # The web router (/ and /try) and the chat's /sim/send, /sim/thread, /sim/photo endpoints are
+  # mounted with the simulator. The console (/sim), reset, clock, queue and /nav are behind
+  # STAFF_PASSWORD (a secret). Flip to "false" and SMS_ADAPTER to "twilio" when the number is live.
+  SIMULATOR_ENABLED = "true"
+  # SQLite on the Fly volume until the pilot moves to Postgres (decision Oct 19).
+  DATABASE_URL = "sqlite:////data/spotline.db"
   DOCUMENTS_DIR = "/data/documents"
 
 [http_service]

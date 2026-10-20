@@ -1,0 +1,22 @@
+# Never bake secrets or local state into the image. Secrets come from `fly secrets`.
+.env
+.env.*
+*.db
+*.db-journal
+data/
+live.log
+
+# Local tooling and caches
+.git/
+.venv/
+.claude/
+.taste-skill/
+.playwright-cli/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+dist/
+
+# Design renders and references (the app reads tests/fixtures/notices at runtime; keep tests/)
+docs/design/

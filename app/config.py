@@ -29,8 +29,10 @@ class Settings(BaseSettings):
     navigator_name: str = "Bryson"
     navigator_phone: str = "312-555-0100"
 
-    # Web SMS simulator (demo). Never enable in prod with real data.
+    # Web SMS simulator (demo). The web router (/ and /try) is mounted with it. In a public
+    # deployment set STAFF_PASSWORD so the console, reset, clock, queue and /nav need a password.
     simulator_enabled: bool = True
+    staff_password: str | None = None
 
     # Feature flags (CLAUDE.md: every new feature behind a flag or with a fixture fallback)
     voice_enabled: bool = True  # Claude rewrites each turn's messages in the companion voice

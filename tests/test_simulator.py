@@ -140,3 +140,38 @@ def test_start_it_checkin_lands_in_the_simulator_thread(sim_client):
     html = _say(c, "DONE")
     assert "real win" in html
     c.post("/sim/clock", data={"action": "reset"})
+
+
+def test_staff_password_gates_console_and_nav_but_not_the_chat(monkeypatch, tmp_path):
+    """In a public deployment STAFF_PASSWORD protects the console, reset and /nav. The chat's own
+    endpoints stay open because /try depends on them."""
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("DOCUMENTS_DIR", str(tmp_path / "docs"))
+    monkeypatch.setenv("SIMULATOR_ENABLED", "true")
+    monkeypatch.setenv("STAFF_PASSWORD", "open-sesame")
+    from app.config import get_settings
+    from app.db import reset_engine
+    from app.sms import get_sms_adapter
+
+    get_settings.cache_clear()
+    get_sms_adapter.cache_clear()
+    reset_engine()
+    from app.main import create_app
+
+    client = TestClient(create_app())
+    try:
+        for path in ("/sim", "/nav", "/sim/queue", "/sim/stats"):
+            assert client.get(path).status_code == 401, path
+        assert client.post("/sim/reset").status_code == 401
+        assert client.post("/sim/reset", auth=("staff", "wrong")).status_code == 401
+        assert client.post("/sim/reset", auth=("staff", "open-sesame")).status_code == 200
+        assert client.get("/nav", auth=("anyone", "open-sesame")).status_code == 200
+        # The family's door and chat are open.
+        assert client.get("/").status_code == 200
+        r = client.post("/sim/send", data={"phone": "+13125550177", "body": "hi"})
+        assert r.status_code == 200
+        assert client.get("/sim/thread", params={"phone": "+13125550177"}).status_code == 200
+    finally:
+        get_settings.cache_clear()
+        get_sms_adapter.cache_clear()
+        reset_engine()

@@ -16,6 +16,7 @@ from app.decoder.client import FIXTURES_DIR
 from app.models import Benefit, Handoff, HandoffStatus, HoursEntry, Opportunity, Reminder, User
 from app.security import get_crypto, normalize_phone
 from app.simulator import state as sim
+from app.simulator.auth import STAFF
 
 router = APIRouter(prefix="/sim", tags=["simulator"])
 nav_router = APIRouter(tags=["navigator"])  # staff page at /nav; reuses the queue partial
@@ -31,7 +32,7 @@ def _render(request: Request, name: str, **ctx) -> HTMLResponse:
     return templates.TemplateResponse(request, name, ctx)
 
 
-@router.get("", response_class=HTMLResponse)
+@router.get("", response_class=HTMLResponse, dependencies=STAFF)
 def page(request: Request):
     return _render(
         request,
@@ -82,7 +83,7 @@ async def photo(
 # --- Site phone --------------------------------------------------------------------
 
 
-@router.get("/site", response_class=HTMLResponse)
+@router.get("/site", response_class=HTMLResponse, dependencies=STAFF)
 def site_panel(request: Request, db: Session = Depends(get_session)):
     phones = sim.site_phones(db)
     transcript = sim.get_state().transcript
@@ -97,7 +98,7 @@ def site_panel(request: Request, db: Session = Depends(get_session)):
 # --- Navigator queue -----------------------------------------------------------------
 
 
-@router.get("/queue", response_class=HTMLResponse)
+@router.get("/queue", response_class=HTMLResponse, dependencies=STAFF)
 def queue(request: Request, db: Session = Depends(get_session)):
     handoffs = list(
         db.scalars(
@@ -140,7 +141,7 @@ def queue(request: Request, db: Session = Depends(get_session)):
     )
 
 
-@router.post("/queue/{handoff_id}/reply", response_class=HTMLResponse)
+@router.post("/queue/{handoff_id}/reply", response_class=HTMLResponse, dependencies=STAFF)
 def queue_reply(
     request: Request,
     response: Response,
@@ -160,7 +161,7 @@ def queue_reply(
     return queue(request, db)
 
 
-@router.post("/queue/{handoff_id}/{action}", response_class=HTMLResponse)
+@router.post("/queue/{handoff_id}/{action}", response_class=HTMLResponse, dependencies=STAFF)
 def queue_action(
     request: Request,
     response: Response,
@@ -189,7 +190,7 @@ def queue_action(
 # --- Clock -------------------------------------------------------------------------------
 
 
-@router.get("/clock", response_class=HTMLResponse)
+@router.get("/clock", response_class=HTMLResponse, dependencies=STAFF)
 def clock_panel(request: Request, db: Session = Depends(get_session), sent: int | None = None):
     now = get_clock().now().astimezone(CHICAGO)
     upcoming = list(
@@ -209,7 +210,7 @@ def clock_panel(request: Request, db: Session = Depends(get_session), sent: int 
     return _render(request, "partials/clock.html", now=now, upcoming=rows, sent=sent)
 
 
-@router.post("/clock", response_class=HTMLResponse)
+@router.post("/clock", response_class=HTMLResponse, dependencies=STAFF)
 def clock_action(
     request: Request,
     response: Response,
@@ -234,7 +235,7 @@ def clock_action(
 # --- Reset and media -------------------------------------------------------------------
 
 
-@router.post("/reset", response_class=HTMLResponse)
+@router.post("/reset", response_class=HTMLResponse, dependencies=STAFF)
 def reset(request: Request, response: Response):
     sim.reset()
     _refresh(response)
@@ -257,7 +258,7 @@ def media(path: str):
     return FileResponse(p)
 
 
-@router.get("/stats")
+@router.get("/stats", dependencies=STAFF)
 def stats(db: Session = Depends(get_session)):
     """Tiny JSON for the poster: what the demo DB holds right now."""
     return {
@@ -272,7 +273,7 @@ def stats(db: Session = Depends(get_session)):
 # --- Door 1: case manager adds a family ---------------------------------------------------
 
 
-@router.post("/refer", response_class=HTMLResponse)
+@router.post("/refer", response_class=HTMLResponse, dependencies=STAFF)
 def refer(
     request: Request,
     response: Response,
@@ -294,7 +295,7 @@ def refer(
     return thread(request, phone_e164)
 
 
-@nav_router.get("/nav", response_class=HTMLResponse)
+@nav_router.get("/nav", response_class=HTMLResponse, dependencies=STAFF)
 def navigator(request: Request):
     """Quiet staff view: handoffs and families only. Same data as the console's queue card."""
     return _render(request, "nav.html", settings=get_settings())
