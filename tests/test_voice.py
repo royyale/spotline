@@ -28,7 +28,12 @@ BANNED = [
     "homeless",
     "unhoused",
 ]
-WHITELIST = ["manage my case", "case manager", "caseworker"]
+WHITELIST = [
+    "manage my case",
+    "case manager",
+    "caseworker",
+    "chicago coalition to end homelessness",
+]
 # "case" and "application" are checked as whole words after whitelisting.
 BANNED_WORDS = ["case", "application"]
 

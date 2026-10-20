@@ -33,12 +33,36 @@ def web(monkeypatch, tmp_path):
 def test_landing_is_one_screen_in_both_languages(web):
     r = web.get("/")
     assert r.status_code == 200
-    assert "A text line that moves with your family." in r.text
+    assert "Benefits assume a mailbox." in r.text
     assert 'name="phone"' in r.text and ">Start<" in r.text
     assert "Texting starts when Spotline launches" in r.text  # no promise we can't keep yet
     assert "STOP" in r.text  # consent line
     es = web.get("/?lang=es").text
-    assert "se mueve con tu familia" in es and ">Empezar<" in es
+    assert "Los beneficios suponen un buzón." in es and ">Empezar<" in es
+
+
+def test_landing_shows_the_five_sample_letters_with_real_replies(web):
+    """The hero's live thing: each sample notice and, word for word, what the engine texts
+    back, from the fixture results (no network). Termination and blurry letters hand off."""
+    page = html.unescape(web.get("/").text)
+    for name in (
+        "snap_renewal",
+        "medicaid_renewal",
+        "snap_request_for_info",
+        "snap_termination",
+        "blurry_partial",
+    ):
+        assert f'id="pick-{name}"' in page and f"/static/img/{name}.png" in page
+    assert "This is a SNAP (food benefits) renewal notice." in page
+    assert "Deadline: 11/15/2026." in page
+    assert "This is not legal advice." in page
+    assert page.count("I'm an AI, so for this one I'm bringing in Bryson") == 2
+    # The archival pictures are credited and the numbers carry their source.
+    assert "Art Institute of Chicago, CC0" in page
+    assert "Chicago Coalition to End Homelessness" in page
+    es = html.unescape(web.get("/?lang=es").text)
+    assert "Esta es una carta de renovación de SNAP (beneficios de comida)." in es
+    assert "Fecha límite: 15/11/2026." in es
 
 
 def test_number_with_consent_opens_companion_and_spotline_texts_first(web):

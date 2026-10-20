@@ -916,6 +916,258 @@ COPY: dict[str, dict[str, str | list[str]]] = {
             "para borrar todo, cuando quieras."
         ),
     },
+    # Landing page (Oct 19 redesign: the letter and the text). Every string here is seen by judges,
+    # partners and parents; keep VOICE.md words and the two-line headline budget (about 32 chars).
+    "web_headline2": {"en": "Benefits assume a mailbox.", "es": "Los beneficios suponen un buzón."},
+    "web_sub2": {
+        "en": (
+            "Spotline turns the one thing a family keeps, a phone number, into theirs. Free, in "
+            "Chicago, in English or Spanish."
+        ),
+        "es": (
+            "Spotline convierte lo único que una familia conserva, su número de teléfono, en su "
+            "buzón. Gratis, en Chicago, en español o inglés."
+        ),
+    },
+    "web_pick_letter": {"en": "Pick a letter", "es": "Elige una carta"},
+    "web_pick_hint": {
+        "en": "Five sample letters. Spotline's reply is word for word what it texts back.",
+        "es": "Cinco cartas de muestra. La respuesta es palabra por palabra lo que Spotline envía.",
+    },
+    "web_letter_snap_renewal": {"en": "SNAP renewal", "es": "Renovación de SNAP"},
+    "web_letter_medicaid_renewal": {"en": "Medicaid renewal", "es": "Renovación de Medicaid"},
+    "web_letter_snap_request_for_info": {
+        "en": "Request for documents",
+        "es": "Solicitud de documentos",
+    },
+    "web_letter_snap_termination": {"en": "Benefits ending", "es": "Beneficios que terminan"},
+    "web_letter_blurry_partial": {"en": "A blurry photo", "es": "Una foto borrosa"},
+    "landing_letter_alt": {
+        "en": "A sample {label} letter from Illinois, the kind a family photographs",
+        "es": "Una carta de muestra de Illinois, {label}, como las que una familia fotografía",
+    },
+    "web_thread_you": {"en": "You", "es": "Tú"},
+    "web_thread_photo": {"en": "Photo of the letter", "es": "Foto de la carta"},
+    "web_thread_time": {"en": "Just now", "es": "Ahora"},
+    # Section: the address changes
+    "web_p_title": {
+        "en": "The address changes. The number doesn't.",
+        "es": "La dirección cambia. El número no.",
+    },
+    "web_p_body": {
+        "en": (
+            "Every benefits program in America still assumes you have a mailbox. Renewals and "
+            "requests for documents go to an address the family has already left. Miss one, and "
+            "benefits stop, even for a family that still qualifies."
+        ),
+        "es": (
+            "Cada programa de beneficios en Estados Unidos todavía supone que tienes un buzón. Las "
+            "renovaciones y solicitudes de documentos llegan a una dirección que la familia ya "
+            "dejó. Si se pierde una, los beneficios paran, aunque la familia todavía califique."
+        ),
+    },
+    "web_stat1_n": {"en": "22,000", "es": "22,000"},
+    "web_stat1": {
+        "en": (
+            "Chicago Public Schools students lived without a stable home in the 2024–25 school "
+            "year."
+        ),
+        "es": (
+            "estudiantes de las Escuelas Públicas de Chicago vivieron sin un hogar estable en el "
+            "año escolar 2024–25."
+        ),
+    },
+    "web_stat1_src": {
+        "en": "Chicago Coalition to End Homelessness, 2026",
+        "es": "Chicago Coalition to End Homelessness, 2026",
+    },
+    "web_stat2_n": {"en": "16%", "es": "16%"},
+    "web_stat2": {
+        "en": "fewer people in Illinois on SNAP than a year earlier, after the new federal rules.",
+        "es": (
+            "menos personas en Illinois con SNAP que un año antes, tras las nuevas reglas "
+            "federales."
+        ),
+    },
+    "web_stat2_src": {
+        "en": "Illinois Department of Human Services, June 2026",
+        "es": "Departamento de Servicios Humanos de Illinois, junio de 2026",
+    },
+    "web_map_alt": {
+        "en": "Daniel Burnham's 1909 map of Chicago, the city's grid growing outward from the lake",
+        "es": (
+            "El mapa de Chicago de Daniel Burnham de 1909, la cuadrícula de la ciudad creciendo "
+            "desde el lago"
+        ),
+    },
+    # Section: the first week, printed as a slip
+    "web_w_title": {"en": "The first week", "es": "La primera semana"},
+    "web_w_body": {
+        "en": (
+            "No form and no sign-up. Help first, one question at a time, always with a why and "
+            "a skip. This is the whole first week, as it happens in texts."
+        ),
+        "es": (
+            "Sin formulario y sin registro. Primero la ayuda, una pregunta a la vez, siempre con "
+            "un porqué y la opción de saltarla. Esta es toda la primera semana, en textos."
+        ),
+    },
+    "web_w_g1": {"en": "Day one", "es": "Día uno"},
+    "web_w_r1": {
+        "en": "Spotline texts hello and asks what would help most",
+        "es": "Spotline saluda y pregunta qué ayudaría más",
+    },
+    "web_w_r1v": {"en": "1 text", "es": "1 texto"},
+    "web_w_r2": {
+        "en": "You answer: SNAP, it renews 11/15",
+        "es": "Respondes: SNAP, se renueva el 15/11",
+    },
+    "web_w_r2v": {"en": "1 text", "es": "1 texto"},
+    "web_w_r3": {
+        "en": "Reminders set for 30, 14, 7 and 2 days before",
+        "es": "Recordatorios para 30, 14, 7 y 2 días antes",
+    },
+    "web_w_r3v": {"en": "under a minute", "es": "menos de un minuto"},
+    "web_w_g2": {"en": "Any day", "es": "Cualquier día"},
+    "web_w_r4": {
+        "en": "A photo of any letter from the state",
+        "es": "Una foto de cualquier carta del estado",
+    },
+    "web_w_r4v": {"en": "1 photo", "es": "1 foto"},
+    "web_w_r5": {
+        "en": "What it means, the deadline and the number to call",
+        "es": "Qué significa, la fecha límite y el número al que llamar",
+    },
+    "web_w_r5v": {"en": "seconds", "es": "segundos"},
+    "web_w_g3": {"en": "When it's unclear", "es": "Cuando no está claro"},
+    "web_w_r6": {
+        "en": "Bryson, a real person on our team, texts you",
+        "es": "Bryson, una persona real de nuestro equipo, te escribe",
+    },
+    "web_w_r6v": {"en": "same day", "es": "el mismo día"},
+    "web_w_total": {
+        "en": "What you hold at the end: your SNAP, renewed.",
+        "es": "Lo que tienes al final: tu SNAP, renovado.",
+    },
+    # Section: who it's for (split, tabs)
+    "web_f_title": {
+        "en": "For shelters, schools and health plans",
+        "es": "Para refugios, escuelas y planes de salud",
+    },
+    "web_f_tab1": {"en": "Shelters", "es": "Refugios"},
+    "web_f_tab2": {"en": "Schools", "es": "Escuelas"},
+    "web_f_tab3": {"en": "Health plans", "es": "Planes de salud"},
+    "web_f_h1": {"en": "Add a family in one text", "es": "Agrega a una familia en un texto"},
+    "web_f_b1": {
+        "en": (
+            "A case manager enters a first name and a number. Spotline says hello, and the family "
+            "decides. Nothing else happens until they reply YES."
+        ),
+        "es": (
+            "Un trabajador social escribe un nombre y un número. Spotline saluda, y la familia "
+            "decide. No pasa nada más hasta que responden SÍ."
+        ),
+    },
+    "web_f_h2": {"en": "The student who moved again", "es": "El estudiante que se mudó otra vez"},
+    "web_f_b2": {
+        "en": (
+            "When a family moves, the number moves with them. Spotline keeps the dates and the "
+            "letters, so the school keeps the child."
+        ),
+        "es": (
+            "Cuando una familia se muda, el número se muda con ella. Spotline guarda las fechas y "
+            "las cartas, y la escuela conserva al niño."
+        ),
+    },
+    "web_f_h3": {"en": "Families never pay", "es": "Las familias nunca pagan"},
+    "web_f_b3": {
+        "en": (
+            "Health plans and hospitals do, because every family that loses Medicaid over "
+            "paperwork costs them money."
+        ),
+        "es": (
+            "Pagan los planes de salud y los hospitales, porque cada familia que pierde Medicaid "
+            "por papeleo les cuesta dinero."
+        ),
+    },
+    "web_f_act1": {"en": "Text me", "es": "Escríbeme"},
+    "web_f_act2": {"en": "See the demo", "es": "Ver la demo"},
+    "web_rookery_alt": {
+        "en": (
+            "Burnham and Root's 1886 elevation drawing of the Rookery Building on LaSalle Street, "
+            "in clay and cream"
+        ),
+        "es": (
+            "Dibujo de 1886 de Burnham y Root de la fachada del edificio Rookery en LaSalle "
+            "Street, en arcilla y crema"
+        ),
+    },
+    # Section: the card of what we never ask
+    "web_n_title": {"en": "What Spotline never asks", "es": "Lo que Spotline nunca pide"},
+    "web_n_items": {
+        "en": (
+            "No Social Security number|No immigration status|No address|No proof of anything|"
+            "WHAT DO YOU KNOW shows everything it remembers|DELETE erases it all"
+        ),
+        "es": (
+            "Sin número de Seguro Social|Sin estatus migratorio|Sin dirección|Sin pruebas de nada|"
+            "QUÉ SABES DE MÍ muestra todo lo que recuerda|BORRAR lo elimina todo"
+        ),
+    },
+    "web_n_foot": {
+        "en": "It's an AI helper, and it says so in its first text.",
+        "es": "Es una IA, y lo dice en su primer texto.",
+    },
+    "web_mailbox_alt": {
+        "en": "The embossed door of a U.S. mailbox",
+        "es": "La puerta grabada de un buzón de correo de EE. UU.",
+    },
+    # Section: the reply card
+    "web_c_lead": {
+        "en": (
+            "There's no app and no form. A parent, or a case manager, enters a number. That's the "
+            "door."
+        ),
+        "es": (
+            "No hay app ni formulario. Un padre o madre, o un trabajador social, escribe un "
+            "número. Esa es la puerta."
+        ),
+    },
+    "web_c_title": {"en": "Start with one letter.", "es": "Empieza con una carta."},
+    "web_c_body": {"en": "Or a date. Or just hello.", "es": "O una fecha. O solo un hola."},
+    "web_consent_short": {
+        "en": (
+            "By tapping Start you agree Spotline may text you at launch, a few texts a week at "
+            "most. Text STOP anytime."
+        ),
+        "es": (
+            "Al tocar Empezar aceptas que Spotline te escriba al lanzar, unos pocos textos por "
+            "semana. Escribe STOP cuando quieras."
+        ),
+    },
+    # Footer: the back of the card
+    "web_sign": {"en": "Spotline, Chicago", "es": "Spotline, Chicago"},
+    "web_link_try": {"en": "Try it in the browser", "es": "Pruébalo en el navegador"},
+    "web_link_staff": {"en": "For shelter staff", "es": "Para el personal del refugio"},
+    "web_link_lang": {"en": "En español", "es": "In English"},
+    "web_stamp_alt": {
+        "en": "A Chicago street in July 1941",
+        "es": "Una calle de Chicago en julio de 1941",
+    },
+    "web_credits": {
+        "en": (
+            "Pictures: Plan of Chicago, Burnham, 1909; Rookery Building, Burnham and Root, 1886; "
+            "State and Washington Streets, Varin, 1928, Art Institute of Chicago, CC0. U.S. Mail "
+            "Box, Khrystinasnell, CC0. Chicago street, 1941, polkbritton, public domain. Sample "
+            "letters are not real."
+        ),
+        "es": (
+            "Imágenes: Plan of Chicago, Burnham, 1909; Rookery Building, Burnham y Root, 1886; "
+            "State and Washington Streets, Varin, 1928, Art Institute of Chicago, CC0. U.S. Mail "
+            "Box, Khrystinasnell, CC0. Calle de Chicago, 1941, polkbritton, dominio público. Las "
+            "cartas de muestra no son reales."
+        ),
+    },
     "web_text_hi": {"en": "Text HI to", "es": "Escribe HOLA al"},
     "web_text_consent": {
         "en": (

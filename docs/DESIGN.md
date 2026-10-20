@@ -10,13 +10,17 @@ Re-take them with `scripts/screenshots.py` (see its docstring) whenever a surfac
 ## Who sees what
 | Surface | Audience | Sheet |
 |---|---|---|
-| `/` landing and `/try` companion chat | Parents, often on a cheap Android, often in a hard week | `public.css` |
+| `/` landing | Judges, funders, partner staff; parents arrive here from a QR or a link | `landing.css` |
+| `/try` companion chat | Parents, often on a cheap Android, often in a hard week | `public.css` |
 | `/sim` demo console | Judges on Oct 24; the founder driving the demo | `sim.css` |
 | `/nav` navigator page | Shelter staff. One column: handoffs and families | `sim.css` |
 
 ## Principles (trauma-informed, evidence-based)
-- **Calm and predictable.** Same layout on every screen. Nothing animates or moves on its own.
-  `prefers-reduced-motion` turns off every transition. No autoplay, no flashing.
+- **Calm and predictable.** Same layout on every screen. On family surfaces (`/try`, the thread)
+  nothing animates or moves on its own. The landing page (Oct 19) may use motion to show the
+  product: entrances that run once, transform and opacity only, one slowly drifting picture, press
+  feedback on controls. No bounce, no loops that flash, nothing hidden until a script runs.
+  `prefers-reduced-motion` turns off every transition and animation everywhere. No autoplay.
 - **One clear action per screen.** One filled accent button visible at a time. Never more than
   three choices in view; extra controls fold behind "More" or "Photo".
 - **Readable first.** Body text 18px with line-height 1.6 on family surfaces (16px on staff
@@ -27,7 +31,9 @@ Re-take them with `scripts/screenshots.py` (see its docstring) whenever a surfac
 - **Control stays visible.** From the chat a family can always reach a person, see what Spotline
   knows, and stop texts, without typing a command.
 - **Dignity.** No photos of families, no pity imagery, no "homeless" labels, no emoji used as
-  icons. The type and color do the work.
+  icons. The type and color do the work. The landing page may carry real pictures of the city's
+  world (public-domain archival Chicago: maps, drawings, a mailbox, a street) and the product's
+  own letters and threads, each credited in the footer and never presented as a family's own.
 - **Light.** No framework. Vendored htmx and three font files (83 KB). Works at 360px wide.
 
 ## Color tokens
@@ -57,8 +63,10 @@ sits near amber, heads-up copy leans on its background tint and plain words, not
 - Files are vendored in `app/web/static/fonts/` (latin subset, `font-display: swap`) so the
   poster session works offline and no request goes to Google from a family's phone. System fonts
   are the fallback.
-- Sizes: landing h1 `clamp(38px, 7vw, 64px)`; body 18px; consent and footer 15 to 16px; staff
-  pages 16px body with 13px uppercase section labels.
+- Sizes: landing uses five steps (16 / 18 / 22 / 28–36 / 40–68) plus the hero line at
+  `clamp(44px, 7vw, 104px)`, 43px on phones (38px in Spanish); every headline holds two lines at
+  390, 768 and 1440. Companion body 18px; consent 15 to 16px; staff pages 16px body with 13px
+  uppercase section labels.
 
 ## Shape and space
 - Radius 12px on buttons and fields, 18px on bubbles, 24px on pill inputs. No drop shadows except
@@ -79,3 +87,15 @@ sits near amber, heads-up copy leans on its background tint and plain words, not
 2. Start from `.bar` or `.top`, one `h1`/`h2`, one `.btn`, everything else quiet.
 3. Check at 360px wide and with reduced motion on.
 4. Re-run `scripts/screenshots.py` and look at the result before committing.
+
+## The landing page (Oct 19)
+Built as stationery, from one art direction ("the page is the object"): a letter on an ink field
+with the reply beside it, a receipt for the first week, a tilted card, a reply card on the clay
+field, the back of a postcard. Rules that only apply there:
+- The thread fragment in the hero is the real product at true size; its root carries `data-ui` and
+  its styles live under `[data-ui]` so page rules never leak into it.
+- Pictures: the five sample notices, the 1909 Plan of Chicago, the Rookery elevation (1886), a U.S.
+  mailbox door, a 1941 Chicago street. Credits in `docs/design/landing-credits.json` and the footer.
+- Check it with the taste-skill inspector (vendored under `.claude/vendor/`, not committed):
+  `node .claude/vendor/taste-skill/skills/taste-skill/scripts/inspect.mjs http://127.0.0.1:8000/ --allow palette-claude`
+  and look at every screenshot it writes. The critique record is `docs/design/landing-critique-2026-10-19.md`.

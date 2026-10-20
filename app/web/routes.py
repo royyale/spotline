@@ -24,6 +24,15 @@ from app.models import Language, Signup
 from app.security import get_crypto, normalize_phone
 from app.simulator import state as sim
 
+NOTICES_DIR = Path(__file__).resolve().parent.parent.parent / "tests" / "fixtures" / "notices"
+LETTER_ORDER = [
+    "snap_renewal",
+    "medicaid_renewal",
+    "snap_request_for_info",
+    "snap_termination",
+    "blurry_partial",
+]
+
 router = APIRouter(tags=["web"])
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 COOKIE = "spot_phone"
@@ -50,6 +59,60 @@ def _copy(lang: str) -> dict:
     return {k[4:]: t(k, lang) for k in keys}
 
 
+def sample_letters(lang: str) -> list[dict]:
+    """The five sample notices and, for each, the texts Spotline sends back: the same template the
+    engine uses (decoder.service._reply_for) over the pre-recorded fixture result, so the landing
+    page shows the reply word for word and needs no network. Never raises: the demo page must
+    render even if a fixture is missing."""
+    from types import SimpleNamespace
+
+    from app.decoder.client import FixtureNoticeDecoder
+    from app.decoder.service import _handoff_copy, _reply_for
+    from app.engine.context import EngineContext
+    from app.rules.loader import get_rules
+
+    settings = get_settings()
+    try:
+        decoder = FixtureNoticeDecoder()
+        ctx = EngineContext(
+            db=None,
+            sms=None,
+            now=get_clock().now(),
+            settings=settings,
+            rules=get_rules(),
+            voice=None,
+        )
+    except Exception:  # pragma: no cover - fixtures missing in an odd deployment
+        return []
+    user = SimpleNamespace(language=Language(lang))
+    out = []
+    for name in LETTER_ORDER:
+        path = NOTICES_DIR / f"{name}.png"
+        if not path.exists():
+            continue
+        try:
+            decoded = decoder.decode(path.read_bytes(), "image/png", lang)
+        except Exception:
+            decoded = None
+        if decoded is None:
+            replies = [t("letter_unreadable", lang), _handoff_copy(ctx, lang)]
+        else:
+            replies = [_reply_for(ctx, user, decoded)]
+            if decoded.needs_handoff:
+                replies.append(_handoff_copy(ctx, lang))
+        label = t(f"web_letter_{name}", lang)
+        out.append(
+            {
+                "name": name,
+                "label": label,
+                "src": f"/static/img/{name}.png",
+                "alt": t("landing_letter_alt", lang, label=label.lower()),
+                "replies": replies,
+            }
+        )
+    return out
+
+
 @router.get("/", response_class=HTMLResponse)
 def landing(request: Request, error: str = ""):
     lang = _lang(request)
@@ -63,6 +126,7 @@ def landing(request: Request, error: str = ""):
             "error": error,
             "number": pretty_number(number),
             "sms_href": f"sms:{number}?&body={'hola' if lang == 'es' else 'hi'}" if number else "",
+            "letters": sample_letters(lang),
         },
     )
 

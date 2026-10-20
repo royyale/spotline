@@ -1,0 +1,274 @@
+/* Landing page: the letter and the text. Tokens come from spotline.css (docs/DESIGN.md).
+   Direction: "the page is the object" (taste-skill draw, seed 1095413481, Oct 19 2026). The page is
+   built as stationery: a letter on a dark ground, a receipt, a card, the back of a postcard. */
+
+:root {
+  --margin: clamp(16px, 2.2vw, 32px);
+  --gutter: clamp(12px, 1.4vw, 24px);
+  --ink-paper: #E9E1D5;          /* text on the ink field, 11:1 */
+  --ink-muted: #BFB4A6;          /* secondary text on ink, 6.5:1 */
+  --clay-paper: #FFF3EA;         /* text on the clay field, 5.9:1 */
+  --step-1: 16px;                /* small: sources, imprint, consent */
+  --step0: 18px;                 /* body */
+  --step1: 22px;                 /* lead */
+  --step2: clamp(28px, 2.6vw, 36px);      /* card and section heads */
+  --step3: clamp(40px, 4.4vw, 68px);      /* section headlines */
+  --step4: clamp(44px, 7vw, 104px);       /* the hero line */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --t-press: 140ms; --t-hover: 180ms; --t-ui: 240ms;
+}
+
+html { scroll-behavior: smooth; }
+body.landing { overflow-x: hidden; }
+.landing h1, .landing h2, .landing h3 { text-wrap: balance; }
+.landing p { text-wrap: pretty; }
+.landing :focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
+.dark :focus-visible, .clay :focus-visible { outline-color: var(--ink-paper); }
+.wrap { width: 100%; padding-inline: var(--margin); max-width: 1760px; margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.skip { position: absolute; left: -9999px; top: 12px; background: var(--page); color: var(--ink); padding: 10px 14px; border-radius: 8px; z-index: 10; }
+.skip:focus { left: var(--margin); }
+
+/* Buttons on this page: the brand button, plus an ink one for the clay field. */
+.landing .btn, .landing .btn-ink, .landing .btn-paper {
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+.landing .btn:active, .landing .btn-ink:active, .landing .btn-paper:active { transform: scale(0.97); }
+.btn-ink { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 22px; border: 0; border-radius: var(--radius); background: var(--ink); color: var(--ink-paper); font-weight: 700; font-size: var(--step0); cursor: pointer; text-decoration: none; }
+.btn-ink:hover { background: #000; color: #fff; }
+.btn-paper { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 22px; border: 0; border-radius: var(--radius); background: var(--page); color: var(--ink); font-weight: 700; font-size: var(--step0); cursor: pointer; text-decoration: none; }
+.btn-paper:hover { background: #fff; }
+.landing a.quiet { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; text-decoration-thickness: 0.07em; transition: text-decoration-color var(--t-hover) ease; }
+@media (hover: hover) and (pointer: fine) { .landing a.quiet:hover { text-decoration-color: currentColor; } }
+
+/* ---------- Top bar: wordmark, one link. ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+.wordmark { font-family: var(--font-display); font-weight: 600; font-size: 26px; color: inherit; text-decoration: none; }
+.top .lang { color: inherit; font-size: 17px; min-height: var(--tap); display: inline-flex; align-items: center; }
+
+/* ---------- Hero: the letter on an ink ground, the reply beside it. ---------- */
+.dark { background: var(--ink); color: var(--ink-paper); }
+.clay { background: var(--accent); color: var(--clay-paper); }
+.hero { min-height: 100svh; display: flex; flex-direction: column; }
+.hero-grid { flex: 1; align-content: center; padding-block: clamp(16px, 3vh, 40px) clamp(40px, 6vh, 80px); }
+.hero h1 { grid-column: 1 / -1; font-size: var(--step4); line-height: 0.98; letter-spacing: -0.02em; margin: 0 0 clamp(28px, 4vh, 56px); }
+.hero-copy { grid-column: 1 / span 5; align-self: start; }
+.hero .sub { font-size: var(--step1); line-height: 1.45; max-width: 36ch; margin: 0 0 36px; color: var(--ink-paper); }
+.start { display: flex; gap: 10px; max-width: 520px; }
+.start input { flex: 1; min-width: 0; min-height: 56px; font-size: 20px; padding: 0 18px; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.start input::placeholder { color: var(--muted); }
+.start input[aria-invalid="true"] { outline: 3px solid var(--headsup-bg); }
+.start .btn { min-height: 56px; }
+.error { display: inline-block; color: var(--ink); background: var(--headsup-bg); padding: 10px 14px; border-radius: 10px; margin: 12px 0 0; font-weight: 600; }
+.hero .consent { color: var(--ink-muted); font-size: var(--step-1); line-height: 1.55; margin: 14px 0 0; max-width: 52ch; }
+.hero .secondary { margin-top: 10px; }
+.hero .secondary .btn-link { color: var(--ink-paper); padding-left: 0; }
+.hero .secondary .btn-link:hover { color: #fff; }
+
+/* The object: a picker of five letters, the letter itself, and the phone in front of it. */
+.object { grid-column: 7 / span 6; position: relative; align-self: start; }
+/* "Text this number", shown once a Twilio number is configured. */
+.textline { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin: 6px 0 10px; }
+.bignum { font-size: clamp(24px, 4vw, 40px); min-height: 64px; padding: 0 24px; }
+.qr { border-radius: 10px; background: #fff; }
+.fallback { margin-top: 24px; color: var(--ink-muted); }
+.fallback summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
+.picker { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 20px; padding: 0; list-style: none; }
+.picker-label { font-size: var(--step-1); color: var(--ink-muted); margin: 0 0 8px; max-width: 52ch; }
+.picker input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.picker label { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--step0); font-weight: 600; color: var(--ink-muted); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; text-decoration-thickness: 2px; transition: color var(--t-hover) ease, text-decoration-color var(--t-hover) ease; }
+.picker label:hover, .picker input:focus-visible + label { color: var(--ink-paper); }
+.picker input:checked + label { color: #fff; text-decoration-color: var(--accent); }
+.stage { position: relative; min-height: 560px; }
+.letter { position: absolute; inset: 0 auto auto 0; width: min(58%, 440px); aspect-ratio: 1000 / 1294; transform: rotate(-2deg); transform-origin: top left; background: #fff; border-radius: 2px; overflow: hidden; display: none; }
+.letter img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phone-frag { position: absolute; right: 0; top: 96px; width: min(62%, 380px); display: none; }
+.hero[data-letter="snap_renewal"] [data-for="snap_renewal"],
+.hero[data-letter="medicaid_renewal"] [data-for="medicaid_renewal"],
+.hero[data-letter="snap_request_for_info"] [data-for="snap_request_for_info"],
+.hero[data-letter="snap_termination"] [data-for="snap_termination"],
+.hero[data-letter="blurry_partial"] [data-for="blurry_partial"] { display: block; }
+/* With no script, the radio decides. */
+.hero:not([data-letter]):has(#pick-snap_renewal:checked) [data-for="snap_renewal"],
+.hero:not([data-letter]):has(#pick-medicaid_renewal:checked) [data-for="medicaid_renewal"],
+.hero:not([data-letter]):has(#pick-snap_request_for_info:checked) [data-for="snap_request_for_info"],
+.hero:not([data-letter]):has(#pick-snap_termination:checked) [data-for="snap_termination"],
+.hero:not([data-letter]):has(#pick-blurry_partial:checked) [data-for="blurry_partial"] { display: block; }
+
+/* The real interface, cropped: Spotline's own bubbles at true size. */
+[data-ui].frag { background: var(--surface); color: var(--ink); border-radius: 20px; overflow: hidden; }
+[data-ui].frag .frag-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+[data-ui].frag .frag-top b { color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 20px; }
+[data-ui].frag .thread { padding: 14px; gap: 10px; }
+[data-ui].frag .bubble { font-size: 16px; line-height: 1.45; }
+[data-ui].frag .bubble .text { white-space: pre-wrap; }
+[data-ui].frag .bubble img.media { width: 112px; max-width: 100%; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); }
+[data-ui].frag .bubble .time { font-size: 12px; }
+[data-ui].frag .composer { padding: 10px 12px 12px; }
+[data-ui].frag .composer span { flex: 1; min-height: var(--tap); display: flex; align-items: center; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 24px; background: #fff; color: var(--muted); font-size: 16px; }
+[data-ui].frag .composer i { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 18px; border-radius: 24px; background: var(--accent); color: #fff; font-style: normal; font-weight: 700; font-size: 16px; }
+
+/* ---------- The address changes: text left, the 1909 map right. ---------- */
+.problem { padding-block: clamp(96px, 12vh, 200px); }
+.problem .copy { grid-column: 1 / span 6; align-self: center; }
+.problem h2 { font-size: var(--step3); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 28px; }
+.problem .body { font-size: var(--step1); line-height: 1.5; max-width: 34ch; margin: 0 0 clamp(36px, 5vh, 64px); }
+.figures { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 620px; }
+.figure b { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--step3); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+.figure p { font-size: var(--step0); line-height: 1.45; margin: 0; }
+.figure .src { color: var(--muted); font-size: var(--step-1); }
+.problem .map { grid-column: 7 / span 6; aspect-ratio: 11 / 14; overflow: hidden; background: var(--soft); }
+.problem .map img { width: 100%; height: 100%; object-fit: cover; display: block; animation: drift 48s var(--ease-soft) infinite alternate; }
+@keyframes drift { from { transform: scale(1.06) translateY(1.5%); } to { transform: scale(1.06) translateY(-1.5%); } }
+
+/* ---------- The first week, printed on a slip. ---------- */
+.week { background: var(--soft); padding-block: clamp(96px, 12vh, 200px); }
+.week .copy { grid-column: 1 / span 5; }
+.week h2 { font-size: var(--step3); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 24px; }
+.week .body { font-size: var(--step1); line-height: 1.5; max-width: 30ch; }
+.slip { grid-column: 7 / span 5; justify-self: center; width: min(100%, 480px); background: var(--surface); color: var(--ink); padding: 36px 32px 44px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 97.5% 100%, 95% calc(100% - 12px), 92.5% 100%, 90% calc(100% - 12px), 87.5% 100%, 85% calc(100% - 12px), 82.5% 100%, 80% calc(100% - 12px), 77.5% 100%, 75% calc(100% - 12px), 72.5% 100%, 70% calc(100% - 12px), 67.5% 100%, 65% calc(100% - 12px), 62.5% 100%, 60% calc(100% - 12px), 57.5% 100%, 55% calc(100% - 12px), 52.5% 100%, 50% calc(100% - 12px), 47.5% 100%, 45% calc(100% - 12px), 42.5% 100%, 40% calc(100% - 12px), 37.5% 100%, 35% calc(100% - 12px), 32.5% 100%, 30% calc(100% - 12px), 27.5% 100%, 25% calc(100% - 12px), 22.5% 100%, 20% calc(100% - 12px), 17.5% 100%, 15% calc(100% - 12px), 12.5% 100%, 10% calc(100% - 12px), 7.5% 100%, 5% calc(100% - 12px), 2.5% 100%, 0 calc(100% - 12px)); }
+.slip .brand { font-family: var(--font-display); font-weight: 600; font-size: var(--step1); margin: 0 0 4px; }
+.slip .meta { font-size: var(--step-1); color: var(--muted); margin: 0 0 22px; }
+.slip h3 { font-family: var(--font-body); font-weight: 700; font-size: 16px; margin: 28px 0 8px; }
+.slip h3:first-of-type { margin-top: 0; }
+.slip ol { list-style: none; margin: 0; padding: 0; }
+.slip li { --d: calc(var(--i, 0) * 70ms); display: flex; align-items: baseline; gap: 10px; font-size: 16px; line-height: 1.4; padding: 5px 0; font-variant-numeric: tabular-nums; }
+.slip li .what { flex: 0 1 auto; max-width: 68%; }
+.slip li .lead { flex: 1; border-bottom: 4px dotted var(--line); transform: translateY(-5px); min-width: 24px; }
+.slip li .val { flex: 0 0 auto; white-space: nowrap; color: var(--ink); }
+.slip .total { margin: 32px -32px -44px; padding: 14px 32px 22px; background: var(--ink); color: var(--ink-paper); font-weight: 700; font-size: var(--step0); line-height: 1.35; }
+
+/* ---------- For shelters, schools and health plans: a split with the Rookery. ---------- */
+.who { padding-block: clamp(96px, 12vh, 200px); }
+.who .grid { align-items: center; grid-template-rows: auto 1fr; }
+.who .plate { grid-column: 1 / span 6; grid-row: 1 / span 2; aspect-ratio: 1; overflow: hidden; background: var(--soft); align-self: center; }
+.who .plate img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+.who h2 { grid-column: 8 / span 5; grid-row: 1; align-self: end; font-size: var(--step2); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; }
+.who .col { grid-column: 8 / span 5; grid-row: 2; display: flex; flex-direction: column; justify-content: start; gap: 32px; }
+.tabs { display: flex; gap: 22px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.tabs label { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--step0); font-weight: 600; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; text-decoration-thickness: 2px; transition: color var(--t-hover) ease, text-decoration-color var(--t-hover) ease; }
+.tabs label:hover, .tabs input:focus-visible + label { color: var(--ink); }
+.tabs input:checked + label { color: var(--ink); text-decoration-color: var(--accent); }
+.panel { display: none; }
+.who:has(#tab-1:checked) [data-panel="1"], .who:has(#tab-2:checked) [data-panel="2"], .who:has(#tab-3:checked) [data-panel="3"] { display: block; }
+.who[data-tab="1"] [data-panel="1"], .who[data-tab="2"] [data-panel="2"], .who[data-tab="3"] [data-panel="3"] { display: block; }
+.panel h3 { font-family: var(--font-body); font-weight: 700; font-size: var(--step1); margin: 0 0 12px; }
+.panel p { font-size: var(--step0); line-height: 1.5; max-width: 36ch; margin: 0; }
+.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cells .btn-ink, .cells .btn-quiet { width: 100%; min-height: 72px; font-size: var(--step0); }
+.cells form { display: contents; }
+
+/* ---------- What Spotline never asks: a tilted card, cut by the section. ---------- */
+.never { position: relative; overflow: hidden; height: clamp(560px, 78svh, 820px); display: flex; justify-content: center; align-items: flex-start; padding-top: clamp(56px, 8vh, 96px); }
+.card { width: min(56vw, 640px); aspect-ratio: 5 / 7; background: var(--page); color: var(--ink); padding: 56px; transform: rotate(1.5deg); text-align: center; }
+.card h2 { font-size: var(--step2); line-height: 1.1; margin: 0 0 24px; }
+.card .plate { aspect-ratio: 16 / 9; overflow: hidden; margin: 0 0 24px; background: var(--soft); }
+.card .plate img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+.card .names { font-size: var(--step1); line-height: 1.7; margin: 0 0 20px; }
+.card .names span::after { content: "\00a0\00b7\00a0"; color: var(--muted); }
+.card .names span:last-child::after { content: ""; }
+.card-foot { font-size: var(--step0); color: var(--muted); margin: 0; }
+
+/* ---------- The reply card on a clay field. ---------- */
+.reply { position: relative; overflow: hidden; min-height: 80svh; padding-top: clamp(56px, 8vh, 96px); }
+.reply .grid { align-items: end; min-height: calc(80svh - clamp(56px, 8vh, 96px)); }
+.reply .lead { grid-column: 1 / span 5; font-size: var(--step1); line-height: 1.45; margin: 0 0 64px; max-width: 28ch; }
+.reply .card2 { grid-column: 6 / span 7; width: min(50vw, 700px); justify-self: end; aspect-ratio: 7 / 5; background: var(--page); color: var(--ink); padding: 48px; transform: rotate(2deg); margin-bottom: -60px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.card2 h2 { font-size: var(--step2); line-height: 1.1; margin: 0; }
+.card2 p { font-size: var(--step0); margin: 0; }
+.card2 .start { flex-direction: column; max-width: none; margin-top: 12px; }
+.card2 .start input { background: #fff; border: 1.5px solid var(--line); text-align: center; }
+.card2 .btn-ink { width: 100%; min-height: 56px; }
+.card2 .consent { font-size: var(--step-1); color: var(--muted); line-height: 1.45; margin: 0; }
+
+/* ---------- Footer: the back of the postcard. ---------- */
+.back { padding: clamp(64px, 8vh, 120px) 0 0; }
+.back .scallops { display: block; width: min(100%, 1400px); height: 36px; margin: 0 auto; }
+.postcard { width: min(100%, 1400px); margin: 0 auto; background: var(--page); color: var(--ink); min-height: 420px; padding: 24px 48px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; position: relative; }
+.postcard .sign { font-family: var(--font-display); font-weight: 600; font-size: var(--step2); margin: 0 0 16px; }
+.postcard .msg { font-size: var(--step0); line-height: 1.55; max-width: 44ch; margin: 0; }
+.postcard .addr { display: flex; flex-direction: column; gap: 12px; align-self: end; padding-right: 120px; }
+.postcard .addr a, .postcard .addr button { font-size: var(--step0); color: var(--ink); text-align: left; background: none; border: 0; padding: 0; cursor: pointer; min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; text-decoration-thickness: 0.07em; transition: text-decoration-color var(--t-hover) ease; }
+.postcard .addr a:hover, .postcard .addr button:hover { text-decoration-color: currentColor; }
+.postcard .stamp { position: absolute; top: 24px; right: 32px; width: 88px; aspect-ratio: 3 / 4; border: 6px solid var(--surface); overflow: hidden; background: var(--soft); }
+.postcard .stamp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.postcard .imprint { grid-column: 1 / -1; align-self: end; text-align: center; font-size: var(--step-1); color: var(--muted); line-height: 1.5; margin: 0 auto; max-width: 68ch; }
+
+/* ---------- Motion: entrances once, transform and opacity only. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-expo), transform 900ms var(--ease-expo); transition-delay: var(--d, 0ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .js .slip.is-in li[data-reveal] { opacity: 1; transform: none; }
+  /* A cover in the section's ground slides off the picture. (A clip-path on the figure itself would
+     hide it from IntersectionObserver, which includes an element's own clip in its geometry.) */
+  .js .shutter { position: relative; }
+  .js .shutter::after { content: ""; position: absolute; inset: 0; background: var(--page); transform: none; transition: transform 1100ms var(--ease-in-out); }
+  .js .shutter img { transform: scale(1.08); transition: transform 1500ms var(--ease-soft); }
+  .js .shutter.is-in::after { transform: translateY(101%); }
+  .js .shutter.is-in img { transform: none; }
+  .js .letter.is-live { animation: paper 900ms var(--ease-expo) both; }
+  .js .phone-frag.is-live .bubble { animation: arrive 600ms var(--ease-out) both; }
+  .js .phone-frag.is-live .bubble:nth-child(2) { animation-delay: 420ms; }
+  @keyframes paper { from { opacity: 0; transform: rotate(-2deg) translateY(28px); } to { opacity: 1; transform: rotate(-2deg) translateY(0); } }
+  @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .hero-copy { grid-column: 1 / span 12; }
+  .object { grid-column: 1 / span 12; margin-top: 48px; }
+  .problem .copy { grid-column: 1 / span 12; }
+  .problem .map { grid-column: 3 / span 8; margin-top: 56px; }
+  .week .copy, .slip { grid-column: 1 / span 12; }
+  .slip { margin-top: 40px; }
+  .who .grid { grid-template-rows: none; }
+  .who h2, .who .plate, .who .col { grid-column: 1 / span 12; grid-row: auto; }
+  .who h2 { margin-bottom: 24px; }
+  .who .col { margin-top: 40px; }
+  .card { width: min(80vw, 640px); }
+  .reply .lead { grid-column: 1 / span 12; }
+  .reply .card2 { grid-column: 1 / span 12; width: min(90vw, 620px); justify-self: center; }
+}
+
+/* ---------- The phone is its own composition. ---------- */
+@media (max-width: 640px) {
+  :root { --step2: 28px; --step3: 34px; --step4: 43px; }
+  html[lang="es"] { --step4: 38px; }
+  .top { min-height: 60px; }
+  .hero { min-height: auto; }
+  .hero-grid { padding-block: 24px 48px; }
+  .hero h1 { font-size: var(--step4); margin-bottom: 20px; }
+  .hero .sub { font-size: var(--step0); margin-bottom: 28px; }
+  .start { flex-direction: column; }
+  .object { margin-top: 44px; }
+  .picker { gap: 0 18px; }
+  .stage { min-height: 0; }
+  .letter { display: none !important; }      /* On a phone the letter is the thumbnail in the bubble, as in the real thread. */
+  .phone-frag { position: static; width: 100%; }
+  .problem, .week, .who { padding-block: 80px; }
+  .figures { grid-template-columns: 1fr; gap: 24px; }
+  .figure { display: flex; gap: 16px; align-items: flex-start; }
+  .figure b { flex: 0 0 auto; min-width: 104px; font-size: var(--step3); margin: 0; }
+  .problem .map { grid-column: 1 / span 12; aspect-ratio: 4 / 5; margin-top: 40px; }
+  .slip { padding: 28px 20px 40px; }
+  .slip .total { margin: 28px -20px -40px; padding: 14px 20px 22px; }
+  .slip li .what { max-width: 62%; }
+  .who .plate { aspect-ratio: 1; }
+  .cells { grid-template-columns: 1fr; }
+  .cells .btn-ink, .cells .btn-quiet { min-height: 60px; }
+  .never { height: 640px; padding-top: 48px; }
+  .card { width: 92vw; padding: 28px; transform: rotate(1deg); }
+  .card .names { font-size: var(--step0); }
+  .reply { min-height: 0; padding-top: 64px; }
+  .reply .grid { min-height: 0; }
+  .reply .lead { margin-bottom: 40px; }
+  .reply .card2 { width: 90vw; padding: 28px 22px; transform: rotate(1deg); aspect-ratio: auto; margin-bottom: -40px; padding-bottom: 68px; }
+  .postcard { grid-template-columns: 1fr; padding: 20px 20px 24px; gap: 28px; min-height: 0; }
+  .postcard .addr { padding-right: 0; }
+  .postcard .stamp { width: 64px; top: 16px; right: 16px; }
+  .postcard > div:first-child { padding-right: 84px; }
+}

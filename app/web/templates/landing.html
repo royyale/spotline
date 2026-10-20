@@ -4,55 +4,221 @@
   <meta charset="utf-8">
   <title>Spotline</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ c.sub }}">
-  <meta name="theme-color" content="#FAF6EF">
+  <meta name="description" content="{{ c.sub2 }}">
+  <meta name="theme-color" content="#2B2722">
+  <link rel="preload" href="/static/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/spotline.css">
-  <link rel="stylesheet" href="/static/public.css">
+  <link rel="stylesheet" href="/static/landing.css">
 </head>
 <body class="landing">
-<header class="bar">
-  <a class="wordmark" href="/{{ '?lang=es' if lang == 'es' else '' }}">Spotline</a>
-  <span class="spacer"></span>
-  <a class="lang" href="/{{ '' if lang == 'es' else '?lang=es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a>
-</header>
+<a class="skip" href="#start">{{ 'Ir al inicio' if lang == 'es' else 'Skip to start' }}</a>
 
-<main class="hero">
-  <p class="eyebrow">{{ c.eyebrow }}</p>
-  <h1>{{ c.headline }}</h1>
-  <p class="sub">{{ c.sub }}</p>
+{# ---------- The letter on an ink ground, the reply beside it. ---------- #}
+<section class="hero dark" aria-labelledby="h1">
+  <header class="top wrap">
+    <a class="wordmark" href="/{{ '?lang=es' if lang == 'es' else '' }}" translate="no">Spotline</a>
+    <a class="lang quiet" href="/{{ '' if lang == 'es' else '?lang=es' }}" hreflang="{{ 'en' if lang == 'es' else 'es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a>
+  </header>
 
-  {% if number %}
-  <div class="textline">
-    <a class="btn bignum" href="{{ sms_href }}">{{ c.text_hi }} {{ number }}</a>
-    <img class="qr" src="/qr.png?lang={{ lang }}" alt="QR: text Spotline" width="160" height="160">
+  <div class="wrap hero-grid grid">
+    <h1 id="h1">{{ c.headline2 }}</h1>
+    <div class="hero-copy">
+      <p class="sub">{{ c.sub2 }}</p>
+
+      {% if number %}
+      <div class="textline">
+        <a class="btn bignum" href="{{ sms_href }}">{{ c.text_hi }} {{ number }}</a>
+        <img class="qr" src="/qr.png?lang={{ lang }}" alt="QR: text Spotline" width="160" height="160">
+      </div>
+      <p class="consent">{{ c.text_consent }}</p>
+      <details class="fallback"><summary>{{ c.no_phone }}</summary>
+      {% endif %}
+      <form id="start" class="start" method="post" action="/start">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <label class="visually-hidden" for="phone">{{ c.phone_label }}</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{{ c.phone_label }}…" {% if error %}aria-invalid="true" autofocus{% endif %}>
+        <button type="submit" class="btn">{{ c.cta }}</button>
+      </form>
+      {% if error == 'phone' %}<p class="error" role="alert">{{ c.phone_error }}</p>{% endif %}
+      <p class="consent">{{ c.consent }}</p>
+      <form method="post" action="/start" class="secondary">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <button type="submit" class="btn-link">{{ c.try_link }}</button>
+      </form>
+      {% if number %}</details>{% endif %}
+    </div>
+
+    {% if letters %}
+    <div class="object">
+      <p class="picker-label" id="picker-label">{{ c.pick_letter }}. {{ c.pick_hint }}</p>
+      <ul class="picker" role="radiogroup" aria-labelledby="picker-label">
+        {% for l in letters %}
+        <li>
+          <input type="radio" name="letter" id="pick-{{ l.name }}" value="{{ l.name }}" {% if loop.first %}checked{% endif %}>
+          <label for="pick-{{ l.name }}">{{ l.label }}</label>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="stage">
+        {% for l in letters %}
+        <figure class="letter" data-for="{{ l.name }}">
+          <img src="{{ l.src }}" width="1000" height="1294" alt="{{ l.alt }}" {% if not loop.first %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async">
+        </figure>
+        {% endfor %}
+        {% for l in letters %}
+        <div class="phone-frag" data-for="{{ l.name }}">
+          <div class="frag" data-ui>
+            <div class="frag-top"><b translate="no">Spotline</b><span>{{ c.thread_time }}</span></div>
+            <div class="thread" role="log" aria-label="{{ l.label }}">
+              <div class="bubble in">
+                <img class="media" src="{{ l.src }}" width="112" height="145" alt="{{ c.thread_photo }}" loading="lazy" decoding="async">
+                <div class="time">{{ c.thread_you }} · {{ c.thread_time }}</div>
+              </div>
+              {% for r in l.replies %}
+              <div class="bubble out"><div class="text">{{ r }}</div><div class="time">Spotline · {{ c.thread_time }}</div></div>
+              {% endfor %}
+            </div>
+            <div class="composer" aria-hidden="true"><span>{{ c.compose }}</span><i>{{ c.send }}</i></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </div>
-  <p class="consent">{{ c.text_consent }}</p>
-  <details class="fallback"><summary>{{ c.no_phone }}</summary>
-  {% endif %}
-  <form class="start" method="post" action="/start">
-    <input type="hidden" name="lang" value="{{ lang }}">
-    <label class="visually-hidden" for="phone">{{ c.phone_label }}</label>
-    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{{ c.phone_label }}" {% if error %}aria-invalid="true" autofocus{% endif %}>
-    <button type="submit" class="btn">{{ c.cta }}</button>
-  </form>
-  {% if error == 'phone' %}<p class="error">{{ c.phone_error }}</p>{% endif %}
-  <p class="consent">{{ c.consent }}</p>
-
-  <form method="post" action="/start" class="secondary">
-    <input type="hidden" name="lang" value="{{ lang }}">
-    <button type="submit" class="btn-link">{{ c.try_link }}</button>
-  </form>
-  {% if number %}</details>{% endif %}
-</main>
-
-<section class="facts">
-  <div><h2>{{ c.f1_title }}</h2><p>{{ c.f1 }}</p></div>
-  <div><h2>{{ c.f2_title }}</h2><p>{{ c.f2 }}</p></div>
-  <div><h2>{{ c.f3_title }}</h2><p>{{ c.f3 }}</p></div>
 </section>
 
-<footer class="foot">
-  <p>{{ c.footer }}</p>
+{# ---------- The address changes. The number doesn't. ---------- #}
+<section class="problem wrap grid" aria-labelledby="h-problem">
+  <div class="copy">
+    <h2 id="h-problem">{{ c.p_title.split(". ")[0] }}.<br>{{ c.p_title.split(". ")[1] }}</h2>
+    <p class="body" data-reveal style="--d: 90ms">{{ c.p_body }}</p>
+    <div class="figures">
+      <div class="figure" data-reveal style="--d: 180ms">
+        <b data-count="{{ c.stat1_n }}">{{ c.stat1_n }}</b>
+        <p>{{ c.stat1 }} <span class="src">{{ c.stat1_src }}.</span></p>
+      </div>
+      <div class="figure" data-reveal style="--d: 270ms">
+        <b data-count="{{ c.stat2_n }}">{{ c.stat2_n }}</b>
+        <p>{{ c.stat2 }} <span class="src">{{ c.stat2_src }}.</span></p>
+      </div>
+    </div>
+  </div>
+  <figure class="map shutter">
+    <img src="/static/img/plan-of-chicago-1909.jpg" width="1100" height="1400" alt="{{ c.map_alt }}" loading="lazy" decoding="async">
+  </figure>
+</section>
+
+{# ---------- The first week, printed on a slip. ---------- #}
+<section class="week" aria-labelledby="h-week">
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 id="h-week">{{ c.w_title }}</h2>
+      <p class="body" data-reveal style="--d: 90ms">{{ c.w_body }}</p>
+    </div>
+    <div class="slip" data-reveal style="--d: 160ms">
+      <p class="brand" translate="no">Spotline</p>
+      <p class="meta">Chicago · {{ 'gratis · por texto' if lang == 'es' else 'free · by text' }}</p>
+      <h3>{{ c.w_g1 }}</h3>
+      <ol>
+        <li data-reveal style="--i: 1"><span class="what">{{ c.w_r1 }}</span><span class="lead"></span><span class="val">{{ c.w_r1v }}</span></li>
+        <li data-reveal style="--i: 2"><span class="what">{{ c.w_r2 }}</span><span class="lead"></span><span class="val">{{ c.w_r2v }}</span></li>
+        <li data-reveal style="--i: 3"><span class="what">{{ c.w_r3 }}</span><span class="lead"></span><span class="val">{{ c.w_r3v }}</span></li>
+      </ol>
+      <h3>{{ c.w_g2 }}</h3>
+      <ol>
+        <li data-reveal style="--i: 4"><span class="what">{{ c.w_r4 }}</span><span class="lead"></span><span class="val">{{ c.w_r4v }}</span></li>
+        <li data-reveal style="--i: 5"><span class="what">{{ c.w_r5 }}</span><span class="lead"></span><span class="val">{{ c.w_r5v }}</span></li>
+      </ol>
+      <h3>{{ c.w_g3 }}</h3>
+      <ol>
+        <li data-reveal style="--i: 6"><span class="what">{{ c.w_r6 }}</span><span class="lead"></span><span class="val">{{ c.w_r6v }}</span></li>
+      </ol>
+      <p class="total">{{ c.w_total }}</p>
+    </div>
+  </div>
+</section>
+
+{# ---------- For shelters, schools and health plans. ---------- #}
+<section class="who" aria-labelledby="h-who">
+  <div class="wrap grid">
+    <h2 id="h-who">{{ c.f_title }}</h2>
+    <figure class="plate shutter">
+      <img src="/static/img/rookery-elevation-1886.jpg" width="1400" height="1215" alt="{{ c.rookery_alt }}" loading="lazy" decoding="async">
+    </figure>
+    <div class="col">
+      <ul class="tabs" role="radiogroup" aria-label="{{ c.f_title }}" data-reveal style="--d: 90ms">
+        <li><input type="radio" name="who" id="tab-1" value="1" checked><label for="tab-1">{{ c.f_tab1 }}</label></li>
+        <li><input type="radio" name="who" id="tab-2" value="2"><label for="tab-2">{{ c.f_tab2 }}</label></li>
+        <li><input type="radio" name="who" id="tab-3" value="3"><label for="tab-3">{{ c.f_tab3 }}</label></li>
+      </ul>
+      <div data-reveal style="--d: 180ms">
+        <div class="panel" data-panel="1"><h3>{{ c.f_h1 }}</h3><p>{{ c.f_b1 }}</p></div>
+        <div class="panel" data-panel="2"><h3>{{ c.f_h2 }}</h3><p>{{ c.f_b2 }}</p></div>
+        <div class="panel" data-panel="3"><h3>{{ c.f_h3 }}</h3><p>{{ c.f_b3 }}</p></div>
+      </div>
+      <div class="cells" data-reveal style="--d: 270ms">
+        <a class="btn-ink" href="#start">{{ c.f_act1 }}</a>
+        <form method="post" action="/start">
+          <input type="hidden" name="lang" value="{{ lang }}">
+          <button type="submit" class="btn-quiet">{{ c.f_act2 }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- What Spotline never asks: a card, cut by the edge. ---------- #}
+<section class="never dark" aria-labelledby="h-never">
+  <div class="card">
+    <h2 id="h-never">{{ c.n_title }}</h2>
+    <figure class="plate shutter">
+      <img src="/static/img/us-mail-box.jpg" width="1400" height="1050" alt="{{ c.mailbox_alt }}" loading="lazy" decoding="async">
+    </figure>
+    <p class="names" data-reveal>{% for item in c.n_items.split("|") %}<span>{{ item }}</span>{% endfor %}</p>
+    <p class="card-foot" data-reveal style="--d: 120ms">{{ c.n_foot }}</p>
+  </div>
+</section>
+
+{# ---------- The reply card. ---------- #}
+<section class="reply clay" aria-labelledby="h-reply">
+  <div class="wrap grid">
+    <p class="lead" data-reveal>{{ c.c_lead }}</p>
+    <form class="card2" method="post" action="/start">
+      <h2 id="h-reply">{{ c.c_title }}</h2>
+      <p>{{ c.c_body }}</p>
+      <div class="start">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <label class="visually-hidden" for="phone2">{{ c.phone_label }}</label>
+        <input id="phone2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{{ c.phone_label }}…">
+        <button type="submit" class="btn-ink">{{ c.cta }}</button>
+      </div>
+      <p class="consent">{{ c.consent_short }}</p>
+    </form>
+  </div>
+</section>
+
+{# ---------- The back of the postcard. ---------- #}
+<footer class="back dark">
+  <svg class="scallops" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#FAF6EF" d="M0 30 V15 {% for i in range(12) %}a50 15 0 0 1 100 0 {% endfor %} V30 Z"/>
+  </svg>
+  <div class="postcard">
+    <div>
+      <p class="sign">{{ c.sign }}</p>
+      <p class="msg">{{ c.footer }}</p>
+    </div>
+    <div class="addr">
+      <a class="quiet" href="/{{ '' if lang == 'es' else '?lang=es' }}" hreflang="{{ 'en' if lang == 'es' else 'es' }}">{{ c.link_lang }}</a>
+      <form method="post" action="/start"><input type="hidden" name="lang" value="{{ lang }}"><button type="submit">{{ c.link_try }}</button></form>
+      <a class="quiet" href="/nav">{{ c.link_staff }}</a>
+    </div>
+    <figure class="stamp"><img src="/static/img/chicago-street-1941.jpg" width="1024" height="675" alt="{{ c.stamp_alt }}" loading="lazy" decoding="async"></figure>
+    <p class="imprint">{{ c.credits }}</p>
+  </div>
 </footer>
+
+<script src="/static/landing.js" defer></script>
 </body>
 </html>
