@@ -24,6 +24,22 @@ in step 3. Submit as soon as step 3 is up.
 - `fly deploy`. Migrations run on startup.
 - In Twilio, set the number's "A message comes in" webhook to `https://<app>.fly.dev/sms/inbound`.
 
+### 3a. What is live for the Oct 24 demo (deployed Oct 19)
+- App `spotline`, region ord, volume `spotline_data`: https://spotline.fly.dev
+- Demo config in `fly.toml`: `SMS_ADAPTER=fake`, `SIMULATOR_ENABLED=true` (the web router that serves
+  `/` and `/try` is mounted with it), `DATABASE_URL=sqlite:////data/spotline.db` (SQLite on the
+  volume; Supabase waits for the pilot).
+- Secrets set: `PHONE_ENCRYPTION_KEY`, `PHONE_HASH_PEPPER` (generated, not the local placeholder),
+  `ANTHROPIC_API_KEY`, `NAVIGATOR_NAME`, `NAVIGATOR_PHONE`, `STAFF_PASSWORD`. Local copy in the
+  untracked `.env.prod`. No Twilio secrets yet.
+- `STAFF_PASSWORD` protects `/sim`, reset, clock, queue, refer, stats and `/nav` (HTTP Basic, any
+  username). The chat endpoints stay open for `/try`.
+- Redeploy: `fly deploy -a spotline --remote-only --ha=false`. Migrations run on startup; a fresh
+  database must reach head (`tests/test_migrations.py` guards this).
+- Poster QR for the site: `uv run python scripts/make_qr.py --url https://spotline.fly.dev`
+  -> `deploy/qr-site.png`.
+- Look at the database: `fly ssh console -a spotline -C "python -c \"import sqlite3; ...\""`.
+
 ## 4. Test from your own phone (while verification is pending, use ngrok + a verified number)
 - `uv run uvicorn app.main:app --port 8000` and `ngrok http 8000`
 - Webhook → `https://<ngrok-host>/sms/inbound`
