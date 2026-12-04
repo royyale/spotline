@@ -1,4 +1,4 @@
-# CLAUDE.md: Spotline
+#Spotline
 
 ## What this project is
 Spotline is an SMS-first service that acts as a "mailbox that moves with you" for Chicago families experiencing homelessness or housing instability. It tracks benefit renewal dates (SNAP, Medicaid, and more), decodes photographed government notices into plain language, logs work and volunteer hours for new work requirements, and hands complex cases to a human navigator.
